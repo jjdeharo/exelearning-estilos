@@ -75,8 +75,9 @@
     color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
+/* En el editor de eXeLearning, que siempre es claro, y en papel valen los colores claros. */
+@media screen and (prefers-color-scheme: dark) {
+    :root:not(:has(#workarea, #tinymce)) {
         --md-primary: #7ada9a;
         --md-on-primary: #00391c;
         --md-primary-container: #00522b;
@@ -487,8 +488,9 @@ body#tinymce code {
 
 /* ---------- Botones, campos y actividades ---------- */
 
-/* Botón relleno de Material: píldora con el color principal. */
-.exe-content .btn,
+/* Botón relleno de Material: píldora con el color principal. Los botones con los que
+   el editor mueve y edita las cajas conservan su aspecto. */
+.exe-content .btn:not(:where(.btn-action-menu, .btn-edit-title)),
 .exe-content input[type="button"],
 .exe-content input[type="submit"],
 .exe-content input[type="reset"],
@@ -517,14 +519,14 @@ body#tinymce code {
     cursor: pointer;
 }
 
-.exe-content .btn:hover,
+.exe-content .btn:not(:where(.btn-action-menu, .btn-edit-title)):hover,
 .exe-content input:is([type="button"], [type="submit"], [type="reset"]):hover,
 .exe-content .iDevice_buttons button:hover {
     box-shadow: var(--and-sombra-1);
     filter: brightness(1.08);
 }
 
-.exe-content .btn:disabled,
+.exe-content .btn:not(:where(.btn-action-menu, .btn-edit-title)):disabled,
 .exe-content input:is([type="button"], [type="submit"]):disabled {
     background: color-mix(in srgb, var(--md-on-surface) 12%, transparent);
     color: color-mix(in srgb, var(--md-on-surface) 38%, transparent);

@@ -1473,6 +1473,17 @@ button.cli-tecla:hover {
     filter: invert(1) !important;
 }
 
+/* El editor pone cada iDevice sobre blanco, donde el texto claro no se lee: al verlo,
+   queda el fondo de la terminal; al editarlo, los colores del editor. */
+#workarea #node-content .idevice_node[mode="export"] {
+    background: var(--cli-fondo) !important;
+}
+
+#workarea .box-head .btn-expandblock,
+#workarea .box-head .btn-expandblock .auto-icon {
+    color: var(--cli-texto) !important;
+}
+
 #workarea .box-head .dropdown-menu {
     z-index: 2000 !important;
 }

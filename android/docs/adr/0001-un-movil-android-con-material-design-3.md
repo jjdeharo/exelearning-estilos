@@ -24,6 +24,8 @@ Juan José de Haro pidió un segundo estilo, con el mismo ejemplo que Consola, q
   - **Wifi y cobertura**: `navigator.onLine` y sus eventos, y `navigator.connection.effectiveType` si existe.
   Nada de eso sale del navegador.
 
+- **En el editor y en papel, los colores claros** (versión 1.0.1, 19-12-2026): eXeLearning pone cada iDevice sobre blanco, y con el sistema en tema oscuro el texto no se leía. El esquema oscuro se limita a la pantalla y a las páginas que no son el editor (`:root:not(:has(#workarea, #tinymce))`). Los botones con los que el editor mueve las cajas conservan su aspecto. Comprobado en el editor de eXeLearning 4.0.6.
+
 ## Alternativas descartadas
 
 - **Botón flotante «Siguiente» además de la barra**: duplicaba un destino.

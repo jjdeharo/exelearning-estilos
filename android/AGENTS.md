@@ -10,3 +10,4 @@ Vale para cualquier asistente. Lo enlaza el `AGENTS.md` de la raíz del reposito
 - La orientación se guarda en `localStorage` (`exe-estilo-android-orientacion`), siempre dentro de `try`.
 - Validar con `herramientas/comprobar.py android`, `scripts/comprobar-navegador.cjs` en chromium, firefox y webkit, y `herramientas/accesibilidad.cjs`.
 - Licencias: estilo AGPL-3.0-or-later (SPDX en cada archivo de código); ejemplo CC BY-SA 4.0; Roboto Apache 2.0.
+- El editor de eXeLearning siempre es claro: los colores oscuros no se aplican en él (`:root:not(:has(#workarea, #tinymce))`) ni al imprimir. Al cambiar colores o botones, mirar también el editor.

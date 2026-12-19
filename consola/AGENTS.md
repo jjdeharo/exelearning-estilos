@@ -12,3 +12,4 @@ Vale para cualquier asistente (Claude Code, Codex, Antigravity u otro). Lo enlaz
 - Validar con `herramientas/comprobar.py consola`, `scripts/comprobar-navegador.cjs` en chromium, firefox y webkit, y `herramientas/accesibilidad.cjs` (ver README). Las cuentas del ejemplo se comprueban antes de cambiarlas.
 - Licencias: estilo y scripts AGPL-3.0-or-later (línea SPDX al inicio de cada archivo de código); ejemplo CC BY-SA 4.0; DejaVu, licencia de Bitstream Vera; iconos de eXeLearning.
 - Cada decisión, en `docs/adr/`, en castellano.
+- En el editor, los iDevices conservan el fondo oscuro (ADR 9). Al cambiar colores o botones, mirar también el editor.
