@@ -16,7 +16,8 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
 
 (async () => {
     const navegador = await motor.launch();
-    const pagina = await navegador.newPage({ viewport: { width: 1280, height: 800 } });
+    const contexto = await navegador.newContext({ viewport: { width: 1280, height: 800 } });
+    const pagina = await contexto.newPage();
     const errores = [];
     pagina.on('pageerror', error => errores.push(error.message));
     pagina.on('response', respuesta => {
@@ -234,12 +235,67 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
         await pagina.locator('.cli-nano-tecla', { hasText: 'Salir' }).click();
         await pagina.locator('.cli-nano-tecla', { hasText: 'No' }).click();
         assert.deepEqual(await notas(), { 'notas.txt': 'primera\ncorregida\ntercera\n' }, '«No» deja el archivo como estaba');
-        // Al cambiar de página sin guardar, queda en notas.txt.save y se ofrece al volver a abrir.
+        // Al pasar de página sigue abierto, con el mismo texto y el cursor en su sitio, sin quitar el foco a la página.
+        const alLeer = pagina.url();
         await orden('nano notas.txt');
-        await hoja.fill('sin guardar');
+        await hoja.fill('sin guardr');
+        await pagina.keyboard.press('ArrowLeft');
+        await pulsar('a.cli-siguiente');
+        assert.equal(await hoja.inputValue(), 'sin guardr', 'nano sigue abierto al pasar de página');
+        assert.equal(await pagina.locator('.cli-nano-estado').innerText(), 'Modificado');
+        assert.equal(await aviso(), '', 'No pregunta por el borrador');
+        assert.equal(await campo.isVisible(), false);
+        assert.equal(await pagina.evaluate(() => document.activeElement === document.body), true, 'El foco no va a nano al cargar');
+        assert.equal(await pagina.evaluate(() => document.querySelector('main.page').scrollTop + scrollY), 0, 'La página nueva se ve desde el principio');
+        await pagina.keyboard.type('a');
+        assert.equal(await hoja.inputValue(), 'sin guardar', 'Se sigue escribiendo donde estaba el cursor');
+        assert.deepEqual(await notas(), { 'notas.txt': 'primera\ncorregida\ntercera\n', 'notas.txt.save': 'sin guardr\n' });
+        // Con «atrás», vale lo último escrito; si se cerró en la otra página, sigue cerrado.
+        await pagina.goBack();
+        await lista();
+        assert.equal(pagina.url(), alLeer);
+        await pagina.waitForFunction(() => document.querySelector('.cli-nano-texto')?.value === 'sin guardar');
         await pagina.reload();
         await lista();
-        assert.deepEqual(await notas(), { 'notas.txt': 'primera\ncorregida\ntercera\n', 'notas.txt.save': 'sin guardar\n' });
+        assert.equal(await hoja.inputValue(), 'sin guardar', 'Sigue abierto al recargar');
+        await pulsar('a.cli-siguiente');
+        await pagina.keyboard.press('Control+x');
+        assert.equal(await aviso(), '¿Guardar los cambios?', 'Los atajos valen sin pulsar antes en el editor');
+        await pagina.keyboard.press('n');
+        assert.equal(await nano.count(), 0);
+        await pagina.goBack();
+        await lista();
+        await pagina.waitForFunction(() => !document.querySelector('.cli-nano'));
+        assert.equal(await campo.isVisible(), true, 'Vuelve el prompt');
+        assert.deepEqual(await notas(), { 'notas.txt': 'primera\ncorregida\ntercera\n' });
+        // Sin cambios, al pasar de página se ve lo que haya ahora en el archivo.
+        await orden('nano notas.txt');
+        await pagina.evaluate(() => localStorage.setItem('cli-archivos:ecuaciones-de-segundo-grado', JSON.stringify({ 'notas.txt': 'de otra pestaña\n' })));
+        await pulsar('a.cli-siguiente');
+        assert.equal(await hoja.inputValue(), 'de otra pestaña');
+        // Si se cierra la pestaña, queda en notas.txt.save y se ofrece al volver a abrir; la pregunta también sigue al pasar de página.
+        await hoja.fill('sin guardar');
+        await pagina.evaluate(() => {
+            dispatchEvent(new PageTransitionEvent('pagehide'));
+            sessionStorage.clear();
+        });
+        assert.deepEqual(await notas(), { 'notas.txt': 'de otra pestaña\n', 'notas.txt.save': 'sin guardar\n' });
+        const otra = await contexto.newPage();
+        await otra.goto(alLeer);
+        await otra.waitForFunction(() => document.body.classList.contains('cli-lista'));
+        assert.equal(await otra.locator('.cli-nano').count(), 0, 'En otra pestaña no se abre solo');
+        await otra.locator('.cli-campo').fill('nano notas.txt');
+        await otra.keyboard.press('Enter');
+        assert.match(await otra.locator('.cli-nano-mensaje').innerText(), /quedaron cambios sin guardar/);
+        await otra.reload();
+        await otra.waitForFunction(() => document.body.classList.contains('cli-lista'));
+        assert.match(await otra.locator('.cli-nano-mensaje').innerText(), /quedaron cambios sin guardar/);
+        assert.equal(await otra.evaluate(() => document.activeElement === document.body), true, 'La pregunta espera sin llevarse el foco');
+        await otra.close();
+        await pagina.evaluate(() => { document.querySelector('.cli-nano-texto').value = 'de otra pestaña'; });
+        await pagina.keyboard.press('Control+x');
+        assert.equal(await nano.count(), 0);
+        await pagina.evaluate(() => localStorage.setItem('cli-archivos:ecuaciones-de-segundo-grado', JSON.stringify({ 'notas.txt': 'de otra pestaña\n', 'notas.txt.save': 'sin guardar\n' })));
         await orden('nano notas.txt');
         assert.match(await aviso(), /quedaron cambios sin guardar/);
         await pagina.keyboard.press('s');
@@ -430,6 +486,9 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
                 return nano.top >= 0 && nano.bottom <= barra.top + 1;
             }), true, `nano se abre a la vista a ${ancho} px`);
             await pagina.locator('.cli-nano-texto').fill('una línea bastante larga para que se parta en el móvil');
+            await pulsar('a.cli-siguiente');
+            assert.match(await pagina.locator('.cli-nano-texto').inputValue(), /^una línea/, `nano sigue abierto a ${ancho} px`);
+            assert.equal(await pagina.evaluate(() => scrollY), 0, `La página nueva se ve desde el principio a ${ancho} px`);
             await pagina.locator('.cli-nano-tecla', { hasText: 'Salir' }).click();
             assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `nano cabe en ${ancho} px`);
             await pagina.locator('.cli-nano-tecla', { hasText: 'No' }).click();

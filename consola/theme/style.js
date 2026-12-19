@@ -125,7 +125,8 @@
                     '  Ctrl+O   guarda (también Ctrl+S)',
                     '  Ctrl+X   sale; si hay texto seleccionado, lo corta',
                     '',
-                    'Con cambios sin guardar, pregunta antes de salir. Si se cierra la página,',
+                    'Al pasar de página sigue abierto, con el texto como estaba.',
+                    'Con cambios sin guardar, pregunta antes de salir. Si se cierra la pestaña,',
                     'quedan en notas.txt.save y nano ofrece recuperarlos.'],
                 cat: ['Uso: cat ARCHIVO',
                     'Muestra un archivo tuyo, como notas.txt, y permite descargarlo.',
@@ -301,7 +302,8 @@
                     '  Ctrl+O   desa (també Ctrl+S)',
                     '  Ctrl+X   surt; si hi ha text seleccionat, el retalla',
                     '',
-                    'Amb canvis sense desar, pregunta abans de sortir. Si es tanca la pàgina,',
+                    'En canviar de pàgina continua obert, amb el text com estava.',
+                    'Amb canvis sense desar, pregunta abans de sortir. Si es tanca la pestanya,',
                     'queden a notes.txt.save i nano ofereix recuperar-los.'],
                 cat: ['Ús: cat FITXER',
                     'Mostra un fitxer teu, com notes.txt, i permet descarregar-lo.',
@@ -477,7 +479,8 @@
                     '  Ctrl+O   garda (tamén Ctrl+S)',
                     '  Ctrl+X   sae; se hai texto seleccionado, córtao',
                     '',
-                    'Con cambios sen gardar, pregunta antes de saír. Se se pecha a páxina,',
+                    'Ao pasar de páxina segue aberto, co texto como estaba.',
+                    'Con cambios sen gardar, pregunta antes de saír. Se se pecha a lapela,',
                     'quedan en notas.txt.save e nano ofrece recuperalos.'],
                 cat: ['Uso: cat FICHEIRO',
                     'Amosa un ficheiro teu, como notas.txt, e permite descargalo.',
@@ -653,7 +656,8 @@
                     '  Ctrl+O   gorde egiten du (Ctrl+S ere bai)',
                     '  Ctrl+X   irten egiten da; testua hautatuta badago, ebaki egiten du',
                     '',
-                    'Gorde gabeko aldaketak badaude, irten aurretik galdetzen du. Orria ixten bada,',
+                    'Orriz aldatzean irekita jarraitzen du, testua zegoen bezala.',
+                    'Gorde gabeko aldaketak badaude, irten aurretik galdetzen du. Fitxa ixten bada,',
                     'oharrak.txt.save fitxategian geratzen dira, eta nano-k berreskuratzea eskaintzen du.'],
                 cat: ['Erabilera: cat FITXATEGIA',
                     'Zure fitxategi bat erakusten du, oharrak.txt adibidez, eta deskargatzen uzten du.',
@@ -829,7 +833,8 @@
                     '  Ctrl+O   save (Ctrl+S too)',
                     '  Ctrl+X   exit; if there is selected text, cut it',
                     '',
-                    'With unsaved changes, it asks before closing. If the page is closed,',
+                    'It stays open when you go to another page, with the text as it was.',
+                    'With unsaved changes, it asks before closing. If the tab is closed,',
                     'they stay in notes.txt.save and nano offers to recover them.'],
                 cat: ['Usage: cat FILE',
                     'Show one of your files, such as notes.txt, and let you download it.',
@@ -1990,7 +1995,8 @@
 
     // El editor va debajo de la página, como una división de tmux: en la ventana ancha se lee
     // mientras se escribe. Mientras está abierto, la terminal está ocupada y no hay prompt.
-    function abrirNano(nombre, archivos) {
+    // «previo» es el editor que estaba abierto en la página de la que se viene (recuperarNano).
+    function abrirNano(nombre, archivos, previo) {
         var nano = {
             nombre: nombre,
             // Lo que hay guardado, para saber si el texto ha cambiado y si lo ha cambiado otra pestaña.
@@ -2005,6 +2011,8 @@
         titulo.append(crear('span', 'cli-nano-programa', 'nano'), crear('span', 'cli-nano-nombre', nombre), nano.estado);
         nano.texto = crear('textarea', 'cli-nano-texto');
         nano.texto.setAttribute('aria-label', mensaje('nanoTexto', nombre));
+        // Al volver «atrás», que el navegador no ponga el texto que había entonces: vale el último.
+        nano.texto.setAttribute('autocomplete', 'off');
         nano.texto.value = sinSaltoFinal(nano.guardado || '');
         nano.mensaje = crear('p', 'cli-nano-mensaje');
         nano.mensaje.id = 'cli-nano-mensaje';
@@ -2014,6 +2022,9 @@
         nano.texto.addEventListener('input', function () {
             nano.mensaje.textContent = '';
             marcarModificado();
+            // A cada cambio, y no solo al salir: al ir «atrás», Chrome enseña la página guardada
+            // antes de que esta reciba «pagehide».
+            anotarNano();
         });
         nano.nodo.addEventListener('keydown', teclaDeNano);
 
@@ -2021,7 +2032,9 @@
         piezas.formulario.hidden = true;
         document.querySelector('.exe-web-site main.page').after(nano.nodo);
         ponerTeclas();
-        escribirAlFinal();
+        if (previo) seguirEnNano(previo, archivos);
+        else escribirAlFinal();
+        if (previo && modificado()) return;
         if (tiene(archivos, nombre + '.save')) {
             preguntar(mensaje('nanoBorrador'), function () {
                 nano.borrador = true;
@@ -2030,10 +2043,24 @@
                 escribirAlFinal();
             }, function () {
                 quitarBorrador();
-            });
+            }, null, Boolean(previo));
         } else if (nano.guardado === null) {
             nano.mensaje.textContent = mensaje('nanoNuevo');
         }
+    }
+
+    // Sin llevar el foco ni mover la página: se ha pasado a otra para leerla. Lo que se teclee va
+    // al editor, donde estaba el cursor (escribirEnTerminal).
+    function seguirEnNano(previo, archivos) {
+        var nano = piezas.nano;
+        if (previo.texto !== sinSaltoFinal(previo.guardado || '')) {
+            nano.texto.value = previo.texto;
+            nano.guardado = previo.guardado;
+            nano.borrador = tiene(archivos, nano.nombre + '.save');
+        }
+        nano.texto.setSelectionRange(previo.inicio, previo.fin);
+        nano.texto.scrollTop = previo.desplazado;
+        marcarModificado();
     }
 
     function escribirAlFinal() {
@@ -2079,7 +2106,8 @@
     }
 
     // Una pregunta en la línea de mensajes, como las de nano: se contesta con la letra o con su botón.
-    function preguntar(pregunta, siSi, siNo, siCancela) {
+    // Con «sinFoco», la pregunta espera a que se vaya a ella.
+    function preguntar(pregunta, siSi, siNo, siCancela, sinFoco) {
         var nano = piezas.nano;
         var responder = function (accion) {
             return function () {
@@ -2104,6 +2132,7 @@
             botones.push(tecla('^C', mensaje('nanoCancelar'), nano.respuestas.cancela));
         }
         botones.forEach(function (boton) { boton.setAttribute('aria-describedby', nano.mensaje.id); });
+        if (sinFoco) return;
         botones[0].focus();
         enseñarNano();
     }
@@ -2176,11 +2205,56 @@
     }
 
     function cerrarNano() {
+        quitarNano();
+        anotarNano();
+        // En la ventana ancha se estaba leyendo: la página se queda donde estaba.
+        piezas.campo.focus({ preventScroll: ventanaFija.matches });
+    }
+
+    function quitarNano() {
         piezas.nano.nodo.remove();
         piezas.nano = null;
         piezas.formulario.hidden = false;
-        // En la ventana ancha se estaba leyendo: la página se queda donde estaba.
-        piezas.campo.focus({ preventScroll: ventanaFija.matches });
+    }
+
+    // El editor sigue abierto al pasar de página: se anota en la pestaña (sessionStorage) lo que
+    // hace falta para dejarlo igual en la siguiente.
+    function anotarNano() {
+        var nano = piezas.nano;
+        var clave = 'cli-nano:' + estado.raiz.nombre;
+        try {
+            if (!nano) return sessionStorage.removeItem(clave);
+            sessionStorage.setItem(clave, JSON.stringify({
+                nombre: nano.nombre,
+                guardado: nano.guardado,
+                texto: nano.texto.value,
+                inicio: nano.texto.selectionStart,
+                fin: nano.texto.selectionEnd,
+                desplazado: nano.texto.scrollTop,
+            }));
+        } catch (error) {
+            // Sin almacenamiento, se cierra al pasar de página; los cambios quedan en «.save».
+        }
+    }
+
+    // También al volver con el botón «atrás», cuando el navegador enseña la página como se dejó:
+    // vale lo último que se hizo con el editor, no lo que había entonces.
+    function recuperarNano() {
+        var previo = null;
+        try {
+            previo = JSON.parse(sessionStorage.getItem('cli-nano:' + estado.raiz.nombre));
+        } catch (error) {
+            // Sin almacenamiento, no hay nada que recuperar.
+        }
+        if (piezas.nano) quitarNano();
+        if (previo && typeof previo.nombre === 'string' && typeof previo.texto === 'string') {
+            abrirNano(previo.nombre, leerArchivos(), previo);
+        }
+    }
+
+    function dejarPagina() {
+        guardarBorrador();
+        anotarNano();
     }
 
     // Al dejar la página con cambios, el texto queda en «notas.txt.save», como hace nano cuando se
@@ -2500,10 +2574,23 @@
         });
         document.addEventListener('keydown', desplazarVentana);
         document.addEventListener('keydown', escribirEnTerminal);
-        window.addEventListener('pagehide', guardarBorrador);
+        document.addEventListener('keydown', atajoDeNano);
+        window.addEventListener('pagehide', dejarPagina);
         document.addEventListener('visibilitychange', function () {
-            if (document.visibilityState === 'hidden') guardarBorrador();
+            if (document.visibilityState === 'hidden') dejarPagina();
         });
+    }
+
+    function enUnCampo() {
+        var foco = document.activeElement;
+        return foco && (foco.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(foco.tagName));
+    }
+
+    // Los atajos de nano valen también mientras se lee la página. La respuesta a una pregunta no:
+    // una letra suelta podría borrar lo que quedó sin guardar.
+    function atajoDeNano(evento) {
+        if (!piezas.nano || piezas.nano.respuestas || evento.defaultPrevented || enUnCampo()) return;
+        teclaDeNano(evento);
     }
 
     // Como en una terminal, basta con empezar a escribir: si el foco no está en un campo
@@ -2514,8 +2601,7 @@
         if (!campo || evento.defaultPrevented || evento.isComposing) return;
         if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
         if (evento.key.length !== 1 || evento.key === ' ') return;
-        var foco = document.activeElement;
-        if (foco && (foco.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(foco.tagName))) return;
+        if (enUnCampo()) return;
         if (document.body.classList.contains('cli-arbol-abierto')) mostrarArbol(false);
         if (piezas.nano) {
             if (piezas.nano.respuestas) return;
@@ -2590,7 +2676,9 @@
 
         anotarPagina();
         window.addEventListener('pageshow', function (evento) {
-            if (evento.persisted) anotarPagina();
+            if (!evento.persisted) return;
+            anotarPagina();
+            recuperarNano();
         });
 
         construirTitulo(pantalla, principal, carpeta);
@@ -2600,6 +2688,7 @@
         construirPie(pantalla);
         mostrarArbol(false);
         escuchar();
+        recuperarNano();
         document.body.classList.add('cli-lista');
     }
 
