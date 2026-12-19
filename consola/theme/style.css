@@ -941,6 +941,11 @@ body#tinymce pre {
     overflow-wrap: anywhere;
 }
 
+.exe-content .cli-sangrada {
+    padding-left: 4ch;
+    text-indent: -4ch;
+}
+
 .exe-content .cli-error {
     color: var(--cli-rojo-texto);
 }
@@ -950,7 +955,7 @@ body#tinymce pre {
     color: var(--cli-apagado);
 }
 
-/* La gráfica de plot: texto sin marco, con la curva en verde y los cortes en amarillo. */
+/* La gráfica de plot: texto sin marco, con la primera curva en verde y los cortes en amarillo. */
 .exe-content .cli-salida pre.cli-grafica {
     overflow-x: auto;
     margin: .25em 0;
@@ -966,8 +971,20 @@ body#tinymce pre {
     color: var(--cli-apagado);
 }
 
-.cli-grafica .cli-curva {
+.exe-content .cli-curva {
     color: var(--cli-verde);
+}
+
+.exe-content .cli-curva-2 {
+    color: var(--cli-azul);
+}
+
+.exe-content .cli-curva-3 {
+    color: var(--cli-magenta);
+}
+
+.exe-content .cli-curva-4 {
+    color: var(--cli-cian);
 }
 
 .cli-grafica .cli-corte {
@@ -990,7 +1007,26 @@ body#tinymce pre {
     color: var(--cli-texto);
 }
 
-/* «Volver a la página» tras grep: un enlace de la salida, no un botón enmarcado. */
+/* Los archivos de quien lee, como notas.txt: no son enlaces, se ven con cat. */
+.exe-content .cli-ls-propio {
+    margin-right: 2ch;
+}
+
+/* La tabla de valores de table: ajustada a los números, que se alinean por la derecha. */
+.exe-content .cli-salida table.cli-tabla {
+    margin: .25em 0;
+}
+
+.exe-content .cli-salida .cli-tabla :is(th, td) {
+    padding: .1em 1ch;
+    text-align: right;
+}
+
+.exe-content .cli-salida .cli-tabla tbody th {
+    border-bottom: 1px dashed var(--cli-linea);
+}
+
+/* «Volver a la página» tras grep y «Descargar notas.txt» tras cat: enlaces de la salida, no botones enmarcados. */
 .exe-content .cli-salida .cli-volver {
     min-height: 0;
     padding: 0;

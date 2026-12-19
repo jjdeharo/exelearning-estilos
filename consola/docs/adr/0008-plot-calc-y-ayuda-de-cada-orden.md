@@ -26,8 +26,8 @@ Juanjo pidió más órdenes para la terminal y preguntó si se podían dibujar g
 ## Alternativas descartadas
 
 - **`pwd` y `tree`**: repiten lo que ya enseñan el prompt y el índice.
-- **`echo`, `date` y `whoami`**: adorno, no ayudan a quien lee.
-- **Varias funciones en un mismo `plot`** (separadas por comas, como en gnuplot): se deja para cuando se pida.
+- **`whoami`**: adorno, no ayuda a quien lee. `echo` y `date` se descartaron también aquí y se añadieron después, para las notas (ADR 10).
+- **Varias funciones en un mismo `plot`** (separadas por comas, como en gnuplot): se dejó para cuando se pidiera, y se añadió después (ADR 10).
 - **`eval` o `Function` para las expresiones**: más corto, pero ejecutaría cualquier código escrito en la terminal.
 
 ## Validación

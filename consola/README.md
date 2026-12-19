@@ -24,14 +24,22 @@ El ejemplo que lo acompaña, **«Ecuaciones de segundo grado»**, tiene 13 pági
   | Orden | Qué hace |
   |---|---|
   | `ls` | lista las páginas de la carpeta, con enlaces: las carpetas en azul y con `/` |
-  | `cd PÁGINA` | abre una página; admite rutas (`cd ../actividades/test`), `cd ..` sube un nivel y `cd` vuelve al inicio |
+  | `cd PÁGINA` | abre una página; admite rutas (`cd ../actividades/test`), `cd ..` sube un nivel, `cd` vuelve al inicio y `cd -`, a la página de antes |
   | `grep PALABRA` | busca en todo el recurso con el buscador de eXeLearning |
-  | `plot FUNCIÓN` | dibuja la gráfica con caracteres, como gnuplot: `plot [-3:5] x^2-2x-3`; marca los cortes con el eje X y los dice con números debajo |
+  | `plot FUNCIÓN` | dibuja la gráfica con caracteres, como gnuplot: `plot [-3:5] x^2-2x-3`; marca los cortes con el eje X y los dice con números debajo. Con varias funciones (`plot x^2, 2x+3`, hasta cuatro) dibuja todas y dice dónde se cortan |
+  | `table FUNCIÓN` | la tabla de valores: `table [-3:3] x^2-2x-3`; el tercer número del intervalo es el paso (`[0:2:0.5]`) y admite también varias funciones |
   | `calc EXPRESIÓN` | calcula: `calc 2*5^2-50` |
+  | `factor NÚMERO` | descompone en factores primos: `factor 60` da `60: 2 2 3 5` |
+  | `echo TEXTO` | escribe un texto; `echo TEXTO >> notas.txt` lo apunta |
+  | `cat ARCHIVO` | muestra un archivo propio, como `notas.txt`, y permite descargarlo; con el nombre de una página, la abre |
+  | `rm ARCHIVO` | borra un archivo propio |
+  | `date` | dice la fecha y la hora |
   | `clear` | borra la terminal |
-  | `help` | explica las órdenes; `help ORDEN` u `ORDEN --help`, cómo se usa cada una |
+  | `help` | explica las órdenes; `help ORDEN`, `man ORDEN` u `ORDEN --help`, cómo se usa cada una |
 
-  `plot` y `calc` se escriben como en la calculadora: `x^2` (o `x**2`), `2x`, `sqrt`, `abs`, `sin`, `cos`, `tan`, `ln`, `log` (decimal), `exp` y `pi`. Basta con empezar a escribir: si el cursor no está en un campo, lo tecleado va al prompt. Las flechas ↑ y ↓ recuperan las órdenes anteriores, también tras cambiar de página. El tabulador completa el nombre de una orden o de una página; con la línea vacía, pasa al siguiente control, como en el resto de la página. Las respuestas se anuncian a los lectores de pantalla.
+  **Notas.** Con `>>` se apunta en un archivo lo que responde una orden: `echo repasar el discriminante >> notas.txt`, `date >> notas.txt`, `calc 2*5^2-50 >> notas.txt`. Los archivos valen para todas las páginas del recurso y se guardan solo en el navegador de quien lee: no se envían a ningún sitio, pero en un ordenador compartido los puede leer quien use después el mismo navegador, y se pierden si se borran sus datos. `cat notas.txt` permite descargarlos.
+
+  `plot`, `table` y `calc` se escriben como en la calculadora: `x^2` (o `x**2`), `2x`, `sqrt`, `abs`, `sin`, `cos`, `tan`, `ln`, `log` (decimal), `exp` y `pi`. Basta con empezar a escribir: si el cursor no está en un campo, lo tecleado va al prompt. Las flechas ↑ y ↓ recuperan las órdenes anteriores, también tras cambiar de página. El tabulador completa el nombre de una orden o de una página; con la línea vacía, pasa al siguiente control, como en el resto de la página. Las respuestas se anuncian a los lectores de pantalla.
 - **La barra de `tmux`.** Verde con texto negro: la sesión, «Anterior», «Índice», «Siguiente», el número de página y la hora.
 - **Cajas.** Las de texto llevan el título en verde; las actividades se enmarcan con doble línea, como una ventana de `dialog`. Los botones son texto verde enmarcado, como `[ Comprobar ]`.
 - **Sin JavaScript o al imprimir**, el contenido se lee como una página normal. Al imprimir, en tinta oscura sobre papel blanco.

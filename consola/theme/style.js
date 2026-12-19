@@ -33,11 +33,19 @@
             ayuda: ['Órdenes disponibles:',
                 '  ls              lista las páginas de esta carpeta',
                 '  cd PÁGINA       abre una página; «cd ..» sube un nivel y «cd» vuelve al inicio',
+                '  cd -            vuelve a la página en la que estabas antes',
                 '  grep PALABRA    busca una palabra en todo el recurso',
                 '  plot FUNCIÓN    dibuja una función: plot [-3:5] x^2-2x-3',
+                '  table FUNCIÓN   tabla de valores: table [-3:3] x^2-2x-3',
                 '  calc EXPRESIÓN  calcula: calc 2*5^2-50',
+                '  factor NÚMERO   descompone en factores primos: factor 60',
+                '  echo TEXTO      escribe un texto; para apuntarlo: echo TEXTO >> notas.txt',
+                '  cat ARCHIVO     muestra un archivo: cat notas.txt',
+                '  rm ARCHIVO      borra un archivo: rm notas.txt',
+                '  date            dice la fecha y la hora',
                 '  clear           borra la terminal',
                 '  help            muestra esta ayuda',
+                '  man ORDEN       explica cómo se usa una orden',
                 'Cada orden explica cómo se usa con --help, por ejemplo plot --help.',
                 'Las flechas ↑ y ↓ recuperan las órdenes anteriores; el tabulador completa los nombres.'],
             usos: {
@@ -50,6 +58,7 @@
                     '  cd PÁGINA   abre esa página de esta carpeta',
                     '  cd ..       sube a la carpeta de arriba',
                     '  cd          vuelve al inicio',
+                    '  cd -        vuelve a la página en la que estabas antes',
                     'Escribe el principio del nombre y pulsa el tabulador para completarlo.'],
                 grep: ['Uso: grep PALABRA',
                     'Busca una palabra en todas las páginas y muestra dónde aparece.'],
@@ -59,6 +68,9 @@
                     '  plot x^2-2x-3          entre x = -10 y x = 10',
                     '  plot [-3:5] x^2-2x-3   entre x = -3 y x = 5',
                     '  plot [-3:5] [-5:6] x^2 también fija el alto',
+                    '',
+                    'Varias funciones, hasta cuatro, separadas por coma y espacio:',
+                    '  plot [-3:4] x^2, 2x+3  dibuja las dos y dice dónde se cortan',
                     '',
                     'Se escribe como en la calculadora:',
                     '  potencias  x^2  (o x**2)',
@@ -79,6 +91,44 @@
                     '  calc 3^2-2*3-3     comprueba que x = 3 es solución',
                     '',
                     'Se escribe como en plot (plot --help), sin la x.'],
+                table: ['Uso: table [INTERVALO] FUNCIÓN',
+                    'Escribe la tabla de valores de una función de x.',
+                    '',
+                    '  table x^2-2x-3           de x = -5 a x = 5',
+                    '  table [-3:3] x^2-2x-3    de x = -3 a x = 3',
+                    '  table [0:2:0.5] x^2      de 0,5 en 0,5',
+                    '  table [-3:3] x^2, 2x+3   dos funciones a la vez',
+                    '',
+                    'La función se escribe como en plot (plot --help).'],
+                factor: ['Uso: factor NÚMERO…',
+                    'Descompone números enteros en factores primos.',
+                    '',
+                    '  factor 60      da 60: 2 2 3 5',
+                    '  factor 12 18   descompone los dos'],
+                echo: ['Uso: echo TEXTO [>> ARCHIVO]',
+                    'Escribe un texto en la terminal o lo apunta en un archivo.',
+                    '',
+                    '  echo hola                                    escribe hola',
+                    '  echo repasar el discriminante >> notas.txt   lo apunta al final de notas.txt',
+                    '  date >> notas.txt                            apunta la fecha',
+                    '',
+                    'También se apunta lo que responden otras órdenes: calc 2*5^2-50 >> notas.txt',
+                    'cat notas.txt muestra lo apuntado y permite descargarlo; rm notas.txt lo borra.',
+                    'Los archivos se guardan solo en este navegador: no se envían a ningún sitio,',
+                    'pero los puede leer quien use después este mismo navegador.'],
+                cat: ['Uso: cat ARCHIVO',
+                    'Muestra un archivo tuyo, como notas.txt, y permite descargarlo.',
+                    'Con el nombre de una página del recurso, la abre.',
+                    'echo --help explica cómo se toman notas.'],
+                rm: ['Uso: rm ARCHIVO',
+                    'Borra un archivo tuyo, como notas.txt. No se puede recuperar.',
+                    'Las páginas del recurso no se pueden borrar.'],
+                date: ['Uso: date',
+                    'Dice la fecha y la hora.',
+                    '',
+                    '  date >> notas.txt   apunta la fecha en tus notas'],
+                man: ['Uso: man ORDEN',
+                    'Explica cómo se usa una orden, como ORDEN --help.'],
                 clear: ['Uso: clear',
                     'Borra lo escrito en la terminal.'],
                 help: ['Uso: help [ORDEN]',
@@ -86,7 +136,7 @@
                     'También vale ORDEN --help.'],
             },
             noOrden: 'bash: %s: orden no encontrada. Escribe help para ver las órdenes.',
-            sinAyuda: 'help: no hay ayuda sobre «%s». Escribe help para ver las órdenes.',
+            sinAyuda: '%s: no hay ayuda sobre «%s». Escribe help para ver las órdenes.',
             masAyuda: 'Escribe %s --help para ver cómo se usa.',
             noExiste: 'bash: cd: %s: No existe el archivo o el directorio',
             resultados: '%s: resultados arriba.',
@@ -97,24 +147,55 @@
             conX: 'calc: calcula números; para usar la x, dibuja la función con plot.',
             noReal: 'calc: el resultado no es un número real',
             infinito: 'calc: división entre cero',
-            intervalo: 'plot: el intervalo se escribe con dos números de menor a mayor, así: [-3:5]',
+            intervalo: '%s: el intervalo se escribe con dos números de menor a mayor, así: [-3:5]',
             sinValores: 'plot: la función no tiene valores reales entre x = %s y x = %s',
             grafica: 'Gráfica de y = %s entre x = %s y x = %s',
             cortes: '# corta el eje X en %s',
             muchosCortes: '# corta el eje X %s veces entre x = %s y x = %s',
             sinCortes: '# no corta el eje X entre x = %s y x = %s',
             y: 'y',
+            sinAnterior: 'bash: cd: todavía no has estado en otra página',
+            noExisteArchivo: '%s: %s: No existe el archivo o el directorio',
+            guardado: '# guardado en %s; para verlo: cat %s',
+            borrado: '# borrado %s',
+            yaExiste: 'bash: %s: ya existe. Usa >> para añadir al final, o rm para borrarlo antes.',
+            esPagina: '%s: %s: es una página del recurso; usa otro nombre, como notas.txt',
+            nombreMal: 'bash: %s: el nombre solo puede llevar letras, números, puntos y guiones, como notas.txt',
+            sinNombre: 'bash: falta el nombre del archivo, por ejemplo >> notas.txt',
+            sinGuardar: 'bash: %s: este navegador no deja guardar archivos',
+            noGuarda: '%s: lo que responde esta orden no se puede guardar en un archivo',
+            descargar: 'Descargar %s',
+            demasiadas: '%s: como mucho, cuatro funciones a la vez',
+            decimal: '# «%s» se ha leído como un decimal; para separar dos funciones, deja un espacio después de la coma',
+            seCortan: 'se cortan en %s',
+            noSeCortan: 'no se cortan entre x = %s y x = %s',
+            muchasVeces: 'se cortan en más de ocho puntos entre x = %s y x = %s',
+            coinciden: 'son iguales entre x = %s y x = %s',
+            paso: 'table: el paso es un número mayor que cero y la tabla tiene como mucho 200 filas',
+            indefinido: 'no existe',
+            noEntero: 'factor: «%s» no es un entero positivo',
+            muyGrande: 'factor: «%s» es demasiado grande',
+            dias: 'dom lun mar mié jue vie sáb',
+            meses: 'ene feb mar abr may jun jul ago sep oct nov dic',
         },
         ca: {
             entrada: 'Terminal: escriu una ordre i prem Retorn. Escriu help per veure les ordres.',
             ayuda: ['Ordres disponibles:',
                 '  ls              llista les pàgines d\'aquesta carpeta',
                 '  cd PÀGINA       obre una pàgina; «cd ..» puja un nivell i «cd» torna a l\'inici',
+                '  cd -            torna a la pàgina on eres abans',
                 '  grep PARAULA    cerca una paraula en tot el recurs',
                 '  plot FUNCIÓ     dibuixa una funció: plot [-3:5] x^2-2x-3',
+                '  table FUNCIÓ    taula de valors: table [-3:3] x^2-2x-3',
                 '  calc EXPRESSIÓ  calcula: calc 2*5^2-50',
+                '  factor NOMBRE   descompon en factors primers: factor 60',
+                '  echo TEXT       escriu un text; per apuntar-lo: echo TEXT >> notes.txt',
+                '  cat FITXER      mostra un fitxer: cat notes.txt',
+                '  rm FITXER       esborra un fitxer: rm notes.txt',
+                '  date            diu la data i l\'hora',
                 '  clear           esborra el terminal',
                 '  help            mostra aquesta ajuda',
+                '  man ORDRE       explica com s\'usa una ordre',
                 'Cada ordre explica com s\'usa amb --help, per exemple plot --help.',
                 'Les fletxes ↑ i ↓ recuperen les ordres anteriors; el tabulador completa els noms.'],
             usos: {
@@ -127,6 +208,7 @@
                     '  cd PÀGINA   obre aquesta pàgina de la carpeta',
                     '  cd ..       puja a la carpeta de dalt',
                     '  cd          torna a l\'inici',
+                    '  cd -        torna a la pàgina on eres abans',
                     'Escriu el començament del nom i prem el tabulador per completar-lo.'],
                 grep: ['Ús: grep PARAULA',
                     'Cerca una paraula en totes les pàgines i mostra on apareix.'],
@@ -136,6 +218,9 @@
                     '  plot x^2-2x-3          entre x = -10 i x = 10',
                     '  plot [-3:5] x^2-2x-3   entre x = -3 i x = 5',
                     '  plot [-3:5] [-5:6] x^2 també fixa l\'alçada',
+                    '',
+                    'Diverses funcions, fins a quatre, separades per coma i espai:',
+                    '  plot [-3:4] x^2, 2x+3  dibuixa les dues i diu on es tallen',
                     '',
                     'S\'escriu com a la calculadora:',
                     '  potències  x^2  (o x**2)',
@@ -156,6 +241,44 @@
                     '  calc 3^2-2*3-3     comprova que x = 3 és solució',
                     '',
                     'S\'escriu com a plot (plot --help), sense la x.'],
+                table: ['Ús: table [INTERVAL] FUNCIÓ',
+                    'Escriu la taula de valors d\'una funció de x.',
+                    '',
+                    '  table x^2-2x-3           de x = -5 a x = 5',
+                    '  table [-3:3] x^2-2x-3    de x = -3 a x = 3',
+                    '  table [0:2:0.5] x^2      de 0,5 en 0,5',
+                    '  table [-3:3] x^2, 2x+3   dues funcions alhora',
+                    '',
+                    'La funció s\'escriu com a plot (plot --help).'],
+                factor: ['Ús: factor NOMBRE…',
+                    'Descompon nombres enters en factors primers.',
+                    '',
+                    '  factor 60      dona 60: 2 2 3 5',
+                    '  factor 12 18   descompon tots dos'],
+                echo: ['Ús: echo TEXT [>> FITXER]',
+                    'Escriu un text al terminal o l\'apunta en un fitxer.',
+                    '',
+                    '  echo hola                                    escriu hola',
+                    '  echo repassar el discriminant >> notes.txt   ho apunta al final de notes.txt',
+                    '  date >> notes.txt                            apunta la data',
+                    '',
+                    'També s\'apunta el que responen altres ordres: calc 2*5^2-50 >> notes.txt',
+                    'cat notes.txt mostra el que has apuntat i permet descarregar-ho; rm notes.txt ho esborra.',
+                    'Els fitxers es desen només en aquest navegador: no s\'envien enlloc,',
+                    'però els pot llegir qui faci servir després aquest mateix navegador.'],
+                cat: ['Ús: cat FITXER',
+                    'Mostra un fitxer teu, com notes.txt, i permet descarregar-lo.',
+                    'Amb el nom d\'una pàgina del recurs, l\'obre.',
+                    'echo --help explica com es prenen notes.'],
+                rm: ['Ús: rm FITXER',
+                    'Esborra un fitxer teu, com notes.txt. No es pot recuperar.',
+                    'Les pàgines del recurs no es poden esborrar.'],
+                date: ['Ús: date',
+                    'Diu la data i l\'hora.',
+                    '',
+                    '  date >> notes.txt   apunta la data a les teves notes'],
+                man: ['Ús: man ORDRE',
+                    'Explica com s\'usa una ordre, com ORDRE --help.'],
                 clear: ['Ús: clear',
                     'Esborra el que hi ha escrit al terminal.'],
                 help: ['Ús: help [ORDRE]',
@@ -163,7 +286,7 @@
                     'També val ORDRE --help.'],
             },
             noOrden: 'bash: %s: no s\'ha trobat l\'ordre. Escriu help per veure les ordres.',
-            sinAyuda: 'help: no hi ha ajuda sobre «%s». Escriu help per veure les ordres.',
+            sinAyuda: '%s: no hi ha ajuda sobre «%s». Escriu help per veure les ordres.',
             masAyuda: 'Escriu %s --help per veure com s\'usa.',
             noExiste: 'bash: cd: %s: No existeix el fitxer o el directori',
             resultados: '%s: resultats a dalt.',
@@ -174,24 +297,55 @@
             conX: 'calc: calcula números; per usar la x, dibuixa la funció amb plot.',
             noReal: 'calc: el resultat no és un nombre real',
             infinito: 'calc: divisió entre zero',
-            intervalo: 'plot: l\'interval s\'escriu amb dos números de menor a major, així: [-3:5]',
+            intervalo: '%s: l\'interval s\'escriu amb dos números de menor a major, així: [-3:5]',
             sinValores: 'plot: la funció no té valors reals entre x = %s i x = %s',
             grafica: 'Gràfica de y = %s entre x = %s i x = %s',
             cortes: '# talla l\'eix X a %s',
             muchosCortes: '# talla l\'eix X %s vegades entre x = %s i x = %s',
             sinCortes: '# no talla l\'eix X entre x = %s i x = %s',
             y: 'i',
+            sinAnterior: 'bash: cd: encara no has estat en cap altra pàgina',
+            noExisteArchivo: '%s: %s: No existeix el fitxer o el directori',
+            guardado: '# desat a %s; per veure-ho: cat %s',
+            borrado: '# esborrat %s',
+            yaExiste: 'bash: %s: ja existeix. Fes servir >> per afegir al final, o rm per esborrar-lo abans.',
+            esPagina: '%s: %s: és una pàgina del recurs; fes servir un altre nom, com notes.txt',
+            nombreMal: 'bash: %s: el nom només pot tenir lletres, números, punts i guions, com notes.txt',
+            sinNombre: 'bash: falta el nom del fitxer, per exemple >> notes.txt',
+            sinGuardar: 'bash: %s: aquest navegador no deixa desar fitxers',
+            noGuarda: '%s: el que respon aquesta ordre no es pot desar en un fitxer',
+            descargar: 'Descarrega %s',
+            demasiadas: '%s: com a màxim, quatre funcions alhora',
+            decimal: '# «%s» s\'ha llegit com un decimal; per separar dues funcions, deixa un espai després de la coma',
+            seCortan: 'es tallen a %s',
+            noSeCortan: 'no es tallen entre x = %s i x = %s',
+            muchasVeces: 'es tallen en més de vuit punts entre x = %s i x = %s',
+            coinciden: 'són iguals entre x = %s i x = %s',
+            paso: 'table: el pas és un nombre més gran que zero i la taula té com a màxim 200 files',
+            indefinido: 'no existeix',
+            noEntero: 'factor: «%s» no és un enter positiu',
+            muyGrande: 'factor: «%s» és massa gran',
+            dias: 'dg dl dt dc dj dv ds',
+            meses: 'gen febr març abr maig juny jul ag set oct nov des',
         },
         gl: {
             entrada: 'Terminal: escribe unha orde e preme Intro. Escribe help para ver as ordes.',
             ayuda: ['Ordes dispoñibles:',
                 '  ls              lista as páxinas deste cartafol',
                 '  cd PÁXINA       abre unha páxina; «cd ..» sobe un nivel e «cd» volve ao inicio',
+                '  cd -            volve á páxina na que estabas antes',
                 '  grep PALABRA    busca unha palabra en todo o recurso',
                 '  plot FUNCIÓN    debuxa unha función: plot [-3:5] x^2-2x-3',
+                '  table FUNCIÓN   táboa de valores: table [-3:3] x^2-2x-3',
                 '  calc EXPRESIÓN  calcula: calc 2*5^2-50',
+                '  factor NÚMERO   descompón en factores primos: factor 60',
+                '  echo TEXTO      escribe un texto; para apuntalo: echo TEXTO >> notas.txt',
+                '  cat FICHEIRO    amosa un ficheiro: cat notas.txt',
+                '  rm FICHEIRO     borra un ficheiro: rm notas.txt',
+                '  date            di a data e a hora',
                 '  clear           borra o terminal',
                 '  help            amosa esta axuda',
+                '  man ORDE        explica como se usa unha orde',
                 'Cada orde explica como se usa con --help, por exemplo plot --help.',
                 'As frechas ↑ e ↓ recuperan as ordes anteriores; o tabulador completa os nomes.'],
             usos: {
@@ -204,6 +358,7 @@
                     '  cd PÁXINA   abre esa páxina deste cartafol',
                     '  cd ..       sobe ao cartafol de arriba',
                     '  cd          volve ao inicio',
+                    '  cd -        volve á páxina na que estabas antes',
                     'Escribe o comezo do nome e preme o tabulador para completalo.'],
                 grep: ['Uso: grep PALABRA',
                     'Busca unha palabra en todas as páxinas e amosa onde aparece.'],
@@ -213,6 +368,9 @@
                     '  plot x^2-2x-3          entre x = -10 e x = 10',
                     '  plot [-3:5] x^2-2x-3   entre x = -3 e x = 5',
                     '  plot [-3:5] [-5:6] x^2 tamén fixa o alto',
+                    '',
+                    'Varias funcións, ata catro, separadas por coma e espazo:',
+                    '  plot [-3:4] x^2, 2x+3  debuxa as dúas e di onde se cortan',
                     '',
                     'Escríbese coma na calculadora:',
                     '  potencias  x^2  (ou x**2)',
@@ -233,6 +391,44 @@
                     '  calc 3^2-2*3-3     comproba que x = 3 é solución',
                     '',
                     'Escríbese coma en plot (plot --help), sen a x.'],
+                table: ['Uso: table [INTERVALO] FUNCIÓN',
+                    'Escribe a táboa de valores dunha función de x.',
+                    '',
+                    '  table x^2-2x-3           de x = -5 a x = 5',
+                    '  table [-3:3] x^2-2x-3    de x = -3 a x = 3',
+                    '  table [0:2:0.5] x^2      de 0,5 en 0,5',
+                    '  table [-3:3] x^2, 2x+3   dúas funcións á vez',
+                    '',
+                    'A función escríbese coma en plot (plot --help).'],
+                factor: ['Uso: factor NÚMERO…',
+                    'Descompón números enteiros en factores primos.',
+                    '',
+                    '  factor 60      dá 60: 2 2 3 5',
+                    '  factor 12 18   descompón os dous'],
+                echo: ['Uso: echo TEXTO [>> FICHEIRO]',
+                    'Escribe un texto no terminal ou apúntao nun ficheiro.',
+                    '',
+                    '  echo ola                                    escribe ola',
+                    '  echo repasar o discriminante >> notas.txt   apúntao ao final de notas.txt',
+                    '  date >> notas.txt                           apunta a data',
+                    '',
+                    'Tamén se apunta o que responden outras ordes: calc 2*5^2-50 >> notas.txt',
+                    'cat notas.txt amosa o apuntado e permite descargalo; rm notas.txt bórrao.',
+                    'Os ficheiros gárdanse só neste navegador: non se envían a ningún sitio,',
+                    'pero pódeos ler quen use despois este mesmo navegador.'],
+                cat: ['Uso: cat FICHEIRO',
+                    'Amosa un ficheiro teu, como notas.txt, e permite descargalo.',
+                    'Co nome dunha páxina do recurso, ábrea.',
+                    'echo --help explica como se toman notas.'],
+                rm: ['Uso: rm FICHEIRO',
+                    'Borra un ficheiro teu, como notas.txt. Non se pode recuperar.',
+                    'As páxinas do recurso non se poden borrar.'],
+                date: ['Uso: date',
+                    'Di a data e a hora.',
+                    '',
+                    '  date >> notas.txt   apunta a data nas túas notas'],
+                man: ['Uso: man ORDE',
+                    'Explica como se usa unha orde, como ORDE --help.'],
                 clear: ['Uso: clear',
                     'Borra o escrito no terminal.'],
                 help: ['Uso: help [ORDE]',
@@ -240,7 +436,7 @@
                     'Tamén vale ORDE --help.'],
             },
             noOrden: 'bash: %s: non se atopou a orde. Escribe help para ver as ordes.',
-            sinAyuda: 'help: non hai axuda sobre «%s». Escribe help para ver as ordes.',
+            sinAyuda: '%s: non hai axuda sobre «%s». Escribe help para ver as ordes.',
             masAyuda: 'Escribe %s --help para ver como se usa.',
             noExiste: 'bash: cd: %s: Non existe o ficheiro ou o directorio',
             resultados: '%s: resultados arriba.',
@@ -251,24 +447,55 @@
             conX: 'calc: calcula números; para usar a x, debuxa a función con plot.',
             noReal: 'calc: o resultado non é un número real',
             infinito: 'calc: división entre cero',
-            intervalo: 'plot: o intervalo escríbese con dous números de menor a maior, así: [-3:5]',
+            intervalo: '%s: o intervalo escríbese con dous números de menor a maior, así: [-3:5]',
             sinValores: 'plot: a función non ten valores reais entre x = %s e x = %s',
             grafica: 'Gráfica de y = %s entre x = %s e x = %s',
             cortes: '# corta o eixe X en %s',
             muchosCortes: '# corta o eixe X %s veces entre x = %s e x = %s',
             sinCortes: '# non corta o eixe X entre x = %s e x = %s',
             y: 'e',
+            sinAnterior: 'bash: cd: aínda non estiveches noutra páxina',
+            noExisteArchivo: '%s: %s: Non existe o ficheiro ou o directorio',
+            guardado: '# gardado en %s; para velo: cat %s',
+            borrado: '# borrado %s',
+            yaExiste: 'bash: %s: xa existe. Usa >> para engadir ao final, ou rm para borralo antes.',
+            esPagina: '%s: %s: é unha páxina do recurso; usa outro nome, como notas.txt',
+            nombreMal: 'bash: %s: o nome só pode levar letras, números, puntos e guións, como notas.txt',
+            sinNombre: 'bash: falta o nome do ficheiro, por exemplo >> notas.txt',
+            sinGuardar: 'bash: %s: este navegador non deixa gardar ficheiros',
+            noGuarda: '%s: o que responde esta orde non se pode gardar nun ficheiro',
+            descargar: 'Descargar %s',
+            demasiadas: '%s: como moito, catro funcións á vez',
+            decimal: '# «%s» leuse como un decimal; para separar dúas funcións, deixa un espazo despois da coma',
+            seCortan: 'córtanse en %s',
+            noSeCortan: 'non se cortan entre x = %s e x = %s',
+            muchasVeces: 'córtanse en máis de oito puntos entre x = %s e x = %s',
+            coinciden: 'son iguais entre x = %s e x = %s',
+            paso: 'table: o paso é un número maior ca cero e a táboa ten como moito 200 filas',
+            indefinido: 'non existe',
+            noEntero: 'factor: «%s» non é un enteiro positivo',
+            muyGrande: 'factor: «%s» é demasiado grande',
+            dias: 'dom lun mar mér xov ven sáb',
+            meses: 'xan feb mar abr mai xuñ xul ago set out nov dec',
         },
         eu: {
             entrada: 'Terminala: idatzi agindu bat eta sakatu Sartu. Idatzi help aginduak ikusteko.',
             ayuda: ['Erabil daitezkeen aginduak:',
                 '  ls              karpeta honetako orriak zerrendatzen ditu',
                 '  cd ORRIA        orri bat irekitzen du; «cd ..» maila bat igotzen da eta «cd» hasierara itzultzen da',
+                '  cd -            lehen zeunden orrira itzultzen da',
                 '  grep HITZA      hitz bat bilatzen du baliabide osoan',
                 '  plot FUNTZIOA   funtzio bat marrazten du: plot [-3:5] x^2-2x-3',
+                '  table FUNTZIOA  balio-taula: table [-3:3] x^2-2x-3',
                 '  calc ADIERAZPENA  kalkulatzen du: calc 2*5^2-50',
+                '  factor ZENBAKIA  faktore lehenetan deskonposatzen du: factor 60',
+                '  echo TESTUA     testu bat idazten du; apuntatzeko: echo TESTUA >> oharrak.txt',
+                '  cat FITXATEGIA  fitxategi bat erakusten du: cat oharrak.txt',
+                '  rm FITXATEGIA   fitxategi bat ezabatzen du: rm oharrak.txt',
+                '  date            data eta ordua esaten ditu',
                 '  clear           terminala garbitzen du',
                 '  help            laguntza hau erakusten du',
+                '  man AGINDUA     agindu bat nola erabili azaltzen du',
                 'Agindu bakoitzak --help-ekin azaltzen du nola erabili, adibidez plot --help.',
                 '↑ eta ↓ geziek aurreko aginduak berreskuratzen dituzte; tabulagailuak izenak osatzen ditu.'],
             usos: {
@@ -281,6 +508,7 @@
                     '  cd ORRIA    karpeta honetako orri hori irekitzen du',
                     '  cd ..       goiko karpetara igotzen da',
                     '  cd          hasierara itzultzen da',
+                    '  cd -        lehen zeunden orrira itzultzen da',
                     'Idatzi izenaren hasiera eta sakatu tabulagailua osatzeko.'],
                 grep: ['Erabilera: grep HITZA',
                     'Hitz bat bilatzen du orri guztietan eta non agertzen den erakusten du.'],
@@ -290,6 +518,9 @@
                     '  plot x^2-2x-3          x = -10 eta x = 10 artean',
                     '  plot [-3:5] x^2-2x-3   x = -3 eta x = 5 artean',
                     '  plot [-3:5] [-5:6] x^2 altuera ere finkatzen du',
+                    '',
+                    'Hainbat funtzio, lau gehienez, komaz eta zuriunez bereizita:',
+                    '  plot [-3:4] x^2, 2x+3  biak marrazten ditu eta non ebakitzen diren esaten du',
                     '',
                     'Kalkulagailuan bezala idazten da:',
                     '  berreturak  x^2  (edo x**2)',
@@ -310,6 +541,44 @@
                     '  calc 3^2-2*3-3     x = 3 soluzioa dela egiaztatzen du',
                     '',
                     'plot-en bezala idazten da (plot --help), x gabe.'],
+                table: ['Erabilera: table [TARTEA] FUNTZIOA',
+                    'x-ren funtzio baten balio-taula idazten du.',
+                    '',
+                    '  table x^2-2x-3           x = -5etik x = 5era',
+                    '  table [-3:3] x^2-2x-3    x = -3tik x = 3ra',
+                    '  table [0:2:0.5] x^2      0,5eko urratsekin',
+                    '  table [-3:3] x^2, 2x+3   bi funtzio batera',
+                    '',
+                    'Funtzioa plot-en bezala idazten da (plot --help).'],
+                factor: ['Erabilera: factor ZENBAKIA…',
+                    'Zenbaki osoak faktore lehenetan deskonposatzen ditu.',
+                    '',
+                    '  factor 60      60: 2 2 3 5 ematen du',
+                    '  factor 12 18   biak deskonposatzen ditu'],
+                echo: ['Erabilera: echo TESTUA [>> FITXATEGIA]',
+                    'Testu bat terminalean idazten du, edo fitxategi batean apuntatzen du.',
+                    '',
+                    '  echo kaixo                                         kaixo idazten du',
+                    '  echo diskriminatzailea errepasatu >> oharrak.txt   oharrak.txt-ren amaieran apuntatzen du',
+                    '  date >> oharrak.txt                                data apuntatzen du',
+                    '',
+                    'Beste agindu batzuen erantzuna ere apunta daiteke: calc 2*5^2-50 >> oharrak.txt',
+                    'cat oharrak.txt-k apuntatutakoa erakusten du eta deskargatzen uzten du; rm oharrak.txt-k ezabatzen du.',
+                    'Fitxategiak nabigatzaile honetan bakarrik gordetzen dira: ez dira inora bidaltzen,',
+                    'baina gero nabigatzaile hau bera erabiltzen duenak irakur ditzake.'],
+                cat: ['Erabilera: cat FITXATEGIA',
+                    'Zure fitxategi bat erakusten du, oharrak.txt adibidez, eta deskargatzen uzten du.',
+                    'Baliabideko orri baten izenarekin, orria irekitzen du.',
+                    'echo --help aginduak azaltzen du nola hartu oharrak.'],
+                rm: ['Erabilera: rm FITXATEGIA',
+                    'Zure fitxategi bat ezabatzen du, oharrak.txt adibidez. Ezin da berreskuratu.',
+                    'Baliabideko orriak ezin dira ezabatu.'],
+                date: ['Erabilera: date',
+                    'Data eta ordua esaten ditu.',
+                    '',
+                    '  date >> oharrak.txt   data zure oharretan apuntatzen du'],
+                man: ['Erabilera: man AGINDUA',
+                    'Agindu bat nola erabili azaltzen du, AGINDUA --help bezala.'],
                 clear: ['Erabilera: clear',
                     'Terminalean idatzitakoa garbitzen du.'],
                 help: ['Erabilera: help [AGINDUA]',
@@ -317,7 +586,7 @@
                     'AGINDUA --help ere balio du.'],
             },
             noOrden: 'bash: %s: ez da agindua aurkitu. Idatzi help aginduak ikusteko.',
-            sinAyuda: 'help: ez dago «%s»-ri buruzko laguntzarik. Idatzi help aginduak ikusteko.',
+            sinAyuda: '%s: ez dago «%s»-ri buruzko laguntzarik. Idatzi help aginduak ikusteko.',
             masAyuda: 'Idatzi %s --help nola erabili ikusteko.',
             noExiste: 'bash: cd: %s: Ez dago halako fitxategi edo direktoriorik',
             resultados: '%s: emaitzak goian.',
@@ -328,24 +597,55 @@
             conX: 'calc: zenbakiak kalkulatzen ditu; x erabiltzeko, marraztu funtzioa plot-ekin.',
             noReal: 'calc: emaitza ez da zenbaki erreala',
             infinito: 'calc: zeroz zatitzea',
-            intervalo: 'plot: tartea bi zenbakirekin idazten da, txikienetik handienera, honela: [-3:5]',
+            intervalo: '%s: tartea bi zenbakirekin idazten da, txikienetik handienera, honela: [-3:5]',
             sinValores: 'plot: funtzioak ez du balio errealik x = %s eta x = %s artean',
             grafica: 'y = %s funtzioaren grafikoa, x = %s eta x = %s artean',
             cortes: '# X ardatza ebakitzen du hemen: %s',
             muchosCortes: '# X ardatza %s aldiz ebakitzen du x = %s eta x = %s artean',
             sinCortes: '# ez du X ardatza ebakitzen x = %s eta x = %s artean',
             y: 'eta',
+            sinAnterior: 'bash: cd: oraindik ez zara beste orri batean egon',
+            noExisteArchivo: '%s: %s: Ez dago halako fitxategi edo direktoriorik',
+            guardado: '# gordeta: %s; ikusteko: cat %s',
+            borrado: '# ezabatuta: %s',
+            yaExiste: 'bash: %s: badago lehendik ere. Erabili >> amaieran gehitzeko, edo rm aurretik ezabatzeko.',
+            esPagina: '%s: %s: baliabideko orri bat da; erabili beste izen bat, oharrak.txt adibidez',
+            nombreMal: 'bash: %s: izenak letrak, zenbakiak, puntuak eta marratxoak bakarrik izan ditzake, oharrak.txt adibidez',
+            sinNombre: 'bash: fitxategiaren izena falta da, adibidez >> oharrak.txt',
+            sinGuardar: 'bash: %s: nabigatzaile honek ez du fitxategiak gordetzen uzten',
+            noGuarda: '%s: agindu honen erantzuna ezin da fitxategi batean gorde',
+            descargar: 'Deskargatu %s',
+            demasiadas: '%s: gehienez lau funtzio batera',
+            decimal: '# «%s» zenbaki hamartar gisa irakurri da; bi funtzio bereizteko, utzi zuriune bat komaren ondoren',
+            seCortan: 'hemen ebakitzen dira: %s',
+            noSeCortan: 'ez dira ebakitzen x = %s eta x = %s artean',
+            muchasVeces: 'zortzi puntu baino gehiagotan ebakitzen dira x = %s eta x = %s artean',
+            coinciden: 'berdinak dira x = %s eta x = %s artean',
+            paso: 'table: urratsa zero baino handiagoa da, eta taulak 200 errenkada ditu gehienez',
+            indefinido: 'ez da existitzen',
+            noEntero: 'factor: «%s» ez da zenbaki oso positiboa',
+            muyGrande: 'factor: «%s» handiegia da',
+            dias: 'ig al ar az og or lr',
+            meses: 'urt ots mar api mai eka uzt abu ira urr aza abe',
         },
         en: {
             entrada: 'Terminal: type a command and press Enter. Type help to see the commands.',
             ayuda: ['Available commands:',
                 '  ls              list the pages in this folder',
                 '  cd PAGE         open a page; "cd .." goes up one level and "cd" goes back to the start',
+                '  cd -            go back to the page you were on before',
                 '  grep WORD       search the whole resource for a word',
                 '  plot FUNCTION   draw a function: plot [-3:5] x^2-2x-3',
+                '  table FUNCTION  table of values: table [-3:3] x^2-2x-3',
                 '  calc EXPRESSION calculate: calc 2*5^2-50',
+                '  factor NUMBER   break a number into prime factors: factor 60',
+                '  echo TEXT       print a text; to write it down: echo TEXT >> notes.txt',
+                '  cat FILE        show a file: cat notes.txt',
+                '  rm FILE         delete a file: rm notes.txt',
+                '  date            print the date and time',
                 '  clear           clear the terminal',
                 '  help            show this help',
+                '  man COMMAND     explain how to use a command',
                 'Every command explains how to use it with --help, for example plot --help.',
                 'The ↑ and ↓ arrows bring back earlier commands; Tab completes names.'],
             usos: {
@@ -358,6 +658,7 @@
                     '  cd PAGE     open that page in this folder',
                     '  cd ..       go up to the folder above',
                     '  cd          go back to the start',
+                    '  cd -        go back to the page you were on before',
                     'Type the beginning of the name and press Tab to complete it.'],
                 grep: ['Usage: grep WORD',
                     'Search every page for a word and show where it appears.'],
@@ -367,6 +668,9 @@
                     '  plot x^2-2x-3          from x = -10 to x = 10',
                     '  plot [-3:5] x^2-2x-3   from x = -3 to x = 5',
                     '  plot [-3:5] [-5:6] x^2 also sets the height',
+                    '',
+                    'Several functions, up to four, separated by a comma and a space:',
+                    '  plot [-3:4] x^2, 2x+3  draws both and says where they cross',
                     '',
                     'Write it as on a calculator:',
                     '  powers     x^2  (or x**2)',
@@ -387,6 +691,44 @@
                     '  calc 3^2-2*3-3     checks that x = 3 is a solution',
                     '',
                     'Written as in plot (plot --help), without x.'],
+                table: ['Usage: table [RANGE] FUNCTION',
+                    'Print the table of values of a function of x.',
+                    '',
+                    '  table x^2-2x-3           from x = -5 to x = 5',
+                    '  table [-3:3] x^2-2x-3    from x = -3 to x = 3',
+                    '  table [0:2:0.5] x^2      in steps of 0.5',
+                    '  table [-3:3] x^2, 2x+3   two functions at once',
+                    '',
+                    'Write the function as in plot (plot --help).'],
+                factor: ['Usage: factor NUMBER…',
+                    'Break whole numbers into prime factors.',
+                    '',
+                    '  factor 60      gives 60: 2 2 3 5',
+                    '  factor 12 18   does both'],
+                echo: ['Usage: echo TEXT [>> FILE]',
+                    'Print a text in the terminal or write it down in a file.',
+                    '',
+                    '  echo hello                                  prints hello',
+                    '  echo revise the discriminant >> notes.txt   adds it to the end of notes.txt',
+                    '  date >> notes.txt                           writes down the date',
+                    '',
+                    'You can also save what other commands answer: calc 2*5^2-50 >> notes.txt',
+                    'cat notes.txt shows your notes and lets you download them; rm notes.txt deletes them.',
+                    'Files are kept only in this browser: they are not sent anywhere,',
+                    'but anyone who uses this same browser later can read them.'],
+                cat: ['Usage: cat FILE',
+                    'Show one of your files, such as notes.txt, and let you download it.',
+                    'With the name of a page, open that page.',
+                    'echo --help explains how to take notes.'],
+                rm: ['Usage: rm FILE',
+                    'Delete one of your files, such as notes.txt. It cannot be recovered.',
+                    'The pages of the resource cannot be deleted.'],
+                date: ['Usage: date',
+                    'Print the date and time.',
+                    '',
+                    '  date >> notes.txt   writes the date in your notes'],
+                man: ['Usage: man COMMAND',
+                    'Explain how to use a command, like COMMAND --help.'],
                 clear: ['Usage: clear',
                     'Clear what is written in the terminal.'],
                 help: ['Usage: help [COMMAND]',
@@ -394,7 +736,7 @@
                     'COMMAND --help works too.'],
             },
             noOrden: 'bash: %s: command not found. Type help to see the commands.',
-            sinAyuda: 'help: no help on "%s". Type help to see the commands.',
+            sinAyuda: '%s: no help on "%s". Type help to see the commands.',
             masAyuda: 'Type %s --help to see how to use it.',
             noExiste: 'bash: cd: %s: No such file or directory',
             resultados: '%s: results above.',
@@ -405,16 +747,41 @@
             conX: 'calc: calculates numbers; to use x, draw the function with plot.',
             noReal: 'calc: the result is not a real number',
             infinito: 'calc: division by zero',
-            intervalo: 'plot: write the range as two numbers from lower to higher, like this: [-3:5]',
+            intervalo: '%s: write the range as two numbers from lower to higher, like this: [-3:5]',
             sinValores: 'plot: the function has no real values between x = %s and x = %s',
             grafica: 'Graph of y = %s from x = %s to x = %s',
             cortes: '# crosses the X axis at %s',
             muchosCortes: '# crosses the X axis %s times between x = %s and x = %s',
             sinCortes: '# does not cross the X axis between x = %s and x = %s',
             y: 'and',
+            sinAnterior: 'bash: cd: you have not been on another page yet',
+            noExisteArchivo: '%s: %s: No such file or directory',
+            guardado: '# saved in %s; to see it: cat %s',
+            borrado: '# deleted %s',
+            yaExiste: 'bash: %s: already exists. Use >> to add to the end, or rm to delete it first.',
+            esPagina: '%s: %s: is a page of the resource; use another name, such as notes.txt',
+            nombreMal: 'bash: %s: the name can only have letters, numbers, dots and hyphens, such as notes.txt',
+            sinNombre: 'bash: the file name is missing, for example >> notes.txt',
+            sinGuardar: 'bash: %s: this browser does not allow saving files',
+            noGuarda: '%s: what this command answers cannot be saved in a file',
+            descargar: 'Download %s',
+            demasiadas: '%s: four functions at once at most',
+            decimal: '# "%s" was read as a decimal; to separate two functions, leave a space after the comma',
+            seCortan: 'cross at %s',
+            noSeCortan: 'do not cross between x = %s and x = %s',
+            muchasVeces: 'cross at more than eight points between x = %s and x = %s',
+            coinciden: 'are equal between x = %s and x = %s',
+            paso: 'table: the step is a number greater than zero and the table has 200 rows at most',
+            indefinido: 'undefined',
+            noEntero: 'factor: "%s" is not a positive whole number',
+            muyGrande: 'factor: "%s" is too large',
+            dias: 'Sun Mon Tue Wed Thu Fri Sat',
+            meses: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
         },
     };
-    var ORDENES = ['calc', 'cd', 'clear', 'grep', 'help', 'ls', 'plot'];
+    var ORDENES = ['calc', 'cat', 'cd', 'clear', 'date', 'echo', 'factor', 'grep', 'help', 'ls', 'man', 'plot', 'rm', 'table'];
+    // Las que pueden guardar su respuesta en un archivo con «>>» o «>».
+    var CON_RESPUESTA = ['calc', 'cat', 'date', 'echo', 'factor', 'help', 'ls', 'man', 'plot', 'table'];
 
     var idioma = (raiz.lang || 'es').slice(0, 2);
     var estrecha = window.matchMedia('(max-width: 59.99rem)');
@@ -579,20 +946,24 @@
         construirTerminal(principal);
     }
 
-    /* ---------- La terminal: ls, cd, grep, plot, calc, clear y help ---------- */
+    /* ---------- La terminal: moverse y buscar (ls, cd, grep) ---------- */
 
     function mensaje(clave) {
         var lista = MENSAJES[idioma] || MENSAJES.en;
         var cadena = lista[clave];
         if (typeof cadena !== 'string') return cadena;
-        for (var i = 1; i < arguments.length; i++) cadena = cadena.replace('%s', arguments[i]);
-        return cadena;
+        var valores = arguments;
+        var i = 1;
+        // Con una función, lo que escribe quien lee (un «$&», un «%s») se copia tal cual.
+        return cadena.replace(/%s/g, function () { return valores[i++]; });
     }
 
     function escribir(lineas, clase) {
         [].concat(lineas).forEach(function (linea) {
             // Una línea vacía lleva un espacio para que ocupe su alto, como en la terminal.
-            piezas.salida.append(crear('div', 'cli-salida-linea' + (clase ? ' ' + clase : ''), String(linea) || ' '));
+            // Las que empiezan con sangría (las listas de la ayuda) la conservan al partirse.
+            var clases = ['cli-salida-linea', clase, /^ {2}\S/.test(linea) && 'cli-sangrada'].filter(Boolean).join(' ');
+            piezas.salida.append(crear('div', clases, String(linea) || ' '));
         });
     }
 
@@ -614,6 +985,9 @@
             enlace.href = entrada.pagina.enlace.href;
             enlace.title = entrada.pagina.titulo;
             linea.append(enlace, ' ');
+        });
+        Object.keys(leerArchivos()).sort().forEach(function (nombre) {
+            linea.append(crear('span', 'cli-ls-propio', nombre), ' ');
         });
         piezas.salida.append(linea);
     }
@@ -643,8 +1017,33 @@
         if (pagina && pagina !== estado.actual) location.href = pagina.enlace.href;
     }
 
+    // «cd -»: la página en la que se estaba antes, se llegara como se llegara a esta. Se guarda en
+    // la pestaña. También al volver con el botón «atrás», cuando el navegador no recarga la página.
+    function anotarPagina() {
+        var clave = 'cli-paginas:' + estado.raiz.nombre;
+        var actual = estado.actual ? estado.actual.enlace.href : '';
+        if (!actual) return;
+        try {
+            var paso = JSON.parse(sessionStorage.getItem(clave)) || {};
+            if (paso.actual !== actual) paso = { actual: actual, anterior: paso.actual || '' };
+            sessionStorage.setItem(clave, JSON.stringify(paso));
+            estado.anterior = paso.anterior;
+        } catch (error) {
+            // Sin almacenamiento, no hay página anterior.
+        }
+    }
+
+    function ordenCdAnterior() {
+        var anterior = estado.paginas.filter(function (pagina) {
+            return pagina.enlace.href === estado.anterior;
+        })[0];
+        if (!anterior) return escribir(mensaje('sinAnterior'), 'cli-error');
+        abrir(anterior);
+    }
+
     function ordenCd(argumento) {
         if (!argumento || argumento === '~') return abrir(estado.raiz);
+        if (argumento === '-') return ordenCdAnterior();
         var destino = resolver(argumento);
         if (!destino) return escribir(mensaje('noExiste', argumento), 'cli-error');
         abrir(destino);
@@ -684,7 +1083,7 @@
         if (hay && resultados) resultados.scrollIntoView({ block: 'start' });
     }
 
-    /* ---------- calc y plot: expresiones como en la calculadora ---------- */
+    /* ---------- calc, plot, table y factor: expresiones como en la calculadora ---------- */
 
     var FUNCIONES = {
         sqrt: Math.sqrt,
@@ -946,19 +1345,26 @@
         return [Math.floor(y0 / paso + 1e-9) * paso, Math.ceil(y1 / paso - 1e-9) * paso];
     }
 
+    function claseDeCurva(indice) {
+        return indice < 0 ? 'cli-eje' : 'cli-curva' + (indice ? ' cli-curva-' + (indice + 1) : '');
+    }
+
     // Cuántos caracteres caben a lo ancho en la salida de la terminal.
     function caracteresDeAncho() {
         var medida = crear('span', 'cli-salida-linea', '0000000000');
         medida.style.cssText = 'position:absolute;visibility:hidden;white-space:pre';
-        piezas.salida.append(medida);
+        piezas.pantalla.append(medida);
         var ancho = medida.getBoundingClientRect().width / 10;
         medida.remove();
-        return Math.floor(piezas.salida.clientWidth / (ancho || 10));
+        return Math.floor(piezas.pantalla.clientWidth / (ancho || 10));
     }
 
-    // Dibuja y = f(x) con caracteres, como la terminal «dumb» de gnuplot: ejes con «-», «|» y «+»,
-    // la curva con «*» y los cortes con el eje X con «o».
-    function dibujarGrafica(f, x0, x1, y0, y1, raices) {
+    // Un carácter por curva. No se usa «#», como en gnuplot, porque aquí empieza los comentarios.
+    var TRAZOS = '*@%$';
+
+    // Dibuja las funciones con caracteres, como la terminal «dumb» de gnuplot: ejes con «-», «|» y «+»,
+    // cada curva con su carácter y, con «o», los puntos que se señalan (los cortes).
+    function dibujarGrafica(funciones, x0, x1, y0, y1, puntos) {
         var filas = 21;
         var dy = (y1 - y0) / (filas - 1);
         var fila = function (y) { return Math.round((y1 - y) / dy); };
@@ -985,24 +1391,28 @@
         if (columna0 !== null) for (var r1 = 0; r1 < filas; r1++) poner(r1, columna0, '|');
         if (fila0 !== null && columna0 !== null) poner(fila0, columna0, '+');
 
-        var anterior = null;
-        var yAnterior = null;
-        for (var c2 = 0; c2 < columnas; c2++) {
-            var y = f(x0 + c2 * dx);
-            if (!isFinite(y)) {
-                anterior = null;
-                continue;
+        funciones.forEach(function (funcion, numeroDeCurva) {
+            var anterior = null;
+            var yAnterior = null;
+            for (var c2 = 0; c2 < columnas; c2++) {
+                var y = funcion.f(x0 + c2 * dx);
+                if (!isFinite(y)) {
+                    anterior = null;
+                    continue;
+                }
+                var actual = fila(y);
+                // Un salto mayor que todo el alto es una asíntota: no se une.
+                var unir = anterior !== null && Math.abs(y - yAnterior) <= y1 - y0;
+                var desde = unir && actual > anterior + 1 ? anterior + 1 : actual;
+                var hasta = unir && actual < anterior - 1 ? anterior - 1 : actual;
+                var arriba = Math.max(0, Math.min(desde, hasta));
+                var abajo = Math.min(filas - 1, Math.max(desde, hasta));
+                for (var r2 = arriba; r2 <= abajo; r2++) poner(r2, c2, TRAZOS.charAt(numeroDeCurva));
+                anterior = actual;
+                yAnterior = y;
             }
-            var actual = fila(y);
-            // Un salto mayor que todo el alto es una asíntota: no se une.
-            var unir = anterior !== null && Math.abs(y - yAnterior) <= y1 - y0;
-            var desde = unir && actual > anterior + 1 ? anterior + 1 : actual;
-            var hasta = unir && actual < anterior - 1 ? anterior - 1 : actual;
-            for (var r2 = Math.min(desde, hasta); r2 <= Math.max(desde, hasta); r2++) poner(r2, c2, '*');
-            anterior = actual;
-            yAnterior = y;
-        }
-        if (fila0 !== null) raices.forEach(function (raiz) { poner(fila0, columna(raiz), 'o'); });
+        });
+        puntos.forEach(function (punto) { poner(fila(punto.y), columna(punto.x), 'o'); });
 
         // Marcas del eje X: un paso redondo cada 12 columnas, más o menos, sin que se monten.
         var base = [];
@@ -1026,8 +1436,8 @@
             añadir((etiquetas[r3] || '').padStart(margen) + ' ', 'cli-grafica-rotulo');
             // Se agrupan los caracteres seguidos de la misma clase en un solo elemento.
             var linea = caracteres.join('').replace(/\s+$/, '');
-            linea.replace(/\*+|o+|[^*o]+/g, function (tramo) {
-                añadir(tramo, tramo.charAt(0) === '*' ? 'cli-curva' : tramo.charAt(0) === 'o' ? 'cli-corte' : 'cli-eje');
+            linea.replace(/\*+|@+|%+|\$+|o+|[^*@%$o]+/g, function (tramo) {
+                añadir(tramo, tramo.charAt(0) === 'o' ? 'cli-corte' : claseDeCurva(TRAZOS.indexOf(tramo.charAt(0))));
                 return tramo;
             });
             añadir('\n');
@@ -1036,72 +1446,404 @@
         return dibujo;
     }
 
-    // «plot [x0:x1] [y0:y1] FUNCIÓN», como en gnuplot; «y =» delante se acepta y se quita.
-    function ordenPlot(resto) {
+    // Las funciones van separadas por comas, como en gnuplot, o por punto y coma. Una coma entre
+    // dos cifras, sin espacios, es la del decimal: «0,5x» es una sola función.
+    function separarFunciones(fuente) {
+        var partes = [''];
+        for (var i = 0; i < fuente.length; i++) {
+            var caracter = fuente.charAt(i);
+            var decimal = caracter === ',' && /\d/.test(fuente.charAt(i - 1)) && /\d/.test(fuente.charAt(i + 1));
+            if (caracter === ';' || (caracter === ',' && !decimal)) partes.push('');
+            else partes[partes.length - 1] += caracter;
+        }
+        return partes;
+    }
+
+    // Lo común a plot y table: los intervalos entre corchetes, como en gnuplot, y las funciones;
+    // «y =» o «f(x) =» delante se aceptan y se quitan. Si algo está mal, lo dice y no devuelve nada.
+    function leerFunciones(orden, resto, maximoDeRangos, admitePaso) {
         var rangos = [];
         var trozo;
         var patronRango = /^\[([^\]]*)\]\s*/;
-        while (rangos.length < 2 && (trozo = patronRango.exec(resto))) {
+        while (rangos.length < maximoDeRangos && (trozo = patronRango.exec(resto))) {
             var limites = trozo[1].split(':');
             var valores;
             try {
-                valores = limites.length === 2 ? limites.map(function (limite) {
+                valores = limites.map(function (limite) {
                     var compilada = compilar(limite);
                     return compilada.usaX ? NaN : compilada.f(0);
-                }) : [NaN, NaN];
+                });
             } catch (error) {
-                valores = [NaN, NaN];
+                valores = [];
             }
-            if (!isFinite(valores[0]) || !isFinite(valores[1]) || valores[0] >= valores[1]) {
-                return escribir(mensaje('intervalo'), 'cli-error');
+            var bien = (valores.length === 2 || (admitePaso && valores.length === 3)) && valores.every(isFinite);
+            if (!bien || valores[0] >= valores[1]) {
+                escribir(mensaje('intervalo', orden), 'cli-error');
+                return null;
             }
             rangos.push(valores);
             resto = resto.slice(trozo[0].length);
         }
-        var expresion = resto.replace(/^\s*(?:y|f\s*\(\s*x\s*\))\s*=\s*/i, '').trim();
-        if (!expresion) return uso('plot');
-        var compilada;
-        try {
-            compilada = compilar(expresion);
-        } catch (error) {
-            return errorDeExpresion('plot', error);
+        if (!resto.trim()) {
+            uso(orden);
+            return null;
         }
-        var x0 = rangos[0] ? rangos[0][0] : -10;
-        var x1 = rangos[0] ? rangos[0][1] : 10;
-        var alto = rangos[1] || altoAutomatico(compilada.f, x0, x1);
-        if (!alto) return escribir(mensaje('sinValores', numero(x0), numero(x1)), 'cli-error');
-        var raices = cortes(compilada.f, x0, x1);
-        var dibujo = dibujarGrafica(compilada.f, x0, x1, alto[0], alto[1], raices);
-        dibujo.setAttribute('role', 'img');
-        dibujo.setAttribute('aria-label', mensaje('grafica', expresion, numero(x0), numero(x1)));
-        piezas.salida.append(dibujo);
+        var partes = separarFunciones(resto);
+        if (partes.length > TRAZOS.length) {
+            escribir(mensaje('demasiadas', orden), 'cli-error');
+            return null;
+        }
+        try {
+            var funciones = partes.map(function (parte) {
+                var expresion = parte.replace(/^\s*(?:y|[a-z]\s*\(\s*x\s*\))\s*=\s*/i, '').trim();
+                return { texto: expresion, f: compilar(expresion).f };
+            });
+            return { rangos: rangos, funciones: funciones };
+        } catch (error) {
+            errorDeExpresion(orden, error);
+            return null;
+        }
+    }
+
+    // «x^2,2x+3» se entiende como x elevado a 2,2: se avisa, porque lo normal es querer dos funciones.
+    function avisarDeDecimal(funciones) {
+        funciones.forEach(function (funcion) {
+            var dudoso = /\^\s*([1-9]\d*,\d+)/.exec(funcion.texto);
+            if (dudoso) escribir(mensaje('decimal', dudoso[1]), 'cli-comentario');
+        });
+    }
+
+    function enumerar(lista) {
+        var ultimo = lista[lista.length - 1];
+        return lista.length > 1 ? lista.slice(0, -1).join(', ') + ' ' + mensaje('y') + ' ' + ultimo : ultimo;
+    }
+
+    // Los puntos en los que se cortan dos funciones, o «iguales» si coinciden en todo el intervalo.
+    function intersecciones(f, g, x0, x1) {
+        var comunes = 0;
+        var distintos = 0;
+        for (var i = 0; i <= 200; i++) {
+            var x = x0 + (x1 - x0) * i / 200;
+            var a = f(x);
+            var b = g(x);
+            if (!isFinite(a) || !isFinite(b)) continue;
+            if (Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a))) comunes++;
+            else distintos++;
+        }
+        var puntos = comunes && !distintos ? [] : cortes(function (x) { return f(x) - g(x); }, x0, x1);
+        return {
+            iguales: comunes > 0 && !distintos,
+            puntos: puntos.map(function (x) { return { x: x, y: f(x) }; }),
+        };
+    }
+
+    // Debajo de varias curvas: qué carácter es cada una y dónde se corta cada par.
+    function escribirIntersecciones(funciones, pares, x0, x1) {
+        funciones.forEach(function (funcion, i) {
+            var linea = crear('div', 'cli-salida-linea');
+            linea.append(crear('span', claseDeCurva(i), TRAZOS.charAt(i)), ' y = ' + funcion.texto);
+            piezas.salida.append(linea);
+        });
+        pares.forEach(function (par) {
+            var frase;
+            if (par.iguales) frase = mensaje('coinciden', numero(x0), numero(x1));
+            else if (!par.puntos.length) frase = mensaje('noSeCortan', numero(x0), numero(x1));
+            else if (par.puntos.length > 8) frase = mensaje('muchasVeces', numero(x0), numero(x1));
+            else {
+                frase = mensaje('seCortan', enumerar(par.puntos.map(function (punto) {
+                    return '(' + numero(punto.x, true) + ', ' + numero(punto.y, true) + ')';
+                })));
+            }
+            var quienes = funciones.length > 2 ? enumerar([par.a.texto, par.b.texto]) + ': ' : '';
+            escribir('# ' + quienes + frase, 'cli-comentario');
+        });
+    }
+
+    function escribirCortes(raices, x0, x1) {
         var resumen;
         if (!raices.length) {
             resumen = mensaje('sinCortes', numero(x0), numero(x1));
         } else if (raices.length > 8) {
             resumen = mensaje('muchosCortes', raices.length, numero(x0), numero(x1));
         } else {
-            var lista = raices.map(function (raiz) {
+            resumen = mensaje('cortes', enumerar(raices.map(function (raiz) {
                 var valor = numero(raiz, true);
                 return 'x ' + (valor.indexOf('≈') === 0 ? valor : '= ' + valor);
-            });
-            var ultimo = lista.pop();
-            resumen = mensaje('cortes', lista.length ? lista.join(', ') + ' ' + mensaje('y') + ' ' + ultimo : ultimo);
+            })));
         }
         escribir(resumen, 'cli-comentario');
     }
 
+    // «plot [x0:x1] [y0:y1] FUNCIÓN, FUNCIÓN…», como en gnuplot.
+    function ordenPlot(resto) {
+        var leido = leerFunciones('plot', resto, 2);
+        if (!leido) return;
+        var funciones = leido.funciones;
+        var x0 = leido.rangos[0] ? leido.rangos[0][0] : -10;
+        var x1 = leido.rangos[0] ? leido.rangos[0][1] : 10;
+        var alto = leido.rangos[1];
+        if (!alto) {
+            // El alto que necesita cada una; el de la gráfica las contiene a todas.
+            var altos = funciones.map(function (funcion) {
+                return altoAutomatico(funcion.f, x0, x1);
+            }).filter(Boolean);
+            if (!altos.length) return escribir(mensaje('sinValores', numero(x0), numero(x1)), 'cli-error');
+            alto = [
+                Math.min.apply(null, altos.map(function (par) { return par[0]; })),
+                Math.max.apply(null, altos.map(function (par) { return par[1]; })),
+            ];
+        }
+        var raices = [];
+        var pares = [];
+        var puntos = [];
+        if (funciones.length === 1) {
+            raices = cortes(funciones[0].f, x0, x1);
+            puntos = raices.map(function (x) { return { x: x, y: 0 }; });
+        } else {
+            funciones.forEach(function (a, i) {
+                funciones.slice(i + 1).forEach(function (b) {
+                    var par = intersecciones(a.f, b.f, x0, x1);
+                    par.a = a;
+                    par.b = b;
+                    pares.push(par);
+                    // Si se solapan en un tramo, los puntos taparían las curvas.
+                    if (par.puntos.length <= 40) puntos = puntos.concat(par.puntos);
+                });
+            });
+        }
+        var dibujo = dibujarGrafica(funciones, x0, x1, alto[0], alto[1], puntos);
+        var nombres = funciones.map(function (funcion) { return funcion.texto; }).join(', y = ');
+        dibujo.setAttribute('role', 'img');
+        dibujo.setAttribute('aria-label', mensaje('grafica', nombres, numero(x0), numero(x1)));
+        piezas.salida.append(dibujo);
+        if (funciones.length === 1) escribirCortes(raices, x0, x1);
+        else escribirIntersecciones(funciones, pares, x0, x1);
+        avisarDeDecimal(funciones);
+    }
+
+    // «table [x0:x1:paso] FUNCIÓN, FUNCIÓN…»: la tabla de valores. Sin paso, de 1 en 1, o el paso
+    // redondo que deje unas diez filas si el intervalo es muy corto o muy largo.
+    function ordenTable(resto) {
+        var leido = leerFunciones('table', resto, 1, true);
+        if (!leido) return;
+        var rango = leido.rangos[0] || [-5, 5];
+        var largo = rango[1] - rango[0];
+        var paso = rango.length === 3 ? rango[2] : largo >= 3 && largo <= 20 ? 1 : pasoRedondo(largo / 10);
+        var filas = Math.floor(largo / paso + 1e-9) + 1;
+        if (!(paso > 0) || filas > 200) return escribir(mensaje('paso'), 'cli-error');
+        var funciones = leido.funciones;
+        var cabecera = ['x'].concat(funciones.map(function (funcion) {
+            return funciones.length > 1 ? funcion.texto : 'y';
+        }));
+        var datos = [cabecera];
+        for (var i = 0; i < filas; i++) {
+            var x = Number((rango[0] + i * paso).toPrecision(12));
+            if (Math.abs(x) < paso * 1e-9) x = 0;
+            datos.push([numero(x, true)].concat(funciones.map(function (funcion) {
+                var y = funcion.f(x);
+                return isFinite(y) ? numero(y, true) : mensaje('indefinido');
+            })));
+        }
+        var tabla = crear('table', 'cli-tabla');
+        tabla.setAttribute('aria-label', funciones.map(function (funcion) { return 'y = ' + funcion.texto; }).join(', '));
+        var partes = [crear('thead'), crear('tbody')];
+        datos.forEach(function (fila, f) {
+            var tr = crear('tr');
+            fila.forEach(function (valor, c) {
+                var celda = crear(f && c ? 'td' : 'th', '', valor);
+                if (!f || !c) celda.scope = f ? 'row' : 'col';
+                tr.append(celda);
+            });
+            partes[f ? 1 : 0].append(tr);
+        });
+        tabla.append(partes[0], partes[1]);
+        // Como texto, para guardarla en un archivo: columnas alineadas por la derecha.
+        var anchos = cabecera.map(function (nombre, c) {
+            return Math.max.apply(null, datos.map(function (fila) { return fila[c].length; }));
+        });
+        tabla.cliTexto = datos.map(function (fila) {
+            return fila.map(function (valor, c) { return valor.padStart(anchos[c]); }).join('  ');
+        }).join('\n');
+        piezas.salida.append(tabla);
+        avisarDeDecimal(funciones);
+    }
+
+    // «factor 60» → «60: 2 2 3 5», como en Linux.
+    function ordenFactor(argumentos) {
+        if (!argumentos.length) return uso('factor');
+        argumentos.forEach(function (argumento) {
+            var resto = /^\+?\d+$/.test(argumento) ? Number(argumento) : 0;
+            if (!resto) return escribir(mensaje('noEntero', argumento), 'cli-error');
+            if (resto > Number.MAX_SAFE_INTEGER) return escribir(mensaje('muyGrande', argumento), 'cli-error');
+            var linea = resto + ':';
+            // 2, 3 y, desde 5, solo los de la forma 6k ± 1.
+            for (var primo = 2, salto = 2; primo * primo <= resto;) {
+                if (resto % primo === 0) {
+                    linea += ' ' + primo;
+                    resto /= primo;
+                } else if (primo < 5) {
+                    primo += primo === 2 ? 1 : 2;
+                } else {
+                    primo += salto;
+                    salto = 6 - salto;
+                }
+            }
+            escribir(resto > 1 ? linea + ' ' + resto : linea);
+        });
+    }
+
+    /* ---------- Notas: echo, cat, rm y date, con «>>» para guardar ---------- */
+
+    // Los archivos de quien lee se guardan en su navegador (localStorage), uno por recurso. La clave
+    // es la carpeta del recurso y no su dirección, que en un Moodle cambia al actualizarlo.
+    function leerArchivos() {
+        try {
+            var guardados = JSON.parse(localStorage.getItem('cli-archivos:' + estado.raiz.nombre));
+            return guardados && typeof guardados === 'object' ? guardados : {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function guardarArchivos(archivos) {
+        try {
+            localStorage.setItem('cli-archivos:' + estado.raiz.nombre, JSON.stringify(archivos));
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    function tiene(archivos, nombre) {
+        return Object.prototype.hasOwnProperty.call(archivos, nombre);
+    }
+
+    // Separa «orden >> archivo» u «orden > archivo». No lo son «x > 3», una flecha («->», «=>»)
+    // ni lo que va entre comillas: es más fácil que sean parte de una nota.
+    function leerRedireccion(linea) {
+        if (/[^>]>>\s*$/.test(linea)) return { falta: true };
+        var trozos = /^(.*?[^>])(>>?)\s*([^\s>]+)\s*$/.exec(linea);
+        if (!trozos || !/^[\p{L}_.~/]/u.test(trozos[3]) || /["'”»]$/.test(trozos[3])) return null;
+        if (trozos[2] === '>' && /[-=]$/.test(trozos[1])) return null;
+        return { orden: trozos[1], añade: trozos[2] === '>>', archivo: trozos[3] };
+    }
+
+    // Da la orden con la salida desviada y guarda lo que responde. Un error se queda en la
+    // pantalla, como el de bash, y entonces no se guarda nada.
+    function guardarRespuesta(redireccion) {
+        var nombre = redireccion.archivo;
+        var orden = redireccion.orden.trim().split(/\s+/)[0];
+        var archivos = leerArchivos();
+        if (ORDENES.indexOf(orden) < 0) return interpretar(redireccion.orden);
+        if (CON_RESPUESTA.indexOf(orden) < 0) return escribir(mensaje('noGuarda', orden), 'cli-error');
+        if (!/^[\p{L}\p{N}][\p{L}\p{N}_.-]{0,59}$/u.test(nombre)) return escribir(mensaje('nombreMal', nombre), 'cli-error');
+        if (!tiene(archivos, nombre) && resolver(nombre)) return escribir(mensaje('esPagina', 'bash', nombre), 'cli-error');
+        if (!redireccion.añade && tiene(archivos, nombre)) return escribir(mensaje('yaExiste', nombre), 'cli-error');
+
+        var desvio = crear('div');
+        piezas.salida = desvio;
+        try {
+            interpretar(redireccion.orden);
+        } finally {
+            piezas.salida = piezas.pantalla;
+        }
+        if (desvio.querySelector('.cli-error, .cli-uso')) {
+            piezas.salida.append.apply(piezas.salida, desvio.childNodes);
+            return;
+        }
+        var respuesta = [].map.call(desvio.children, function (nodo) {
+            return (nodo.cliTexto || nodo.textContent).replace(/[ \t]+$/gm, '') + '\n';
+        }).join('');
+        archivos[nombre] = (tiene(archivos, nombre) ? archivos[nombre] : '') + respuesta;
+        if (guardarArchivos(archivos)) escribir(mensaje('guardado', nombre, nombre), 'cli-comentario');
+        else escribir(mensaje('sinGuardar', nombre), 'cli-error');
+    }
+
+    // Las comillas que abren y cierran palabras se quitan, como en bash; un apóstrofo se queda.
+    function ordenEcho(resto) {
+        escribir(resto.replace(/(^|\s)(["'])(.*?)\2(?=\s|$)/g, '$1$3'));
+    }
+
+    function ordenCat(argumentos) {
+        if (!argumentos.length) return uso('cat');
+        var archivos = leerArchivos();
+        argumentos.forEach(function (argumento) {
+            if (tiene(archivos, argumento)) {
+                escribir(archivos[argumento].replace(/\n$/, '').split('\n'));
+                if (piezas.salida === piezas.pantalla) escribirDescarga(argumento, archivos[argumento]);
+                return;
+            }
+            var pagina = resolver(argumento);
+            if (!pagina) return escribir(mensaje('noExisteArchivo', 'cat', argumento), 'cli-error');
+            if (piezas.salida !== piezas.pantalla) return escribir(mensaje('esPagina', 'cat', argumento), 'cli-error');
+            if (pagina !== estado.actual) return abrir(pagina);
+            document.querySelector('.page-title').scrollIntoView({ block: 'start' });
+        });
+    }
+
+    // Detrás del archivo, un enlace para descargarlo: lo que se guarda en el navegador se puede perder.
+    function escribirDescarga(nombre, contenido) {
+        var boton = crear('button', 'cli-volver', mensaje('descargar', nombre));
+        boton.type = 'button';
+        boton.addEventListener('click', function () {
+            var enlace = crear('a');
+            enlace.href = URL.createObjectURL(new Blob([contenido], { type: 'text/plain;charset=utf-8' }));
+            enlace.download = nombre;
+            document.body.append(enlace);
+            enlace.click();
+            enlace.remove();
+            setTimeout(function () { URL.revokeObjectURL(enlace.href); }, 1000);
+        });
+        var linea = crear('div', 'cli-salida-linea');
+        linea.append(boton);
+        piezas.salida.append(linea);
+    }
+
+    function ordenRm(argumentos) {
+        if (!argumentos.length) return uso('rm');
+        var archivos = leerArchivos();
+        argumentos.forEach(function (nombre) {
+            if (!tiene(archivos, nombre)) {
+                return escribir(mensaje(resolver(nombre) ? 'esPagina' : 'noExisteArchivo', 'rm', nombre), 'cli-error');
+            }
+            delete archivos[nombre];
+            if (guardarArchivos(archivos)) escribir(mensaje('borrado', nombre), 'cli-comentario');
+            else escribir(mensaje('sinGuardar', nombre), 'cli-error');
+        });
+    }
+
+    // «sáb 19 dic 2026 12:30:00 CET». Los nombres son propios: no todos los navegadores traen los
+    // del gallego y el euskera.
+    function ordenDate(argumentos) {
+        if (argumentos.length) return uso('date');
+        var ahora = new Date();
+        var dia = mensaje('dias').split(' ')[ahora.getDay()];
+        var mes = mensaje('meses').split(' ')[ahora.getMonth()];
+        var fecha = idioma === 'eu'
+            ? [ahora.getFullYear(), mes, ahora.getDate(), dia]
+            : [dia, ahora.getDate(), mes, ahora.getFullYear()];
+        fecha.push([ahora.getHours(), ahora.getMinutes(), ahora.getSeconds()].map(pad).join(':'));
+        try {
+            new Intl.DateTimeFormat('es', { timeZoneName: 'short' }).formatToParts(ahora).forEach(function (parte) {
+                if (parte.type === 'timeZoneName') fecha.push(parte.value);
+            });
+        } catch (error) {
+            // Sin el nombre del huso, la hora se entiende igual.
+        }
+        escribir(fecha.join(' '));
+    }
+
     /* ---------- Ayuda de cada orden ---------- */
 
-    function ayudaDe(orden) {
+    function ayudaDe(orden, quien) {
         var usos = (MENSAJES[idioma] || MENSAJES.en).usos;
-        if (!usos[orden]) return escribir(mensaje('sinAyuda', orden), 'cli-error');
+        if (ORDENES.indexOf(orden) < 0) return escribir(mensaje('sinAyuda', quien || 'help', orden), 'cli-error');
         escribir(usos[orden]);
     }
 
     // Sin lo necesario: la línea de uso y cómo ver la ayuda completa.
     function uso(orden) {
-        escribir([(MENSAJES[idioma] || MENSAJES.en).usos[orden][0], mensaje('masAyuda', orden)]);
+        escribir([(MENSAJES[idioma] || MENSAJES.en).usos[orden][0], mensaje('masAyuda', orden)], 'cli-uso');
     }
 
     /* ---------- Historial: las flechas ↑ y ↓, como en bash ---------- */
@@ -1143,12 +1885,22 @@
         eco.removeAttribute('aria-hidden');
         piezas.salida.append(eco);
         anotarEnHistorial(linea);
+        var redireccion = leerRedireccion(linea);
+        if (redireccion && redireccion.falta) escribir(mensaje('sinNombre'), 'cli-error');
+        else if (redireccion) guardarRespuesta(redireccion);
+        else interpretar(linea);
+        marcarDesplazables();
+    }
+
+    function interpretar(linea) {
         var partes = linea.trim().split(/\s+/);
         var orden = partes[0];
         var argumentos = partes.slice(1);
         var resto = linea.trim().slice(orden.length).trim();
         if (!orden) return;
-        if (ORDENES.indexOf(orden) >= 0 && (argumentos.indexOf('--help') >= 0 || argumentos.indexOf('-h') >= 0)) {
+        var pideAyuda = argumentos.indexOf('--help') >= 0 || argumentos.indexOf('-h') >= 0;
+        // En echo, «--help» dentro de un texto es parte del texto.
+        if (ORDENES.indexOf(orden) >= 0 && pideAyuda && (orden !== 'echo' || argumentos.length === 1)) {
             return ayudaDe(orden);
         }
         if (orden === 'help' || orden === 'ayuda') {
@@ -1159,11 +1911,21 @@
         else if (orden === 'grep') ordenGrep(argumentos);
         else if (orden === 'plot') ordenPlot(resto);
         else if (orden === 'calc') ordenCalc(resto);
+        else if (orden === 'table') ordenTable(resto);
+        else if (orden === 'factor') ordenFactor(argumentos);
+        else if (orden === 'echo') ordenEcho(resto);
+        else if (orden === 'cat') ordenCat(argumentos);
+        else if (orden === 'rm') ordenRm(argumentos);
+        else if (orden === 'date') ordenDate(argumentos);
+        else if (orden === 'man') {
+            if (argumentos[0]) ayudaDe(argumentos[0], 'man');
+            else uso('man');
+        }
         else if (orden === 'clear') piezas.salida.textContent = '';
         else escribir(mensaje('noOrden', orden), 'cli-error');
     }
 
-    // El tabulador completa la orden o la última parte de la ruta de «cd». Con la línea vacía
+    // El tabulador completa la orden, la última parte de la ruta de «cd» y «cat», y los archivos propios. Con la línea vacía
     // no hace nada, para que siga sirviendo para pasar de un control a otro.
     function completar(campo) {
         var valor = campo.value;
@@ -1172,15 +1934,21 @@
         var opciones;
         var parcial = partes[partes.length - 1];
         var prefijo = '';
+        var propios = Object.keys(leerArchivos()).sort();
         if (partes.length === 1) {
             opciones = ORDENES.map(function (orden) { return orden + ' '; });
-        } else if (partes[0] === 'cd' && partes.length === 2) {
+        } else if (partes[0] === 'rm' || /^>>?$/.test(partes[partes.length - 2])) {
+            opciones = propios;
+        } else if ((partes[0] === 'help' || partes[0] === 'man') && partes.length === 2) {
+            opciones = ORDENES;
+        } else if ((partes[0] === 'cd' || partes[0] === 'cat') && partes.length === 2) {
             var corte = parcial.lastIndexOf('/');
             prefijo = parcial.slice(0, corte + 1);
             var carpeta = prefijo ? resolver(prefijo) : carpetaDe(estado.actual);
             if (!carpeta) return true;
             parcial = parcial.slice(corte + 1);
             opciones = entradas(carpeta).map(function (entrada) { return entrada.nombre; }).concat(['../']);
+            if (partes[0] === 'cat' && !prefijo) opciones = opciones.concat(propios);
         } else {
             return true;
         }
@@ -1199,6 +1967,8 @@
     function construirTerminal(principal) {
         var terminal = crear('div', 'cli-terminal');
         piezas.salida = crear('div', 'cli-salida');
+        // La salida se desvía al guardar una respuesta en un archivo; la pantalla es siempre esta.
+        piezas.pantalla = piezas.salida;
         piezas.salida.setAttribute('role', 'log');
         piezas.salida.setAttribute('aria-live', 'polite');
 
@@ -1424,6 +2194,11 @@
         estado.actual = paginas.filter(function (pagina) {
             return pagina.enlace === activa;
         })[0] || null;
+
+        anotarPagina();
+        window.addEventListener('pageshow', function (evento) {
+            if (evento.persisted) anotarPagina();
+        });
 
         construirTitulo(pantalla, principal, carpeta);
         construirArbol(principal, nav, paginas, carpeta);

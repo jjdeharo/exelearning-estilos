@@ -104,8 +104,120 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
         assert.match(await pagina.locator('.cli-salida').innerText(), /Uso: plot \[INTERVALO\] FUNCIÓN/);
         await orden('help calc');
         assert.match(await pagina.locator('.cli-salida').innerText(), /Uso: calc EXPRESIÓN/);
+        // Varias funciones, la tabla de valores y los factores.
+        const ultima = clase => pagina.locator(clase).last().innerText();
+        await orden('plot [-3:4] x^2, 2x+3');
+        assert.equal(await ultima('.cli-comentario'), '# se cortan en (-1, 1) y (3, 9)');
+        assert.equal(await pagina.locator('.cli-grafica').last().locator('.cli-corte').count(), 2, 'plot marca las dos intersecciones');
+        assert.match(await pagina.locator('.cli-grafica').last().locator('.cli-curva-2').first().innerText(), /@/, 'La segunda curva tiene su carácter');
+        await orden('plot [-3:3] x^2; x^2-1');
+        assert.equal(await ultima('.cli-comentario'), '# no se cortan entre x = -3 y x = 3');
+        await orden('plot [-3:3] (x+1)^2, x^2+2x+1');
+        assert.equal(await ultima('.cli-comentario'), '# son iguales entre x = -3 y x = 3');
+        await orden('plot [-3:3] x, -x, 2');
+        assert.equal(await ultima('.cli-comentario'), '# -x y 2: se cortan en (-2, 2)');
+        await orden('plot 0,5x');
+        assert.equal(await ultima('.cli-comentario'), '# corta el eje X en x = 0', 'La coma entre cifras es decimal');
+        await orden('plot x^2,2x+3');
+        assert.match(await ultima('.cli-comentario'), /«2,2» se ha leído como un decimal/);
+        await orden('plot x,x+1,x+2,x+3,x+4');
+        assert.match(await ultima('.cli-error'), /como mucho, cuatro funciones/);
+        const tabla = () => pagina.locator('.cli-tabla').last().locator('tr')
+            .evaluateAll(filas => filas.map(fila => [...fila.cells].map(celda => celda.textContent).join(' ')));
+        await orden('table [-3:3] x^2-2x-3');
+        assert.deepEqual(await tabla(), ['x y', '-3 12', '-2 5', '-1 0', '0 -3', '1 -4', '2 -3', '3 0']);
+        await orden('table [0:1:0.5] sqrt(x), 1/x');
+        assert.deepEqual(await tabla(), ['x sqrt(x) 1/x', '0 0 no existe', '0.5 ≈ 0.707 2', '1 1 1']);
+        await orden('table x');
+        assert.equal((await tabla()).length, 12, 'Sin intervalo, de -5 a 5');
+        for (const mala of ['table [0:5:0] x', 'table [0:5:-1] x', 'table [0:500:1] x']) {
+            await orden(mala);
+            assert.match(await ultima('.cli-error'), /el paso es un número mayor que cero/, mala);
+        }
+        await orden('table [3:1] x');
+        assert.match(await ultima('.cli-error'), /^table: el intervalo/);
+        await orden('factor 60 97 1 9007199254740991');
+        assert.deepEqual((await pagina.locator('.cli-salida-linea').allInnerTexts()).slice(-4),
+            ['60: 2 2 3 5', '97: 97', '1:', '9007199254740991: 6361 69431 20394401']);
+        await orden('factor -4');
+        assert.match(await ultima('.cli-error'), /«-4» no es un entero positivo/);
+
+        // Las notas: echo, date, cat, rm, ls y lo que no se puede guardar.
+        await orden('date');
+        assert.match(await ultima('.cli-salida-linea'), /^(dom|lun|mar|mié|jue|vie|sáb) \d{1,2} [a-z]{3} 20\d\d \d\d:\d\d:\d\d( \S+)?$/);
+        await orden('cat notas.txt');
+        assert.equal(await ultima('.cli-error'), 'cat: notas.txt: No existe el archivo o el directorio');
+        await orden('echo "repasar el discriminante" >> notas.txt');
+        assert.equal(await ultima('.cli-comentario'), '# guardado en notas.txt; para verlo: cat notas.txt');
+        await orden("echo l'examen: x > 3 y $& %s >> notas.txt");
+        await orden('calc 2*5^2-50 >> notas.txt');
+        await orden('table [0:1] x^2, 10x >> notas.txt');
+        await orden('calc 2 $ 3 >> notas.txt');
+        assert.match(await ultima('.cli-error'), /no se entiende «\$»/, 'Un error se ve y no se guarda');
+        await orden('calc >> notas.txt');
+        const notas = () => pagina.evaluate(() => JSON.parse(localStorage.getItem('cli-archivos:ecuaciones-de-segundo-grado')) || {});
+        assert.deepEqual(await notas(), { 'notas.txt': "repasar el discriminante\nl'examen: x > 3 y $& %s\n0\n  x   x^2  10x\n"
+            + Array.from({ length: 11 }, (_, i) => [i / 10, i * i / 100, i]).map(([x, y, z]) =>
+                [String(x).padStart(3), String(y).padStart(4), String(z).padStart(3)].join('  ')).join('\n') + '\n' },
+        'Las notas guardan lo que responden las órdenes');
+        await orden('echo otra > notas.txt');
+        assert.match(await ultima('.cli-error'), /notas\.txt: ya existe/, '«>» no borra lo apuntado');
+        await orden('echo hola >>');
+        assert.match(await ultima('.cli-error'), /falta el nombre del archivo/);
+        await orden('echo hola >> ../notas.txt');
+        assert.match(await ultima('.cli-error'), /el nombre solo puede llevar/);
+        await orden('echo hola >> el-discriminante.md');
+        assert.match(await ultima('.cli-error'), /es una página del recurso/);
+        await orden('grep raiz >> notas.txt');
+        assert.match(await ultima('.cli-error'), /no se puede guardar en un archivo/);
+        await orden('echo x > 3');
+        assert.equal(await ultima('.cli-salida-linea'), 'x > 3', 'Una desigualdad no crea un archivo');
+        await orden('echo a -> b');
+        assert.equal(await ultima('.cli-salida-linea'), 'a -> b', 'Una flecha tampoco');
+        await orden('ls');
+        assert.equal(await ultima('.cli-ls-propio'), 'notas.txt');
+        await campo.fill('cat no');
+        await campo.press('Tab');
+        assert.equal(await campo.inputValue(), 'cat notas.txt', 'El tabulador completa el archivo');
+        await campo.press('Enter');
+        const [descarga] = await Promise.all([pagina.waitForEvent('download'), pagina.locator('.cli-volver').last().click()]);
+        assert.equal(descarga.suggestedFilename(), 'notas.txt');
+        assert.equal(require('node:fs').readFileSync(await descarga.path(), 'utf8'), (await notas())['notas.txt'], 'La descarga es lo apuntado');
+        await pagina.reload();
+        await lista();
+        await orden('cat notas.txt');
+        assert.match(await pagina.locator('.cli-salida').innerText(), /repasar el discriminante/, 'Las notas siguen al recargar');
+        await orden('rm notas.txt');
+        assert.deepEqual(await notas(), {});
+        await orden('rm el-discriminante.md');
+        assert.match(await ultima('.cli-error'), /^rm: el-discriminante.md: es una página/);
+        await orden('man');
+        assert.match(await ultima('.cli-uso'), /man --help/);
+        await orden('man vim');
+        assert.equal(await ultima('.cli-error'), 'man: no hay ayuda sobre «vim». Escribe help para ver las órdenes.');
+        // Todas las órdenes tienen su ayuda en los cinco idiomas.
+        const ayudas = await pagina.evaluate(async () => {
+            const codigo = await (await fetch(document.querySelector('script[src*="theme/style.js"]').src)).text();
+            const mensajes = new Function(`${codigo.slice(codigo.indexOf('var MENSAJES'), codigo.indexOf('var idioma'))}; return { MENSAJES, ORDENES };`)();
+            const huecos = [];
+            for (const [idioma, textos] of Object.entries(mensajes.MENSAJES)) {
+                for (const nombre of mensajes.ORDENES) {
+                    if (!textos.usos[nombre]) huecos.push(`${idioma}: falta la ayuda de ${nombre}`);
+                    if (!textos.ayuda.some(linea => linea.startsWith(`  ${nombre} `))) huecos.push(`${idioma}: ${nombre} no está en help`);
+                }
+                for (const [clave, texto] of Object.entries(mensajes.MENSAJES.es)) {
+                    const cuenta = valor => typeof valor === 'string' ? valor.split('%s').length : 0;
+                    if (!(clave in textos) || cuenta(texto) !== cuenta(textos[clave])) huecos.push(`${idioma}: ${clave}`);
+                }
+            }
+            return huecos;
+        });
+        assert.deepEqual(ayudas, []);
+        await orden('plot --help');
+        await orden('man calc');
+        assert.match(await pagina.locator('.cli-salida').innerText(), /Uso: calc EXPRESIÓN/);
         await campo.press('ArrowUp');
-        assert.equal(await campo.inputValue(), 'help calc', '↑ recupera la orden anterior');
+        assert.equal(await campo.inputValue(), 'man calc', '↑ recupera la orden anterior');
         await campo.press('ArrowUp');
         assert.equal(await campo.inputValue(), 'plot --help');
         await campo.press('ArrowDown');
@@ -140,6 +252,29 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
         await lista();
         await Promise.all([pagina.waitForURL(urls[0]), orden('cd')]);
         await lista();
+
+        // «cd -» vuelve a la página de antes, también si se llegó con el índice o con «atrás»;
+        // «cat» abre una página, como dice el prompt de la cabecera.
+        const completas = urls.find(url => url.endsWith('ecuaciones-completas.html'));
+        await Promise.all([pagina.waitForURL(completas), orden('cd -')]);
+        await lista();
+        await Promise.all([pagina.waitForURL(urls[0]), orden('cd -')]);
+        await lista();
+        await pulsar('a.cli-siguiente');
+        await Promise.all([pagina.waitForURL(urls[0]), orden('cd -')]);
+        await lista();
+        await Promise.all([pagina.waitForURL(completas), orden('cat ecuaciones-completas/README.md')]);
+        await lista();
+        await pagina.goBack();
+        await lista();
+        await Promise.all([pagina.waitForURL(completas), orden('cd -')]);
+        await lista();
+        const nueva = await navegador.newPage();
+        await nueva.goto(urls[0]);
+        await nueva.locator('.cli-campo').fill('cd -');
+        await nueva.locator('.cli-campo').press('Enter');
+        assert.match(await nueva.locator('.cli-error').innerText(), /todavía no has estado en otra página/);
+        await nueva.close();
 
         // «Ver solución» despliega la resolución y cambia de rótulo.
         await abrir(urls.find(url => url.endsWith('ejercicios-resueltos.html')));
@@ -203,6 +338,8 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
                 assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Cabe en ${ancho} px: ${url}`);
             }
             await abrir(urls[3]);
+            for (const texto of ['help', 'echo --help', 'plot [-3:4] x^2, 2x+3', 'table [-3:3] x^2-2x-3, 2x+3, sqrt(x)', 'date']) await orden(texto);
+            assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `La terminal cabe en ${ancho} px`);
             assert.equal(await pagina.locator('.cli-arbol').isVisible(), false, `Índice cerrado a ${ancho} px`);
             await pagina.locator('.cli-indice').click();
             assert.equal(await pagina.locator('.cli-arbol').isVisible(), true, `«Índice» lo abre a ${ancho} px`);
@@ -212,7 +349,7 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
             assert.equal(await pagina.evaluate(() => document.activeElement.classList.contains('cli-indice')), true, 'El foco vuelve al botón');
         }
         assert.deepEqual(errores, [], errores.join('\n'));
-        console.log(`CORRECTO (${process.argv[3] || 'chromium'}): ${urls.length} páginas, árbol, prompt, barra de estado, terminal (plot, calc, clear, historial), soluciones, ordenar, test y móvil a 390 y 320 px.`);
+        console.log(`CORRECTO (${process.argv[3] || 'chromium'}): ${urls.length} páginas, árbol, prompt, barra de estado, terminal (plot, table, calc, factor, notas, cd -, historial), soluciones, ordenar, test y móvil a 390 y 320 px.`);
     } finally {
         await navegador.close();
     }
