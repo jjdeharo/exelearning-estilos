@@ -1210,7 +1210,10 @@
             piezas.salida.append(linea);
         }
         var resultados = document.getElementById('exe-client-search-results');
-        if (hay && resultados) resultados.scrollIntoView({ block: 'start' });
+        if (hay && resultados) {
+            piezas.seguir = false;
+            resultados.scrollIntoView({ block: 'start' });
+        }
     }
 
     /* ---------- calc, plot, table y factor: expresiones como en la calculadora ---------- */
@@ -1914,6 +1917,7 @@
             if (!pagina) return escribir(mensaje('noExisteArchivo', 'cat', argumento), 'cli-error');
             if (piezas.salida !== piezas.pantalla) return escribir(mensaje('esPagina', 'cat', argumento), 'cli-error');
             if (pagina !== estado.actual) return abrir(pagina);
+            piezas.seguir = false;
             document.querySelector('.page-title').scrollIntoView({ block: 'start' });
         });
     }
@@ -2242,11 +2246,27 @@
         eco.removeAttribute('aria-hidden');
         piezas.salida.append(eco);
         anotarEnHistorial(linea);
+        piezas.seguir = true;
         var redireccion = leerRedireccion(linea);
         if (redireccion && redireccion.falta) escribir(mensaje('sinNombre'), 'cli-error');
         else if (redireccion) guardarRespuesta(redireccion);
         else interpretar(linea);
         marcarDesplazables();
+        if (piezas.seguir) seguirPrompt();
+    }
+
+    // Como en una terminal, tras cada respuesta se ve la última línea: si el prompt ha quedado por
+    // debajo de lo visible (el borde de la ventana, la barra de tmux o el teclado del móvil), se baja.
+    function seguirPrompt() {
+        if (piezas.nano) return;
+        var pagina = document.querySelector('.exe-web-site main.page');
+        var vista = window.visualViewport;
+        var limite = vista ? vista.offsetTop + vista.height : window.innerHeight;
+        limite = Math.min(limite, ventanaFija.matches
+            ? pagina.getBoundingClientRect().bottom
+            : document.querySelector('.cli-barra').getBoundingClientRect().top);
+        var falta = piezas.formulario.getBoundingClientRect().bottom + 12 - limite;
+        if (falta > 0) (ventanaFija.matches ? pagina : window).scrollBy({ top: falta, behavior: 'instant' });
     }
 
     function interpretar(linea) {
@@ -2318,6 +2338,7 @@
             campo.value = partes.join(' ');
         } else if (validas.length > 1) {
             escribir(validas.join('  '));
+            seguirPrompt();
         }
         return true;
     }

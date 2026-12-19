@@ -18,6 +18,7 @@ En la primera versión, el prompt del final de cada página era solo decorativo.
   - `help` (también `ayuda`).
 - Mensajes en castellano, catalán, gallego, euskera e inglés, según el idioma del recurso, con el formato de los de bash («orden no encontrada», «No existe el archivo o el directorio»). Las traducciones están hechas con IA y sin revisión profesional.
 - **Tabulador**: completa la orden o la última parte de la ruta de `cd` y, si hay varias opciones, las lista. Con la línea vacía no actúa, para no atrapar el foco del teclado.
+- **Tras cada respuesta se ve la última línea**, como en una terminal: la página baja hasta el prompt (desde la 1.3.1; antes, una respuesta larga quedaba por debajo de lo visible). No se mueve cuando la orden lleva a otro sitio: los resultados de `grep` o el principio de la página.
 - La barra de estado y el índice siguen siendo la forma principal de moverse: la terminal es un añadido.
 
 ## Alternativas descartadas

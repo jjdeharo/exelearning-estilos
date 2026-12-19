@@ -401,6 +401,20 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
             await captura.close();
         }
 
+        // Tras cada respuesta, por larga que sea, la última línea queda a la vista.
+        for (const [width, height] of [[1280, 800], [1100, 450], [390, 800], [320, 568]]) {
+            await pagina.setViewportSize({ width, height });
+            await abrir(urls.find(url => url.endsWith('el-discriminante.html')));
+            for (const texto of ['ls', 'plot [-3:4] x^2, 2x+3', 'table x^2', 'help', 'calc 2+2', 'vim', 'echo --help']) {
+                await orden(texto);
+                const sobra = await pagina.evaluate(() => {
+                    const barra = document.querySelector('.cli-barra').getBoundingClientRect();
+                    return Math.min(innerHeight, barra.top) - document.querySelector('.cli-espera').getBoundingClientRect().bottom;
+                });
+                assert.ok(sobra >= 0, `Se ve el prompt tras «${texto}» a ${width} × ${height} (${sobra})`);
+            }
+        }
+
         // Móvil: el índice se abre sobre la página y nada es más ancho que la pantalla.
         for (const ancho of [390, 320]) {
             await pagina.setViewportSize({ width: ancho, height: 800 });
