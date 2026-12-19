@@ -16,19 +16,21 @@
 
     // La orientación que eligió quien lee se recuerda en su dispositivo.
     var CLAVE_ORIENTACION = 'exe-estilo-android-orientacion';
+    var CLAVE_AMPLIADO = 'exe-estilo-android-ampliado';
     var CLAVE_LETRA = 'exe-estilo-android-letra';
     // Tamaños de letra, como los de Android: de pequeño a muy grande.
     var ESCALAS = [0.85, 1, 1.15, 1.3, 1.5, 1.75, 2];
     try {
         if (localStorage.getItem(CLAVE_ORIENTACION) === 'horizontal') raiz.classList.add('and-horizontal');
+        if (localStorage.getItem(CLAVE_AMPLIADO) === 'si') raiz.classList.add('and-ampliado');
     } catch (error) { /* Sin almacenamiento, siempre en vertical. */ }
 
     var TEXTOS = {
-        es: { index: 'Índice', home: 'Inicio', previous: 'Anterior', next: 'Siguiente', search: 'Buscar', rotate: 'Girar el móvil', close: 'Cerrar el índice', bar: 'Navegación', power: 'Botón de encendido', powerOff: 'Apagar la pantalla', powerOn: 'Pantalla apagada: púlsala para encenderla', volumeUp: 'Subir: letra más grande', volumeDown: 'Bajar: letra más pequeña', textSize: 'Tamaño de letra', seen: 'Has visto %1 de %2 páginas', seenShort: '%1 % visto' },
-        ca: { index: 'Índex', home: 'Inici', previous: 'Anterior', next: 'Següent', search: 'Cerca', rotate: 'Gira el mòbil', close: 'Tanca l\'índex', bar: 'Navegació', power: 'Botó d\'engegada', powerOff: 'Apaga la pantalla', powerOn: 'Pantalla apagada: prem-la per encendre-la', volumeUp: 'Puja: lletra més gran', volumeDown: 'Baixa: lletra més petita', textSize: 'Mida de la lletra', seen: 'Has vist %1 de %2 pàgines', seenShort: '%1 % vist' },
-        gl: { index: 'Índice', home: 'Inicio', previous: 'Anterior', next: 'Seguinte', search: 'Buscar', rotate: 'Xirar o móbil', close: 'Pechar o índice', bar: 'Navegación', power: 'Botón de acendido', powerOff: 'Apagar a pantalla', powerOn: 'Pantalla apagada: preme nela para acendela', volumeUp: 'Subir: letra máis grande', volumeDown: 'Baixar: letra máis pequena', textSize: 'Tamaño da letra', seen: 'Viches %1 de %2 páxinas', seenShort: '%1 % visto' },
-        eu: { index: 'Aurkibidea', home: 'Hasiera', previous: 'Aurrekoa', next: 'Hurrengoa', search: 'Bilatu', rotate: 'Biratu mugikorra', close: 'Itxi aurkibidea', bar: 'Nabigazioa', power: 'Pizteko botoia', powerOff: 'Itzali pantaila', powerOn: 'Pantaila itzalita: sakatu pizteko', volumeUp: 'Igo: letra handiagoa', volumeDown: 'Jaitsi: letra txikiagoa', textSize: 'Letraren tamaina', seen: '%2 orritatik %1 ikusi dituzu', seenShort: '%1 % ikusita' },
-        en: { index: 'Index', home: 'Home', previous: 'Previous', next: 'Next', search: 'Search', rotate: 'Rotate the phone', close: 'Close the index', bar: 'Navigation', power: 'Power button', powerOff: 'Turn the screen off', powerOn: 'Screen off: tap to turn it on', volumeUp: 'Volume up: larger text', volumeDown: 'Volume down: smaller text', textSize: 'Text size', seen: 'You have seen %1 of %2 pages', seenShort: '%1% seen' },
+        es: { index: 'Índice', home: 'Inicio', previous: 'Anterior', next: 'Siguiente', search: 'Buscar', rotate: 'Girar el móvil', enlarge: 'Ampliar el móvil', shrink: 'Reducir el móvil', close: 'Cerrar el índice', bar: 'Navegación', power: 'Botón de encendido', powerOff: 'Apagar la pantalla', powerOn: 'Pantalla apagada: púlsala para encenderla', volumeUp: 'Subir: letra más grande', volumeDown: 'Bajar: letra más pequeña', textSize: 'Tamaño de letra', seen: 'Has visto %1 de %2 páginas', seenShort: '%1 % visto' },
+        ca: { index: 'Índex', home: 'Inici', previous: 'Anterior', next: 'Següent', search: 'Cerca', rotate: 'Gira el mòbil', enlarge: 'Amplia el mòbil', shrink: 'Redueix el mòbil', close: 'Tanca l\'índex', bar: 'Navegació', power: 'Botó d\'engegada', powerOff: 'Apaga la pantalla', powerOn: 'Pantalla apagada: prem-la per encendre-la', volumeUp: 'Puja: lletra més gran', volumeDown: 'Baixa: lletra més petita', textSize: 'Mida de la lletra', seen: 'Has vist %1 de %2 pàgines', seenShort: '%1 % vist' },
+        gl: { index: 'Índice', home: 'Inicio', previous: 'Anterior', next: 'Seguinte', search: 'Buscar', rotate: 'Xirar o móbil', enlarge: 'Ampliar o móbil', shrink: 'Reducir o móbil', close: 'Pechar o índice', bar: 'Navegación', power: 'Botón de acendido', powerOff: 'Apagar a pantalla', powerOn: 'Pantalla apagada: preme nela para acendela', volumeUp: 'Subir: letra máis grande', volumeDown: 'Baixar: letra máis pequena', textSize: 'Tamaño da letra', seen: 'Viches %1 de %2 páxinas', seenShort: '%1 % visto' },
+        eu: { index: 'Aurkibidea', home: 'Hasiera', previous: 'Aurrekoa', next: 'Hurrengoa', search: 'Bilatu', rotate: 'Biratu mugikorra', enlarge: 'Handitu mugikorra', shrink: 'Txikitu mugikorra', close: 'Itxi aurkibidea', bar: 'Nabigazioa', power: 'Pizteko botoia', powerOff: 'Itzali pantaila', powerOn: 'Pantaila itzalita: sakatu pizteko', volumeUp: 'Igo: letra handiagoa', volumeDown: 'Jaitsi: letra txikiagoa', textSize: 'Letraren tamaina', seen: '%2 orritatik %1 ikusi dituzu', seenShort: '%1 % ikusita' },
+        en: { index: 'Index', home: 'Home', previous: 'Previous', next: 'Next', search: 'Search', rotate: 'Rotate the phone', enlarge: 'Enlarge the phone', shrink: 'Shrink the phone', close: 'Close the index', bar: 'Navigation', power: 'Power button', powerOff: 'Turn the screen off', powerOn: 'Screen off: tap to turn it on', volumeUp: 'Volume up: larger text', volumeDown: 'Volume down: smaller text', textSize: 'Text size', seen: 'You have seen %1 of %2 pages', seenShort: '%1% seen' },
     };
 
     // Iconos propios, dibujados con trazos sencillos: los de eXeLearning son para las cajas.
@@ -40,6 +42,8 @@
         inicio: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',
         indice: '<path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17" r=".6"/>',
         cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
+        ampliar: '<path d="M13.5 4.5h6v6M19.5 4.5l-6.5 6.5M10.5 19.5h-6v-6M4.5 19.5l6.5-6.5"/>',
+        reducir: '<path d="M20 4l-6.5 6.5M13.5 4.5v6h6M4 20l6.5-6.5M10.5 19.5v-6h-6"/>',
         girar: '<rect x="8.75" y="5.5" width="6.5" height="13" rx="1.4" transform="rotate(45 12 12)"/><path d="M2.5 9.5A10 10 0 0 1 9.5 2.5"/><path d="M9.5 2.5l-2.8.2M9.5 2.5l-1.2 2.5"/><path d="M21.5 14.5a10 10 0 0 1-7 7"/><path d="M14.5 21.5l2.8-.2M14.5 21.5l1.2-2.5"/>',
     };
 
@@ -358,7 +362,10 @@
         var gestos = pantalla.querySelector('.and-gestos');
         if (gestos) {
             gestos.removeAttribute('aria-hidden');
-            gestos.append(piezas.girar);
+            // Solo en horizontal: en vertical, el móvil ya ocupa todo el alto.
+            piezas.ampliar = botonIcono('ampliar', texto('enlarge'), 'and-ampliar');
+            gestos.append(piezas.ampliar, piezas.girar);
+            pintarAmpliar();
         }
         piezas.movil = movil;
     }
@@ -428,6 +435,19 @@
         aplicarLetra(ESCALAS[posicion], true);
     }
 
+    function pintarAmpliar() {
+        var ampliado = raiz.classList.contains('and-ampliado');
+        var rotulo = texto(ampliado ? 'shrink' : 'enlarge');
+        piezas.ampliar.setAttribute('aria-label', rotulo);
+        piezas.ampliar.title = rotulo;
+        piezas.ampliar.replaceChildren(icono(ampliado ? 'reducir' : 'ampliar'));
+    }
+
+    function ampliar() {
+        guardar(CLAVE_AMPLIADO, raiz.classList.toggle('and-ampliado') ? 'si' : 'no');
+        pintarAmpliar();
+    }
+
     function girar() {
         var horizontal = !raiz.classList.contains('and-horizontal');
         var aplicar = function () {
@@ -436,6 +456,15 @@
         };
         // Como un móvil de verdad: el cuerpo gira y luego la pantalla se recoloca.
         if (reducido.matches) return aplicar();
+        // Girado tiene otro tamaño: crece o mengua mientras gira, para no dar un salto.
+        var largo = function () {
+            return Math.max(piezas.movil.offsetWidth, piezas.movil.offsetHeight);
+        };
+        var antes = largo();
+        raiz.classList.toggle('and-horizontal', horizontal);
+        var despues = largo();
+        raiz.classList.toggle('and-horizontal', !horizontal);
+        piezas.movil.style.setProperty('--and-giro', String(despues / antes));
         piezas.movil.classList.add(horizontal ? 'and-girando-horizontal' : 'and-girando-vertical');
         window.setTimeout(function () {
             piezas.movil.classList.remove('and-girando-horizontal', 'and-girando-vertical');
@@ -473,6 +502,7 @@
             }
         });
         piezas.girar.addEventListener('click', girar);
+        piezas.ampliar.addEventListener('click', ampliar);
         piezas.subir.addEventListener('click', function () {
             cambiarLetra(1);
         });

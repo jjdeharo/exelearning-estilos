@@ -12,6 +12,7 @@ import re
 import sys
 
 raiz = Path(sys.argv[1]).resolve()
+assert (raiz / "compartir.jpg").is_file(), "Falta compartir.jpg (herramientas/tarjeta.cjs)"
 web = f"https://jjdeharo.github.io/exelearning-estilos/{raiz.name}/"
 pagina = raiz / "index.html"
 codigo = pagina.read_text()
@@ -23,9 +24,9 @@ datos = {
     "og:url": web,
     "og:title": f"{raiz.name.capitalize()}, estilo para eXeLearning",
     "og:description": descripcion,
-    "og:image": web + "screenshot.png",
+    "og:image": web + "compartir.jpg",
     "og:image:width": "1200",
-    "og:image:height": "700",
+    "og:image:height": "630",
     "og:image:alt": f"Una página del ejemplo con el estilo {raiz.name.capitalize()}",
 }
 etiquetas = "".join(f'<meta property="{clave}" content="{html.escape(valor)}">\n' for clave, valor in datos.items())

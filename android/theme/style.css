@@ -154,7 +154,8 @@ body#tinymce a {
 }
 
 .exe-content :focus-visible,
-.and-girar:focus-visible {
+.and-girar:focus-visible,
+.and-ampliar:focus-visible {
     outline: .1875rem solid var(--md-secondary);
     outline-offset: .125rem;
     box-shadow: none;
@@ -1203,6 +1204,7 @@ body#tinymce code {
 
 .and-camara,
 .and-girar,
+.and-ampliar,
 .and-encendido,
 .and-volumen,
 .and-panel-letra,
@@ -1213,7 +1215,7 @@ body#tinymce code {
 @media screen and (min-width: 50rem) and (min-height: 38rem) {
     /* El escritorio: el móvil en el centro, con un margen claro alrededor. */
     .and-js body.exe-web-site {
-        --margen: 2.5rem;
+        --margen: 1.5rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1228,7 +1230,7 @@ body#tinymce code {
 
     /* El cuerpo del teléfono: proporción 9:19,5, con el borde y los botones laterales. */
     .and-movil {
-        --alto: min(54rem, calc(100dvh - 2 * var(--margen)));
+        --alto: min(60rem, calc(100dvh - 2 * var(--margen)));
         position: relative;
         display: block;
         flex: 0 0 auto;
@@ -1339,7 +1341,8 @@ body#tinymce code {
     }
 
     /* La sugerencia de giro de Android: un icono redondo en la esquina de la barra de gestos. */
-    .and-movil .and-girar {
+    .and-movil .and-girar,
+    .and-horizontal .and-movil .and-ampliar {
         position: absolute;
         top: 50%;
         right: 2rem;
@@ -1351,13 +1354,15 @@ body#tinymce code {
         color: var(--md-on-surface);
     }
 
-    .and-movil .and-girar svg {
+    .and-movil :is(.and-girar, .and-ampliar) svg {
         width: 1.375rem;
         height: 1.375rem;
         stroke-width: 1.75;
     }
 
-    .and-movil .and-girar:hover {
+    .and-horizontal .and-movil .and-ampliar { right: 5rem; }
+
+    .and-movil :is(.and-girar, .and-ampliar):hover {
         background: var(--md-secondary-container);
         color: var(--md-on-secondary-container);
     }
@@ -1522,11 +1527,21 @@ body#tinymce code {
 
     /* En horizontal: 19,5:9, la cámara a la izquierda y los botones arriba. */
     .and-horizontal .and-movil {
-        /* Girado, el móvil mide lo mismo que en vertical, como uno de verdad: el lado
-           largo es la altura que tendría en vertical. Si la ventana es estrecha, cabe en ella. */
-        --ancho: min(54rem, calc(100dvh - 2 * var(--margen)), calc(100vw - 2 * var(--margen)));
+        /* Girado, es mayor que en vertical, para que se lea bien y no quede perdido en el
+           escritorio, pero sin llenarlo: unas tres cuartas partes del ancho. En una ventana
+           estrecha, hasta el margen. */
+        --ancho: min(76rem, max(72vw, 56rem), calc(100vw - 2 * var(--margen)), calc((100dvh - 2 * var(--margen)) * 19.5 / 9));
         width: var(--ancho);
         height: calc(var(--ancho) * 9 / 19.5);
+    }
+
+    /* Ampliado con su botón: llena la ventana, con el margen justo. */
+    .and-horizontal.and-ampliado body.exe-web-site {
+        --margen: .75rem;
+    }
+
+    .and-horizontal.and-ampliado .and-movil {
+        --ancho: min(calc(100vw - 2 * var(--margen)), calc((100dvh - 2 * var(--margen)) * 19.5 / 9));
     }
 
     .and-horizontal :is(.and-encendido, .and-volumen) {
@@ -1602,8 +1617,8 @@ body#tinymce code {
         }
     }
 
-    .and-movil.and-girando-horizontal { transform: rotate(-90deg); }
-    .and-movil.and-girando-vertical { transform: rotate(90deg); }
+    .and-movil.and-girando-horizontal { transform: rotate(-90deg) scale(var(--and-giro, 1)); }
+    .and-movil.and-girando-vertical { transform: rotate(90deg) scale(var(--and-giro, 1)); }
 }
 
 /* ---------- Editor ---------- */

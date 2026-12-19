@@ -96,10 +96,24 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
         await pagina.waitForTimeout(500);
         const horizontal = await pagina.locator('.and-movil').boundingBox();
         assert.ok(horizontal.width > horizontal.height, 'Girado, queda en horizontal');
+        // Ampliar: el móvil llena la ventana sin salirse, se recuerda y se puede reducir.
+        await pagina.locator('.and-ampliar').click();
+        const ventana = pagina.viewportSize();
+        const comprobarAmpliado = async () => {
+            const caja = await pagina.locator('.and-movil').boundingBox();
+            assert.ok(caja.width > horizontal.width, 'Ampliado, es más grande');
+            assert.ok(caja.x >= 0 && caja.y >= 0 && caja.x + caja.width <= ventana.width && caja.y + caja.height <= ventana.height, 'Ampliado, cabe en la ventana');
+        };
+        await comprobarAmpliado();
+        await abrir(urls[3]);
+        await comprobarAmpliado();
+        await pagina.locator('.and-ampliar').click();
+        assert.equal((await pagina.locator('.and-movil').boundingBox()).width, horizontal.width, 'Vuelve a su tamaño');
         await abrir(urls[2]);
         assert.equal(await pagina.evaluate(() => document.documentElement.classList.contains('and-horizontal')), true, 'La orientación se recuerda');
         await pagina.locator('.and-girar').click();
         await pagina.waitForFunction(() => !document.documentElement.classList.contains('and-horizontal'));
+        assert.equal(await pagina.locator('.and-ampliar').isVisible(), false, 'En vertical no hace falta ampliar');
 
         // El botón de encendido apaga la pantalla y deja la hora; tocarla la enciende.
         await pagina.locator('.and-encendido').click();
@@ -195,6 +209,7 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
             }
             assert.equal(await pagina.locator('.and-movil').evaluate(movil => getComputedStyle(movil).display), 'contents', `Sin marco a ${ancho} px`);
             assert.equal(await pagina.locator('.and-girar').isVisible(), false, 'Sin botón de girar en un móvil de verdad');
+            assert.equal(await pagina.locator('.and-ampliar').isVisible(), false, 'Ni de ampliar');
             await pagina.locator('.and-ver-indice').click();
             await pagina.locator('.and-cajon #siteNav a.active').waitFor({ state: 'visible' });
             await pagina.keyboard.press('Escape');
