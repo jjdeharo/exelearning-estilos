@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme>
+  <name>windows</name>
+  <title>Windows</title>
+  <version>1.0.0</version>
+  <compatibility>4.0.5</compatibility>
+  <author>Juan José de Haro (@jjdeharo)</author>
+  <license>GNU Affero General Public License v3.0 o posterior</license>
+  <license-url>https://www.gnu.org/licenses/agpl-3.0.html</license-url>
+  <description>El recurso como un ordenador con Windows 11. Cada página se abre en una ventana del Explorador de archivos: el índice en el panel de la izquierda, con carpetas y documentos; arriba, las flechas de anterior y siguiente, la ruta de la página y el buscador. La ventana se mueve, se maximiza, se minimiza y se cierra, y detrás está el escritorio, con accesos a las páginas principales. La barra de tareas funciona: el menú Inicio enseña lo que falta por ver y permite bloquear la pantalla o reiniciar el recorrido; los ajustes rápidos cambian el tamaño de la letra; el reloj abre el calendario, y la batería es el progreso de lectura, que se carga con las páginas vistas. La ventana, el tamaño de letra y las páginas vistas se recuerdan en el dispositivo. En un móvil, la ventana ocupa toda la pantalla. Sigue el tema claro u oscuro del sistema, también en el fondo del escritorio. En el campo «Clase CSS» de una caja se puede escribir win-ok, win-info, win-warn o win-error para darle el color de una barra de información de Windows, y win-highlight para enmarcarla. Sin JavaScript o al imprimir, el contenido se lee como una página normal.
+
+Tipografía Selawik, de Microsoft, bajo la SIL Open Font License 1.1; el texto completo está en fonts/LICENSE.txt. El estilo no trae iconos propios para las cajas: usan los iconos generales de eXeLearning (Material Symbols). Windows es una marca de Microsoft; este estilo imita su aspecto y no es un producto de Microsoft.</description>
+  <downloadable>1</downloadable>
+</theme>

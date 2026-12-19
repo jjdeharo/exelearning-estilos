@@ -2,6 +2,7 @@
 """Lo propio del estilo Consola en el ejemplo común (ejemplos/ecuaciones_segundo_grado.py)."""
 
 NOMBRE = "Consola"
+FECHA = "octubre de 2026"
 
 PRESENTACION = r"""<p>Es también el ejemplo del estilo <strong>Consola</strong> para eXeLearning, que presenta el recurso como una terminal de Linux: cada página es un archivo, el índice es la salida de la orden <code>tree</code> y la barra verde de abajo es la de <code>tmux</code>.</p>"""
 

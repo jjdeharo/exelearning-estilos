@@ -1,0 +1,3178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ode SYSTEM "content.dtd">
+<ode xmlns="http://www.intef.es/xsd/ode" version="2.0">
+<userPreferences>
+  <userPreference>
+    <key>theme</key>
+    <value>windows</value>
+  </userPreference>
+</userPreferences>
+<odeResources>
+  <odeResource>
+    <key>odeId</key>
+    <value>20261219094904GSZQC6</value>
+  </odeResource>
+  <odeResource>
+    <key>odeVersionId</key>
+    <value>202612190949046ZJZ2T</value>
+  </odeResource>
+  <odeResource>
+    <key>exe_version</key>
+    <value>0.0.0-alpha</value>
+  </odeResource>
+</odeResources>
+<odeProperties>
+  <odeProperty>
+    <key>pp_title</key>
+    <value>Ecuaciones de segundo grado</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_author</key>
+    <value>Juan José de Haro</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_description</key>
+    <value>Recurso de ejemplo sobre la resolución de ecuaciones de segundo grado, completas e incompletas, presentado con el estilo Windows de eXeLearning.</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_lang</key>
+    <value>es</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_license</key>
+    <value>creative commons: attribution - share alike 4.0</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_licenseUrl</key>
+    <value>https://creativecommons.org/licenses/by-sa/4.0/</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_theme</key>
+    <value>windows</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_exelearning_version</key>
+    <value>v0.0.0-alpha</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_modified</key>
+    <value>1797669961803</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_addExeLink</key>
+    <value>true</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_addPagination</key>
+    <value>true</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_addSearchBox</key>
+    <value>true</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_addAccessibilityToolbar</key>
+    <value>false</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_addMathJax</key>
+    <value>true</value>
+  </odeProperty>
+  <odeProperty>
+    <key>exportSource</key>
+    <value>true</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_globalFont</key>
+    <value>default</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_passScore</key>
+    <value>5</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_passScoreEveryActivity</key>
+    <value>false</value>
+  </odeProperty>
+</odeProperties>
+<odeNavStructures>
+<odeNavStructure>
+  <odePageId>page-ejemplo-01</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Inicio</pageName>
+  <odeNavStructureOrder>0</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Inicio</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Inicio</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Inicio</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-01</odePageId>
+      <odeBlockId>20261014120001AAAAAB</odeBlockId>
+      <blockName>Bienvenida</blockName>
+      <iconName>mi-rocket_launch</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-01</odePageId>
+          <odeBlockId>20261014120001AAAAAB</odeBlockId>
+          <odeIdeviceId>20261014120002AAAAAC</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Este recurso explica cómo se resuelven las <strong>ecuaciones de segundo grado</strong>, tanto las incompletas como las completas, con ejemplos resueltos paso a paso y actividades para practicar.</p>
+<p>Es también el ejemplo del estilo <strong>Windows</strong> para eXeLearning, que presenta el recurso como un ordenador con Windows 11.</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120002AAAAAC","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Este recurso explica cómo se resuelven las <strong>ecuaciones de segundo grado</strong>, tanto las incompletas como las completas, con ejemplos resueltos paso a paso y actividades para practicar.</p>\n<p>Es también el ejemplo del estilo <strong>Windows</strong> para eXeLearning, que presenta el recurso como un ordenador con Windows 11.</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-01</odePageId>
+      <odeBlockId>20261014120003AAAAAD</odeBlockId>
+      <blockName>Qué aprenderás</blockName>
+      <iconName>mi-flag</iconName>
+      <odePagStructureOrder>2</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-ok</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-01</odePageId>
+          <odeBlockId>20261014120003AAAAAD</odeBlockId>
+          <odeIdeviceId>20261014120004AAAAAE</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <ul>
+<li>A reconocer una ecuación de segundo grado y sus coeficientes \(a\), \(b\) y \(c\).</li>
+<li>A resolver las incompletas sin la fórmula general.</li>
+<li>A aplicar la fórmula general a las completas.</li>
+<li>A saber cuántas soluciones tiene una ecuación antes de resolverla, con el discriminante.</li>
+</ul>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120004AAAAAE","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<ul>\n<li>A reconocer una ecuación de segundo grado y sus coeficientes \\(a\\), \\(b\\) y \\(c\\).</li>\n<li>A resolver las incompletas sin la fórmula general.</li>\n<li>A aplicar la fórmula general a las completas.</li>\n<li>A saber cuántas soluciones tiene una ecuación antes de resolverla, con el discriminante.</li>\n</ul>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-01</odePageId>
+      <odeBlockId>20261014120005AAAAAF</odeBlockId>
+      <blockName>Cómo moverse por el recurso</blockName>
+      <iconName>mi-map</iconName>
+      <odePagStructureOrder>3</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-info</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-01</odePageId>
+          <odeBlockId>20261014120005AAAAAF</odeBlockId>
+          <odeIdeviceId>20261014120006AAAAAG</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <ul>
+<li>Las flechas de arriba llevan a la página anterior y a la siguiente, y la lupa busca en todo el recurso.</li>
+<li>El índice está a la izquierda; en el móvil se abre con el primer botón de arriba.</li>
+<li>El menú Inicio te enseña las páginas que te faltan por ver.</li>
+<li>En la barra de tareas, la batería es tu progreso: se carga con las páginas que vas viendo. Púlsala para cambiar el tamaño de la letra.</li>
+<li>En el ordenador, la ventana se mueve, se maximiza y se minimiza; detrás está el escritorio.</li>
+<li>Los botones «Ver solución» de los ejercicios muestran la resolución completa.</li>
+</ul>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120006AAAAAG","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<ul>\n<li>Las flechas de arriba llevan a la página anterior y a la siguiente, y la lupa busca en todo el recurso.</li>\n<li>El índice está a la izquierda; en el móvil se abre con el primer botón de arriba.</li>\n<li>El menú Inicio te enseña las páginas que te faltan por ver.</li>\n<li>En la barra de tareas, la batería es tu progreso: se carga con las páginas que vas viendo. Púlsala para cambiar el tamaño de la letra.</li>\n<li>En el ordenador, la ventana se mueve, se maximiza y se minimiza; detrás está el escritorio.</li>\n<li>Los botones «Ver solución» de los ejercicios muestran la resolución completa.</li>\n</ul>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-02</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Qué es una ecuación de segundo grado</pageName>
+  <odeNavStructureOrder>1</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Qué es una ecuación de segundo grado</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Qué es una ecuación de segundo grado</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Qué es una ecuación de segundo grado</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-02</odePageId>
+      <odeBlockId>20261014120007AAAAAH</odeBlockId>
+      <blockName>Definición</blockName>
+      <iconName>mi-menu_book</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-02</odePageId>
+          <odeBlockId>20261014120007AAAAAH</odeBlockId>
+          <odeIdeviceId>20261014120008AAAAAI</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Una <strong>ecuación de segundo grado</strong> con una incógnita es la que, después de quitar paréntesis y denominadores y de pasar todos los términos a un miembro, se puede escribir así:</p>
+<p>\[ ax^2 + bx + c = 0, \qquad a \neq 0 \]</p>
+<p>Los números \(a\), \(b\) y \(c\) son los <strong>coeficientes</strong>: \(a\) acompaña a \(x^2\), \(b\) acompaña a \(x\) y \(c\) es el <strong>término independiente</strong>. El coeficiente \(a\) no puede ser cero, porque entonces no habría término en \(x^2\) y la ecuación sería de primer grado.</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120008AAAAAI","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Una <strong>ecuación de segundo grado</strong> con una incógnita es la que, después de quitar paréntesis y denominadores y de pasar todos los términos a un miembro, se puede escribir así:</p>\n<p>\\[ ax^2 + bx + c = 0, \\qquad a \\neq 0 \\]</p>\n<p>Los números \\(a\\), \\(b\\) y \\(c\\) son los <strong>coeficientes</strong>: \\(a\\) acompaña a \\(x^2\\), \\(b\\) acompaña a \\(x\\) y \\(c\\) es el <strong>término independiente</strong>. El coeficiente \\(a\\) no puede ser cero, porque entonces no habría término en \\(x^2\\) y la ecuación sería de primer grado.</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-02</odePageId>
+      <odeBlockId>20261014120009AAAAAJ</odeBlockId>
+      <blockName>Completas e incompletas</blockName>
+      <iconName>mi-info</iconName>
+      <odePagStructureOrder>2</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-02</odePageId>
+          <odeBlockId>20261014120009AAAAAJ</odeBlockId>
+          <odeIdeviceId>20261014120010AAAAAK</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Si \(b\) y \(c\) son distintos de cero, la ecuación es <strong>completa</strong>. Si alguno de los dos es cero, es <strong>incompleta</strong>, y se resuelve de una forma más sencilla, sin la fórmula general.</p>
+<table class="exe-table">
+<thead>
+<tr>
+<th>Ecuación</th>
+<th>\(a\)</th>
+<th>\(b\)</th>
+<th>\(c\)</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(2x^2 - 7x + 3 = 0\)</td>
+<td>\(2\)</td>
+<td>\(-7\)</td>
+<td>\(3\)</td>
+<td>completa</td>
+</tr>
+<tr>
+<td>\(x^2 - 16 = 0\)</td>
+<td>\(1\)</td>
+<td>\(0\)</td>
+<td>\(-16\)</td>
+<td>incompleta, sin término en \(x\)</td>
+</tr>
+<tr>
+<td>\(3x^2 + 12x = 0\)</td>
+<td>\(3\)</td>
+<td>\(12\)</td>
+<td>\(0\)</td>
+<td>incompleta, sin término independiente</td>
+</tr>
+<tr>
+<td>\(5x^2 = 0\)</td>
+<td>\(5\)</td>
+<td>\(0\)</td>
+<td>\(0\)</td>
+<td>incompleta, sin los dos</td>
+</tr>
+</tbody>
+</table>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120010AAAAAK","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Si \\(b\\) y \\(c\\) son distintos de cero, la ecuación es <strong>completa</strong>. Si alguno de los dos es cero, es <strong>incompleta</strong>, y se resuelve de una forma más sencilla, sin la fórmula general.</p>\n<table class=\"exe-table\">\n<thead>\n<tr>\n<th>Ecuación</th>\n<th>\\(a\\)</th>\n<th>\\(b\\)</th>\n<th>\\(c\\)</th>\n<th>Tipo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>\\(2x^2 - 7x + 3 = 0\\)</td>\n<td>\\(2\\)</td>\n<td>\\(-7\\)</td>\n<td>\\(3\\)</td>\n<td>completa</td>\n</tr>\n<tr>\n<td>\\(x^2 - 16 = 0\\)</td>\n<td>\\(1\\)</td>\n<td>\\(0\\)</td>\n<td>\\(-16\\)</td>\n<td>incompleta, sin término en \\(x\\)</td>\n</tr>\n<tr>\n<td>\\(3x^2 + 12x = 0\\)</td>\n<td>\\(3\\)</td>\n<td>\\(12\\)</td>\n<td>\\(0\\)</td>\n<td>incompleta, sin término independiente</td>\n</tr>\n<tr>\n<td>\\(5x^2 = 0\\)</td>\n<td>\\(5\\)</td>\n<td>\\(0\\)</td>\n<td>\\(0\\)</td>\n<td>incompleta, sin los dos</td>\n</tr>\n</tbody>\n</table>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-02</odePageId>
+      <odeBlockId>20261014120011AAAAAL</odeBlockId>
+      <blockName>Antes de leer los coeficientes</blockName>
+      <iconName>mi-warning</iconName>
+      <odePagStructureOrder>3</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-warn</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-02</odePageId>
+          <odeBlockId>20261014120011AAAAAL</odeBlockId>
+          <odeIdeviceId>20261014120012AAAAAM</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Hay que dejar la ecuación en la forma \(ax^2 + bx + c = 0\). Por ejemplo, en \(x^2 = 5x - 6\) el término independiente no es \(-6\): al pasar todo al primer miembro queda \(x^2 - 5x + 6 = 0\), así que \(a = 1\), \(b = -5\) y \(c = 6\).</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120012AAAAAM","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Hay que dejar la ecuación en la forma \\(ax^2 + bx + c = 0\\). Por ejemplo, en \\(x^2 = 5x - 6\\) el término independiente no es \\(-6\\): al pasar todo al primer miembro queda \\(x^2 - 5x + 6 = 0\\), así que \\(a = 1\\), \\(b = -5\\) y \\(c = 6\\).</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-02</odePageId>
+      <odeBlockId>20261014120013AAAAAN</odeBlockId>
+      <blockName>Qué significa resolverla</blockName>
+      <iconName>mi-visibility</iconName>
+      <odePagStructureOrder>4</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-02</odePageId>
+          <odeBlockId>20261014120013AAAAAN</odeBlockId>
+          <odeIdeviceId>20261014120014AAAAAO</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Resolver la ecuación es encontrar sus <strong>soluciones</strong> o <strong>raíces</strong>: los valores de \(x\) que la cumplen. Una ecuación de segundo grado tiene <strong>dos soluciones, una o ninguna</strong> entre los números reales.</p>
+<p>Las soluciones son los puntos en los que la parábola \(y = ax^2 + bx + c\) corta el eje horizontal. La de \(y = x^2 - 2x - 3\) lo corta en \(x = -1\) y en \(x = 3\), marcados con una <code>o</code>: son las soluciones de \(x^2 - 2x - 3 = 0\).</p>
+<figure>
+<pre role="img" aria-label="Parábola y igual a x al cuadrado menos 2x menos 3, que corta el eje horizontal en x igual a menos 1 y en x igual a 3"> 5 *         |                   *
+    *        |                   *
+    *        |                  *
+     *       |                  *
+     *       |                 *
+      *      |                 *
+      *      |                *
+       *     |                *
+       *     |               *
+        *    |               *
+   -----o----+--------------o-----
+         *   |              *
+         *   |             *
+          *  |            *
+           * |           *
+            *|          *
+             *         *
+             |**     **
+-4           |  *****
+       -1         1    2    3</pre>
+<figcaption>gnuplot: y = x^2 - 2x - 3, dibujada con caracteres</figcaption>
+</figure>
+<p>Se comprueba sustituyendo:</p>
+<p>\[ (-1)^2 - 2\cdot(-1) - 3 = 1 + 2 - 3 = 0 \]</p>
+<p>\[ 3^2 - 2\cdot 3 - 3 = 9 - 6 - 3 = 0 \]</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120014AAAAAO","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Resolver la ecuación es encontrar sus <strong>soluciones</strong> o <strong>raíces</strong>: los valores de \\(x\\) que la cumplen. Una ecuación de segundo grado tiene <strong>dos soluciones, una o ninguna</strong> entre los números reales.</p>\n<p>Las soluciones son los puntos en los que la parábola \\(y = ax^2 + bx + c\\) corta el eje horizontal. La de \\(y = x^2 - 2x - 3\\) lo corta en \\(x = -1\\) y en \\(x = 3\\), marcados con una <code>o</code>: son las soluciones de \\(x^2 - 2x - 3 = 0\\).</p>\n<figure>\n<pre role=\"img\" aria-label=\"Parábola y igual a x al cuadrado menos 2x menos 3, que corta el eje horizontal en x igual a menos 1 y en x igual a 3\"> 5 *         |                   *\n    *        |                   *\n    *        |                  *\n     *       |                  *\n     *       |                 *\n      *      |                 *\n      *      |                *\n       *     |                *\n       *     |               *\n        *    |               *\n   -----o----+--------------o-----\n         *   |              *\n         *   |             *\n          *  |            *\n           * |           *\n            *|          *\n             *         *\n             |**     **\n-4           |  *****\n       -1         1    2    3</pre>\n<figcaption>gnuplot: y = x^2 - 2x - 3, dibujada con caracteres</figcaption>\n</figure>\n<p>Se comprueba sustituyendo:</p>\n<p>\\[ (-1)^2 - 2\\cdot(-1) - 3 = 1 + 2 - 3 = 0 \\]</p>\n<p>\\[ 3^2 - 2\\cdot 3 - 3 = 9 - 6 - 3 = 0 \\]</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-03</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Ecuaciones incompletas</pageName>
+  <odeNavStructureOrder>2</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Ecuaciones incompletas</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Ecuaciones incompletas</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Ecuaciones incompletas</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-03</odePageId>
+      <odeBlockId>20261014120015AAAAAP</odeBlockId>
+      <blockName>Dos casos</blockName>
+      <iconName>mi-info</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-03</odePageId>
+          <odeBlockId>20261014120015AAAAAP</odeBlockId>
+          <odeIdeviceId>20261014120016AAAAAQ</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Una ecuación de segundo grado es incompleta cuando le falta el término en \(x\) (\(b = 0\)) o el término independiente (\(c = 0\)). Cada caso tiene su método, más rápido que la fórmula general:</p>
+<table class="exe-table">
+<thead>
+<tr>
+<th>Forma</th>
+<th>Le falta</th>
+<th>Método</th>
+<th>Soluciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(ax^2 + c = 0\)</td>
+<td>\(b = 0\)</td>
+<td>despejar \(x^2\) y sacar la raíz</td>
+<td>\(x = \pm\sqrt{-\frac{c}{a}}\), si \(-\frac{c}{a} \geq 0\)</td>
+</tr>
+<tr>
+<td>\(ax^2 + bx = 0\)</td>
+<td>\(c = 0\)</td>
+<td>sacar factor común \(x\)</td>
+<td>\(x = 0\) y \(x = -\frac{b}{a}\)</td>
+</tr>
+</tbody>
+</table>
+<p>Si faltan los dos, la ecuación es \(ax^2 = 0\) y su única solución es \(x = 0\).</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120016AAAAAQ","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Una ecuación de segundo grado es incompleta cuando le falta el término en \\(x\\) (\\(b = 0\\)) o el término independiente (\\(c = 0\\)). Cada caso tiene su método, más rápido que la fórmula general:</p>\n<table class=\"exe-table\">\n<thead>\n<tr>\n<th>Forma</th>\n<th>Le falta</th>\n<th>Método</th>\n<th>Soluciones</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>\\(ax^2 + c = 0\\)</td>\n<td>\\(b = 0\\)</td>\n<td>despejar \\(x^2\\) y sacar la raíz</td>\n<td>\\(x = \\pm\\sqrt{-\\frac{c}{a}}\\), si \\(-\\frac{c}{a} \\geq 0\\)</td>\n</tr>\n<tr>\n<td>\\(ax^2 + bx = 0\\)</td>\n<td>\\(c = 0\\)</td>\n<td>sacar factor común \\(x\\)</td>\n<td>\\(x = 0\\) y \\(x = -\\frac{b}{a}\\)</td>\n</tr>\n</tbody>\n</table>\n<p>Si faltan los dos, la ecuación es \\(ax^2 = 0\\) y su única solución es \\(x = 0\\).</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-04</odePageId>
+  <odeParentPageId>page-ejemplo-03</odeParentPageId>
+  <pageName>Sin término en x</pageName>
+  <odeNavStructureOrder>0</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Sin término en x</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Sin término en x</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Sin término en x</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-04</odePageId>
+      <odeBlockId>20261014120017AAAAAR</odeBlockId>
+      <blockName>Método</blockName>
+      <iconName>mi-map</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-04</odePageId>
+          <odeBlockId>20261014120017AAAAAR</odeBlockId>
+          <odeIdeviceId>20261014120018AAAAAS</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>En \(ax^2 + c = 0\) se despeja \(x^2\) y se saca la raíz cuadrada. Como un número y su opuesto tienen el mismo cuadrado, hay que tomar las dos raíces, la positiva y la negativa:</p>
+<p>\[ ax^2 + c = 0 \;\Rightarrow\; x^2 = -\frac{c}{a} \;\Rightarrow\; x = \pm\sqrt{-\frac{c}{a}} \]</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120018AAAAAS","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>En \\(ax^2 + c = 0\\) se despeja \\(x^2\\) y se saca la raíz cuadrada. Como un número y su opuesto tienen el mismo cuadrado, hay que tomar las dos raíces, la positiva y la negativa:</p>\n<p>\\[ ax^2 + c = 0 \\;\\Rightarrow\\; x^2 = -\\frac{c}{a} \\;\\Rightarrow\\; x = \\pm\\sqrt{-\\frac{c}{a}} \\]</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-04</odePageId>
+      <odeBlockId>20261014120019AAAAAT</odeBlockId>
+      <blockName>Ejemplo resuelto</blockName>
+      <iconName>mi-calculate</iconName>
+      <odePagStructureOrder>2</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-04</odePageId>
+          <odeBlockId>20261014120019AAAAAT</odeBlockId>
+          <odeIdeviceId>20261014120020AAAAAU</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Resolvemos \(2x^2 - 50 = 0\).</p>
+<p>\[ 2x^2 = 50 \;\Rightarrow\; x^2 = 25 \;\Rightarrow\; x = \pm\sqrt{25} = \pm 5 \]</p>
+<p>Soluciones: \(x_1 = 5\) y \(x_2 = -5\). Comprobación: \(2\cdot 5^2 - 50 = 50 - 50 = 0\), y lo mismo con \(-5\), porque \((-5)^2 = 25\).</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120020AAAAAU","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Resolvemos \\(2x^2 - 50 = 0\\).</p>\n<p>\\[ 2x^2 = 50 \\;\\Rightarrow\\; x^2 = 25 \\;\\Rightarrow\\; x = \\pm\\sqrt{25} = \\pm 5 \\]</p>\n<p>Soluciones: \\(x_1 = 5\\) y \\(x_2 = -5\\). Comprobación: \\(2\\cdot 5^2 - 50 = 50 - 50 = 0\\), y lo mismo con \\(-5\\), porque \\((-5)^2 = 25\\).</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-04</odePageId>
+      <odeBlockId>20261014120021AAAAAV</odeBlockId>
+      <blockName>Cuándo no hay solución</blockName>
+      <iconName>mi-warning</iconName>
+      <odePagStructureOrder>3</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-warn</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-04</odePageId>
+          <odeBlockId>20261014120021AAAAAV</odeBlockId>
+          <odeIdeviceId>20261014120022AAAAAW</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Si \(-\frac{c}{a}\) es negativo, la ecuación no tiene solución real, porque ningún número real elevado al cuadrado da un resultado negativo. En \(x^2 + 9 = 0\) queda \(x^2 = -9\), y no hay ningún número real cuyo cuadrado sea \(-9\).</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120022AAAAAW","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Si \\(-\\frac{c}{a}\\) es negativo, la ecuación no tiene solución real, porque ningún número real elevado al cuadrado da un resultado negativo. En \\(x^2 + 9 = 0\\) queda \\(x^2 = -9\\), y no hay ningún número real cuyo cuadrado sea \\(-9\\).</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-04</odePageId>
+      <odeBlockId>20261014120023AAAAAX</odeBlockId>
+      <blockName>Error frecuente</blockName>
+      <iconName>mi-psychology</iconName>
+      <odePagStructureOrder>4</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-error</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-04</odePageId>
+          <odeBlockId>20261014120023AAAAAX</odeBlockId>
+          <odeIdeviceId>20261014120024AAAAAY</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Escribir solo \(x = 5\) al resolver \(x^2 = 25\): se pierde la solución negativa. La ecuación tiene dos soluciones, \(5\) y \(-5\).</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120024AAAAAY","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Escribir solo \\(x = 5\\) al resolver \\(x^2 = 25\\): se pierde la solución negativa. La ecuación tiene dos soluciones, \\(5\\) y \\(-5\\).</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-05</odePageId>
+  <odeParentPageId>page-ejemplo-03</odeParentPageId>
+  <pageName>Sin término independiente</pageName>
+  <odeNavStructureOrder>1</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Sin término independiente</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Sin término independiente</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Sin término independiente</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-05</odePageId>
+      <odeBlockId>20261014120025AAAAAZ</odeBlockId>
+      <blockName>Método</blockName>
+      <iconName>mi-map</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-05</odePageId>
+          <odeBlockId>20261014120025AAAAAZ</odeBlockId>
+          <odeIdeviceId>20261014120026AAAABA</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>En \(ax^2 + bx = 0\) se saca factor común \(x\). Un producto vale cero solo si alguno de sus factores es cero, así que la ecuación se separa en dos de primer grado:</p>
+<p>\[ ax^2 + bx = 0 \;\Rightarrow\; x\,(ax + b) = 0 \;\Rightarrow\; \begin{cases} x = 0 \\ ax + b = 0 \;\Rightarrow\; x = -\dfrac{b}{a} \end{cases} \]</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120026AAAABA","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>En \\(ax^2 + bx = 0\\) se saca factor común \\(x\\). Un producto vale cero solo si alguno de sus factores es cero, así que la ecuación se separa en dos de primer grado:</p>\n<p>\\[ ax^2 + bx = 0 \\;\\Rightarrow\\; x\\,(ax + b) = 0 \\;\\Rightarrow\\; \\begin{cases} x = 0 \\\\ ax + b = 0 \\;\\Rightarrow\\; x = -\\dfrac{b}{a} \\end{cases} \\]</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-05</odePageId>
+      <odeBlockId>20261014120027AAAABB</odeBlockId>
+      <blockName>Ejemplo resuelto</blockName>
+      <iconName>mi-calculate</iconName>
+      <odePagStructureOrder>2</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-05</odePageId>
+          <odeBlockId>20261014120027AAAABB</odeBlockId>
+          <odeIdeviceId>20261014120028AAAABC</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Resolvemos \(3x^2 - 12x = 0\).</p>
+<p>\[ 3x^2 - 12x = 0 \;\Rightarrow\; 3x\,(x - 4) = 0 \;\Rightarrow\; x_1 = 0, \quad x_2 = 4 \]</p>
+<p>Comprobación con \(x = 4\): \(3\cdot 4^2 - 12\cdot 4 = 48 - 48 = 0\).</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120028AAAABC","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Resolvemos \\(3x^2 - 12x = 0\\).</p>\n<p>\\[ 3x^2 - 12x = 0 \\;\\Rightarrow\\; 3x\\,(x - 4) = 0 \\;\\Rightarrow\\; x_1 = 0, \\quad x_2 = 4 \\]</p>\n<p>Comprobación con \\(x = 4\\): \\(3\\cdot 4^2 - 12\\cdot 4 = 48 - 48 = 0\\).</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-05</odePageId>
+      <odeBlockId>20261014120029AAAABD</odeBlockId>
+      <blockName>Siempre tiene dos soluciones</blockName>
+      <iconName>mi-info</iconName>
+      <odePagStructureOrder>3</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-ok</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-05</odePageId>
+          <odeBlockId>20261014120029AAAABD</odeBlockId>
+          <odeIdeviceId>20261014120030AAAABE</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Este tipo de ecuación tiene siempre dos soluciones reales distintas, y una de ellas es \(x = 0\).</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120030AAAABE","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Este tipo de ecuación tiene siempre dos soluciones reales distintas, y una de ellas es \\(x = 0\\).</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-05</odePageId>
+      <odeBlockId>20261014120031AAAABF</odeBlockId>
+      <blockName>Error frecuente</blockName>
+      <iconName>mi-psychology</iconName>
+      <odePagStructureOrder>4</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-error</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-05</odePageId>
+          <odeBlockId>20261014120031AAAABF</odeBlockId>
+          <odeIdeviceId>20261014120032AAAABG</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Dividir los dos miembros entre \(x\): de \(3x^2 = 12x\) se pasaría a \(3x = 12\) y se perdería la solución \(x = 0\). No se puede dividir entre \(x\) sin saber si vale cero; por eso se saca factor común.</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120032AAAABG","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Dividir los dos miembros entre \\(x\\): de \\(3x^2 = 12x\\) se pasaría a \\(3x = 12\\) y se perdería la solución \\(x = 0\\). No se puede dividir entre \\(x\\) sin saber si vale cero; por eso se saca factor común.</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-06</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Ecuaciones completas</pageName>
+  <odeNavStructureOrder>3</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Ecuaciones completas</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Ecuaciones completas</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Ecuaciones completas</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-06</odePageId>
+      <odeBlockId>20261014120033AAAABH</odeBlockId>
+      <blockName>La fórmula general</blockName>
+      <iconName>mi-info</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-06</odePageId>
+          <odeBlockId>20261014120033AAAABH</odeBlockId>
+          <odeIdeviceId>20261014120034AAAABI</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Cuando \(a\), \(b\) y \(c\) son distintos de cero, despejar o sacar factor común no basta. Estas ecuaciones se resuelven con la <strong>fórmula general</strong>, que sirve para cualquier ecuación de segundo grado, también para las incompletas.</p>
+<p>El número que queda dentro de la raíz, el <strong>discriminante</strong>, dice cuántas soluciones tiene la ecuación antes de calcularlas.</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120034AAAABI","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Cuando \\(a\\), \\(b\\) y \\(c\\) son distintos de cero, despejar o sacar factor común no basta. Estas ecuaciones se resuelven con la <strong>fórmula general</strong>, que sirve para cualquier ecuación de segundo grado, también para las incompletas.</p>\n<p>El número que queda dentro de la raíz, el <strong>discriminante</strong>, dice cuántas soluciones tiene la ecuación antes de calcularlas.</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-07</odePageId>
+  <odeParentPageId>page-ejemplo-06</odeParentPageId>
+  <pageName>La fórmula general</pageName>
+  <odeNavStructureOrder>0</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>La fórmula general</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>La fórmula general</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>La fórmula general</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-07</odePageId>
+      <odeBlockId>20261014120035AAAABJ</odeBlockId>
+      <blockName>La fórmula</blockName>
+      <iconName>mi-functions</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-highlight</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-07</odePageId>
+          <odeBlockId>20261014120035AAAABJ</odeBlockId>
+          <odeIdeviceId>20261014120036AAAABK</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>\[ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]</p>
+<p>El signo \(\pm\) indica que hay que hacer dos cálculos, uno sumando la raíz y otro restándola. Cada uno da una solución.</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120036AAAABK","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>\\[ x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\]</p>\n<p>El signo \\(\\pm\\) indica que hay que hacer dos cálculos, uno sumando la raíz y otro restándola. Cada uno da una solución.</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-07</odePageId>
+      <odeBlockId>20261014120037AAAABL</odeBlockId>
+      <blockName>Paso a paso</blockName>
+      <iconName>mi-route</iconName>
+      <odePagStructureOrder>2</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-07</odePageId>
+          <odeBlockId>20261014120037AAAABL</odeBlockId>
+          <odeIdeviceId>20261014120038AAAABM</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <ol>
+<li>Pasar todos los términos a un miembro y ordenarlos: \(ax^2 + bx + c = 0\).</li>
+<li>Escribir los coeficientes con su signo.</li>
+<li>Calcular el discriminante, \(b^2 - 4ac\).</li>
+<li>Sustituir en la fórmula y calcular las dos soluciones.</li>
+<li>Comprobar el resultado en la ecuación de partida.</li>
+</ol>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120038AAAABM","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<ol>\n<li>Pasar todos los términos a un miembro y ordenarlos: \\(ax^2 + bx + c = 0\\).</li>\n<li>Escribir los coeficientes con su signo.</li>\n<li>Calcular el discriminante, \\(b^2 - 4ac\\).</li>\n<li>Sustituir en la fórmula y calcular las dos soluciones.</li>\n<li>Comprobar el resultado en la ecuación de partida.</li>\n</ol>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-07</odePageId>
+      <odeBlockId>20261014120039AAAABN</odeBlockId>
+      <blockName>Ejemplo resuelto</blockName>
+      <iconName>mi-calculate</iconName>
+      <odePagStructureOrder>3</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-07</odePageId>
+          <odeBlockId>20261014120039AAAABN</odeBlockId>
+          <odeIdeviceId>20261014120040AAAABO</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Resolvemos \(2x^2 - 7x + 3 = 0\), con \(a = 2\), \(b = -7\) y \(c = 3\).</p>
+<p>\[ x = \frac{-(-7) \pm \sqrt{(-7)^2 - 4\cdot 2\cdot 3}}{2\cdot 2} = \frac{7 \pm \sqrt{49 - 24}}{4} = \frac{7 \pm 5}{4} \]</p>
+<p>\[ x_1 = \frac{7 + 5}{4} = 3, \qquad x_2 = \frac{7 - 5}{4} = \frac{1}{2} \]</p>
+<p>Comprobación:</p>
+<p>\[ 2\cdot 3^2 - 7\cdot 3 + 3 = 18 - 21 + 3 = 0 \]</p>
+<p>\[ 2\cdot\left(\frac{1}{2}\right)^2 - 7\cdot\frac{1}{2} + 3 = \frac{1}{2} - \frac{7}{2} + 3 = 0 \]</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120040AAAABO","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Resolvemos \\(2x^2 - 7x + 3 = 0\\), con \\(a = 2\\), \\(b = -7\\) y \\(c = 3\\).</p>\n<p>\\[ x = \\frac{-(-7) \\pm \\sqrt{(-7)^2 - 4\\cdot 2\\cdot 3}}{2\\cdot 2} = \\frac{7 \\pm \\sqrt{49 - 24}}{4} = \\frac{7 \\pm 5}{4} \\]</p>\n<p>\\[ x_1 = \\frac{7 + 5}{4} = 3, \\qquad x_2 = \\frac{7 - 5}{4} = \\frac{1}{2} \\]</p>\n<p>Comprobación:</p>\n<p>\\[ 2\\cdot 3^2 - 7\\cdot 3 + 3 = 18 - 21 + 3 = 0 \\]</p>\n<p>\\[ 2\\cdot\\left(\\frac{1}{2}\\right)^2 - 7\\cdot\\frac{1}{2} + 3 = \\frac{1}{2} - \\frac{7}{2} + 3 = 0 \\]</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-07</odePageId>
+      <odeBlockId>20261014120041AAAABP</odeBlockId>
+      <blockName>De dónde sale</blockName>
+      <iconName>mi-psychology</iconName>
+      <odePagStructureOrder>4</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-07</odePageId>
+          <odeBlockId>20261014120041AAAABP</odeBlockId>
+          <odeIdeviceId>20261014120042AAAABQ</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><p>La fórmula se obtiene completando un cuadrado en \(ax^2 + bx + c = 0\).</p><div class="iDevice_buttons feedback-button js-required"><input type="button" class="feedbacktooglebutton" value="Ver de dónde sale|Ocultar" data-text-a="Ver de dónde sale|Ocultar" data-text-b="Ver de dónde sale|Ocultar"></div><div class="feedback js-feedback js-hidden" style="display: none;"><p>Se multiplican los dos miembros por \(4a\) y se suma \(b^2\) a los dos:</p>
+<p>\[ 4a^2x^2 + 4abx + 4ac = 0 \;\Rightarrow\; 4a^2x^2 + 4abx + b^2 = b^2 - 4ac \]</p>
+<p>El primer miembro es el cuadrado de \(2ax + b\). Sacando la raíz cuadrada y despejando \(x\):</p>
+<p>\[ (2ax + b)^2 = b^2 - 4ac \;\Rightarrow\; 2ax + b = \pm\sqrt{b^2 - 4ac} \;\Rightarrow\; x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]</p></div></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120042AAAABQ","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<div class=\"exe-text-activity\"><p>La fórmula se obtiene completando un cuadrado en \\(ax^2 + bx + c = 0\\).</p><div class=\"iDevice_buttons feedback-button js-required\"><input type=\"button\" class=\"feedbacktooglebutton\" value=\"Ver de dónde sale|Ocultar\" data-text-a=\"Ver de dónde sale|Ocultar\" data-text-b=\"Ver de dónde sale|Ocultar\"></div><div class=\"feedback js-feedback js-hidden\" style=\"display: none;\"><p>Se multiplican los dos miembros por \\(4a\\) y se suma \\(b^2\\) a los dos:</p>\n<p>\\[ 4a^2x^2 + 4abx + 4ac = 0 \\;\\Rightarrow\\; 4a^2x^2 + 4abx + b^2 = b^2 - 4ac \\]</p>\n<p>El primer miembro es el cuadrado de \\(2ax + b\\). Sacando la raíz cuadrada y despejando \\(x\\):</p>\n<p>\\[ (2ax + b)^2 = b^2 - 4ac \\;\\Rightarrow\\; 2ax + b = \\pm\\sqrt{b^2 - 4ac} \\;\\Rightarrow\\; x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\]</p></div></div>","textFeedbackInput":"Ver de dónde sale|Ocultar","textFeedbackTextarea":"<p>Se multiplican los dos miembros por \\(4a\\) y se suma \\(b^2\\) a los dos:</p>\n<p>\\[ 4a^2x^2 + 4abx + 4ac = 0 \\;\\Rightarrow\\; 4a^2x^2 + 4abx + b^2 = b^2 - 4ac \\]</p>\n<p>El primer miembro es el cuadrado de \\(2ax + b\\). Sacando la raíz cuadrada y despejando \\(x\\):</p>\n<p>\\[ (2ax + b)^2 = b^2 - 4ac \\;\\Rightarrow\\; 2ax + b = \\pm\\sqrt{b^2 - 4ac} \\;\\Rightarrow\\; x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\]</p>"}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-07</odePageId>
+      <odeBlockId>20261014120043AAAABR</odeBlockId>
+      <blockName>Error frecuente</blockName>
+      <iconName>mi-warning</iconName>
+      <odePagStructureOrder>5</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-error</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-07</odePageId>
+          <odeBlockId>20261014120043AAAABR</odeBlockId>
+          <odeIdeviceId>20261014120044AAAABS</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Olvidar el signo de \(b\). Si \(b = -7\), el numerador empieza por \(-(-7) = 7\). Y \(b^2\) nunca es negativo: \((-7)^2 = 49\), no \(-49\).</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120044AAAABS","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Olvidar el signo de \\(b\\). Si \\(b = -7\\), el numerador empieza por \\(-(-7) = 7\\). Y \\(b^2\\) nunca es negativo: \\((-7)^2 = 49\\), no \\(-49\\).</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-08</odePageId>
+  <odeParentPageId>page-ejemplo-06</odeParentPageId>
+  <pageName>El discriminante</pageName>
+  <odeNavStructureOrder>1</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>El discriminante</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>El discriminante</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>El discriminante</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-08</odePageId>
+      <odeBlockId>20261014120045AAAABT</odeBlockId>
+      <blockName>Definición</blockName>
+      <iconName>mi-menu_book</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-08</odePageId>
+          <odeBlockId>20261014120045AAAABT</odeBlockId>
+          <odeIdeviceId>20261014120046AAAABU</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>El <strong>discriminante</strong> es la expresión que hay dentro de la raíz de la fórmula general. Se representa con la letra griega delta mayúscula:</p>
+<p>\[ \Delta = b^2 - 4ac \]</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120046AAAABU","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>El <strong>discriminante</strong> es la expresión que hay dentro de la raíz de la fórmula general. Se representa con la letra griega delta mayúscula:</p>\n<p>\\[ \\Delta = b^2 - 4ac \\]</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-08</odePageId>
+      <odeBlockId>20261014120047AAAABV</odeBlockId>
+      <blockName>Cuántas soluciones hay</blockName>
+      <iconName>mi-flag</iconName>
+      <odePagStructureOrder>2</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-08</odePageId>
+          <odeBlockId>20261014120047AAAABV</odeBlockId>
+          <odeIdeviceId>20261014120048AAAABW</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <table class="exe-table">
+<thead>
+<tr>
+<th>Discriminante</th>
+<th>Soluciones</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(\Delta &gt; 0\)</td>
+<td>dos soluciones reales distintas</td>
+<td>\(x^2 - 5x + 6 = 0\): \(\Delta = 25 - 24 = 1\), soluciones \(2\) y \(3\)</td>
+</tr>
+<tr>
+<td>\(\Delta = 0\)</td>
+<td>una solución doble, \(x = -\frac{b}{2a}\)</td>
+<td>\(x^2 - 6x + 9 = 0\): \(\Delta = 36 - 36 = 0\), solución \(3\)</td>
+</tr>
+<tr>
+<td>\(\Delta &lt; 0\)</td>
+<td>ninguna solución real</td>
+<td>\(x^2 + x + 1 = 0\): \(\Delta = 1 - 4 = -3\)</td>
+</tr>
+</tbody>
+</table>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120048AAAABW","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<table class=\"exe-table\">\n<thead>\n<tr>\n<th>Discriminante</th>\n<th>Soluciones</th>\n<th>Ejemplo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>\\(\\Delta &gt; 0\\)</td>\n<td>dos soluciones reales distintas</td>\n<td>\\(x^2 - 5x + 6 = 0\\): \\(\\Delta = 25 - 24 = 1\\), soluciones \\(2\\) y \\(3\\)</td>\n</tr>\n<tr>\n<td>\\(\\Delta = 0\\)</td>\n<td>una solución doble, \\(x = -\\frac{b}{2a}\\)</td>\n<td>\\(x^2 - 6x + 9 = 0\\): \\(\\Delta = 36 - 36 = 0\\), solución \\(3\\)</td>\n</tr>\n<tr>\n<td>\\(\\Delta &lt; 0\\)</td>\n<td>ninguna solución real</td>\n<td>\\(x^2 + x + 1 = 0\\): \\(\\Delta = 1 - 4 = -3\\)</td>\n</tr>\n</tbody>\n</table>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-08</odePageId>
+      <odeBlockId>20261014120049AAAABX</odeBlockId>
+      <blockName>Por qué</blockName>
+      <iconName>mi-psychology</iconName>
+      <odePagStructureOrder>3</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-08</odePageId>
+          <odeBlockId>20261014120049AAAABX</odeBlockId>
+          <odeIdeviceId>20261014120050AAAABY</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Si el discriminante es negativo, la fórmula pide la raíz cuadrada de un número negativo, que no existe entre los números reales. Si es cero, sumar o restar \(\sqrt{0}\) da lo mismo, y las dos soluciones coinciden.</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120050AAAABY","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Si el discriminante es negativo, la fórmula pide la raíz cuadrada de un número negativo, que no existe entre los números reales. Si es cero, sumar o restar \\(\\sqrt{0}\\) da lo mismo, y las dos soluciones coinciden.</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-08</odePageId>
+      <odeBlockId>20261014120051AAAABZ</odeBlockId>
+      <blockName>Un atajo</blockName>
+      <iconName>mi-info</iconName>
+      <odePagStructureOrder>4</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-info</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-08</odePageId>
+          <odeBlockId>20261014120051AAAABZ</odeBlockId>
+          <odeIdeviceId>20261014120052AAAACA</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Calcular primero el discriminante ahorra trabajo: si es negativo, ya se sabe que la ecuación no tiene solución real y no hace falta seguir.</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120052AAAACA","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Calcular primero el discriminante ahorra trabajo: si es negativo, ya se sabe que la ecuación no tiene solución real y no hace falta seguir.</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-09</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Ejercicios resueltos</pageName>
+  <odeNavStructureOrder>4</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Ejercicios resueltos</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Ejercicios resueltos</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Ejercicios resueltos</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-09</odePageId>
+      <odeBlockId>20261014120053AAAACB</odeBlockId>
+      <blockName>Cómo trabajar</blockName>
+      <iconName>mi-map</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-info</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-09</odePageId>
+          <odeBlockId>20261014120053AAAACB</odeBlockId>
+          <odeIdeviceId>20261014120054AAAACC</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Resuelve cada ecuación en tu cuaderno antes de pulsar «Ver solución». Fíjate primero en si es completa o incompleta.</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120054AAAACC","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Resuelve cada ecuación en tu cuaderno antes de pulsar «Ver solución». Fíjate primero en si es completa o incompleta.</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-09</odePageId>
+      <odeBlockId>20261014120055AAAACD</odeBlockId>
+      <blockName>Ejercicio 1</blockName>
+      <iconName>mi-calculate</iconName>
+      <odePagStructureOrder>2</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-09</odePageId>
+          <odeBlockId>20261014120055AAAACD</odeBlockId>
+          <odeIdeviceId>20261014120056AAAACE</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><p>Resuelve \(x^2 - 49 = 0\).</p><div class="iDevice_buttons feedback-button js-required"><input type="button" class="feedbacktooglebutton" value="Ver solución|Ocultar solución" data-text-a="Ver solución|Ocultar solución" data-text-b="Ver solución|Ocultar solución"></div><div class="feedback js-feedback js-hidden" style="display: none;"><p>Es incompleta, sin término en \(x\):</p>
+<p>\[ x^2 = 49 \;\Rightarrow\; x = \pm\sqrt{49} = \pm 7 \]</p>
+<p>Soluciones: \(x_1 = 7\) y \(x_2 = -7\).</p></div></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120056AAAACE","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<div class=\"exe-text-activity\"><p>Resuelve \\(x^2 - 49 = 0\\).</p><div class=\"iDevice_buttons feedback-button js-required\"><input type=\"button\" class=\"feedbacktooglebutton\" value=\"Ver solución|Ocultar solución\" data-text-a=\"Ver solución|Ocultar solución\" data-text-b=\"Ver solución|Ocultar solución\"></div><div class=\"feedback js-feedback js-hidden\" style=\"display: none;\"><p>Es incompleta, sin término en \\(x\\):</p>\n<p>\\[ x^2 = 49 \\;\\Rightarrow\\; x = \\pm\\sqrt{49} = \\pm 7 \\]</p>\n<p>Soluciones: \\(x_1 = 7\\) y \\(x_2 = -7\\).</p></div></div>","textFeedbackInput":"Ver solución|Ocultar solución","textFeedbackTextarea":"<p>Es incompleta, sin término en \\(x\\):</p>\n<p>\\[ x^2 = 49 \\;\\Rightarrow\\; x = \\pm\\sqrt{49} = \\pm 7 \\]</p>\n<p>Soluciones: \\(x_1 = 7\\) y \\(x_2 = -7\\).</p>"}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-09</odePageId>
+      <odeBlockId>20261014120057AAAACF</odeBlockId>
+      <blockName>Ejercicio 2</blockName>
+      <iconName>mi-calculate</iconName>
+      <odePagStructureOrder>3</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-09</odePageId>
+          <odeBlockId>20261014120057AAAACF</odeBlockId>
+          <odeIdeviceId>20261014120058AAAACG</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><p>Resuelve \(5x^2 + 20x = 0\).</p><div class="iDevice_buttons feedback-button js-required"><input type="button" class="feedbacktooglebutton" value="Ver solución|Ocultar solución" data-text-a="Ver solución|Ocultar solución" data-text-b="Ver solución|Ocultar solución"></div><div class="feedback js-feedback js-hidden" style="display: none;"><p>Es incompleta, sin término independiente:</p>
+<p>\[ 5x\,(x + 4) = 0 \;\Rightarrow\; x_1 = 0, \quad x_2 = -4 \]</p></div></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120058AAAACG","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<div class=\"exe-text-activity\"><p>Resuelve \\(5x^2 + 20x = 0\\).</p><div class=\"iDevice_buttons feedback-button js-required\"><input type=\"button\" class=\"feedbacktooglebutton\" value=\"Ver solución|Ocultar solución\" data-text-a=\"Ver solución|Ocultar solución\" data-text-b=\"Ver solución|Ocultar solución\"></div><div class=\"feedback js-feedback js-hidden\" style=\"display: none;\"><p>Es incompleta, sin término independiente:</p>\n<p>\\[ 5x\\,(x + 4) = 0 \\;\\Rightarrow\\; x_1 = 0, \\quad x_2 = -4 \\]</p></div></div>","textFeedbackInput":"Ver solución|Ocultar solución","textFeedbackTextarea":"<p>Es incompleta, sin término independiente:</p>\n<p>\\[ 5x\\,(x + 4) = 0 \\;\\Rightarrow\\; x_1 = 0, \\quad x_2 = -4 \\]</p>"}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-09</odePageId>
+      <odeBlockId>20261014120059AAAACH</odeBlockId>
+      <blockName>Ejercicio 3</blockName>
+      <iconName>mi-calculate</iconName>
+      <odePagStructureOrder>4</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-09</odePageId>
+          <odeBlockId>20261014120059AAAACH</odeBlockId>
+          <odeIdeviceId>20261014120060AAAACI</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><p>Resuelve \(x^2 - 2x - 15 = 0\).</p><div class="iDevice_buttons feedback-button js-required"><input type="button" class="feedbacktooglebutton" value="Ver solución|Ocultar solución" data-text-a="Ver solución|Ocultar solución" data-text-b="Ver solución|Ocultar solución"></div><div class="feedback js-feedback js-hidden" style="display: none;"><p>Es completa, con \(a = 1\), \(b = -2\) y \(c = -15\). El discriminante es \(\Delta = 4 + 60 = 64\):</p>
+<p>\[ x = \frac{2 \pm \sqrt{64}}{2} = \frac{2 \pm 8}{2} \;\Rightarrow\; x_1 = 5, \quad x_2 = -3 \]</p></div></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120060AAAACI","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<div class=\"exe-text-activity\"><p>Resuelve \\(x^2 - 2x - 15 = 0\\).</p><div class=\"iDevice_buttons feedback-button js-required\"><input type=\"button\" class=\"feedbacktooglebutton\" value=\"Ver solución|Ocultar solución\" data-text-a=\"Ver solución|Ocultar solución\" data-text-b=\"Ver solución|Ocultar solución\"></div><div class=\"feedback js-feedback js-hidden\" style=\"display: none;\"><p>Es completa, con \\(a = 1\\), \\(b = -2\\) y \\(c = -15\\). El discriminante es \\(\\Delta = 4 + 60 = 64\\):</p>\n<p>\\[ x = \\frac{2 \\pm \\sqrt{64}}{2} = \\frac{2 \\pm 8}{2} \\;\\Rightarrow\\; x_1 = 5, \\quad x_2 = -3 \\]</p></div></div>","textFeedbackInput":"Ver solución|Ocultar solución","textFeedbackTextarea":"<p>Es completa, con \\(a = 1\\), \\(b = -2\\) y \\(c = -15\\). El discriminante es \\(\\Delta = 4 + 60 = 64\\):</p>\n<p>\\[ x = \\frac{2 \\pm \\sqrt{64}}{2} = \\frac{2 \\pm 8}{2} \\;\\Rightarrow\\; x_1 = 5, \\quad x_2 = -3 \\]</p>"}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-09</odePageId>
+      <odeBlockId>20261014120061AAAACJ</odeBlockId>
+      <blockName>Ejercicio 4</blockName>
+      <iconName>mi-calculate</iconName>
+      <odePagStructureOrder>5</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-09</odePageId>
+          <odeBlockId>20261014120061AAAACJ</odeBlockId>
+          <odeIdeviceId>20261014120062AAAACK</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><p>Resuelve \(4x^2 + 4x + 1 = 0\).</p><div class="iDevice_buttons feedback-button js-required"><input type="button" class="feedbacktooglebutton" value="Ver solución|Ocultar solución" data-text-a="Ver solución|Ocultar solución" data-text-b="Ver solución|Ocultar solución"></div><div class="feedback js-feedback js-hidden" style="display: none;"><p>El discriminante es \(\Delta = 16 - 16 = 0\): hay una solución doble.</p>
+<p>\[ x = \frac{-4}{2\cdot 4} = -\frac{1}{2} \]</p>
+<p>La ecuación es \((2x + 1)^2 = 0\), y solo se cumple con \(x = -\frac{1}{2}\).</p></div></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120062AAAACK","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<div class=\"exe-text-activity\"><p>Resuelve \\(4x^2 + 4x + 1 = 0\\).</p><div class=\"iDevice_buttons feedback-button js-required\"><input type=\"button\" class=\"feedbacktooglebutton\" value=\"Ver solución|Ocultar solución\" data-text-a=\"Ver solución|Ocultar solución\" data-text-b=\"Ver solución|Ocultar solución\"></div><div class=\"feedback js-feedback js-hidden\" style=\"display: none;\"><p>El discriminante es \\(\\Delta = 16 - 16 = 0\\): hay una solución doble.</p>\n<p>\\[ x = \\frac{-4}{2\\cdot 4} = -\\frac{1}{2} \\]</p>\n<p>La ecuación es \\((2x + 1)^2 = 0\\), y solo se cumple con \\(x = -\\frac{1}{2}\\).</p></div></div>","textFeedbackInput":"Ver solución|Ocultar solución","textFeedbackTextarea":"<p>El discriminante es \\(\\Delta = 16 - 16 = 0\\): hay una solución doble.</p>\n<p>\\[ x = \\frac{-4}{2\\cdot 4} = -\\frac{1}{2} \\]</p>\n<p>La ecuación es \\((2x + 1)^2 = 0\\), y solo se cumple con \\(x = -\\frac{1}{2}\\).</p>"}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-09</odePageId>
+      <odeBlockId>20261014120063AAAACL</odeBlockId>
+      <blockName>Ejercicio 5</blockName>
+      <iconName>mi-calculate</iconName>
+      <odePagStructureOrder>6</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-09</odePageId>
+          <odeBlockId>20261014120063AAAACL</odeBlockId>
+          <odeIdeviceId>20261014120064AAAACM</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><p>Resuelve \(3x^2 - x + 2 = 0\).</p><div class="iDevice_buttons feedback-button js-required"><input type="button" class="feedbacktooglebutton" value="Ver solución|Ocultar solución" data-text-a="Ver solución|Ocultar solución" data-text-b="Ver solución|Ocultar solución"></div><div class="feedback js-feedback js-hidden" style="display: none;"><p>El discriminante es \(\Delta = (-1)^2 - 4\cdot 3\cdot 2 = 1 - 24 = -23\). Es negativo: la ecuación no tiene solución real.</p></div></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120064AAAACM","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<div class=\"exe-text-activity\"><p>Resuelve \\(3x^2 - x + 2 = 0\\).</p><div class=\"iDevice_buttons feedback-button js-required\"><input type=\"button\" class=\"feedbacktooglebutton\" value=\"Ver solución|Ocultar solución\" data-text-a=\"Ver solución|Ocultar solución\" data-text-b=\"Ver solución|Ocultar solución\"></div><div class=\"feedback js-feedback js-hidden\" style=\"display: none;\"><p>El discriminante es \\(\\Delta = (-1)^2 - 4\\cdot 3\\cdot 2 = 1 - 24 = -23\\). Es negativo: la ecuación no tiene solución real.</p></div></div>","textFeedbackInput":"Ver solución|Ocultar solución","textFeedbackTextarea":"<p>El discriminante es \\(\\Delta = (-1)^2 - 4\\cdot 3\\cdot 2 = 1 - 24 = -23\\). Es negativo: la ecuación no tiene solución real.</p>"}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-09</odePageId>
+      <odeBlockId>20261014120065AAAACN</odeBlockId>
+      <blockName>Ejercicio 6</blockName>
+      <iconName>mi-calculate</iconName>
+      <odePagStructureOrder>7</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-09</odePageId>
+          <odeBlockId>20261014120065AAAACN</odeBlockId>
+          <odeIdeviceId>20261014120066AAAACO</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><p>Resuelve \(x\,(x + 3) = 10\).</p><div class="iDevice_buttons feedback-button js-required"><input type="button" class="feedbacktooglebutton" value="Ver solución|Ocultar solución" data-text-a="Ver solución|Ocultar solución" data-text-b="Ver solución|Ocultar solución"></div><div class="feedback js-feedback js-hidden" style="display: none;"><p>Primero se quita el paréntesis y se pasa todo a un miembro: \(x^2 + 3x - 10 = 0\). El discriminante es \(\Delta = 9 + 40 = 49\):</p>
+<p>\[ x = \frac{-3 \pm 7}{2} \;\Rightarrow\; x_1 = 2, \quad x_2 = -5 \]</p>
+<p>Comprobación: \(2\cdot 5 = 10\) y \((-5)\cdot(-2) = 10\).</p></div></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120066AAAACO","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<div class=\"exe-text-activity\"><p>Resuelve \\(x\\,(x + 3) = 10\\).</p><div class=\"iDevice_buttons feedback-button js-required\"><input type=\"button\" class=\"feedbacktooglebutton\" value=\"Ver solución|Ocultar solución\" data-text-a=\"Ver solución|Ocultar solución\" data-text-b=\"Ver solución|Ocultar solución\"></div><div class=\"feedback js-feedback js-hidden\" style=\"display: none;\"><p>Primero se quita el paréntesis y se pasa todo a un miembro: \\(x^2 + 3x - 10 = 0\\). El discriminante es \\(\\Delta = 9 + 40 = 49\\):</p>\n<p>\\[ x = \\frac{-3 \\pm 7}{2} \\;\\Rightarrow\\; x_1 = 2, \\quad x_2 = -5 \\]</p>\n<p>Comprobación: \\(2\\cdot 5 = 10\\) y \\((-5)\\cdot(-2) = 10\\).</p></div></div>","textFeedbackInput":"Ver solución|Ocultar solución","textFeedbackTextarea":"<p>Primero se quita el paréntesis y se pasa todo a un miembro: \\(x^2 + 3x - 10 = 0\\). El discriminante es \\(\\Delta = 9 + 40 = 49\\):</p>\n<p>\\[ x = \\frac{-3 \\pm 7}{2} \\;\\Rightarrow\\; x_1 = 2, \\quad x_2 = -5 \\]</p>\n<p>Comprobación: \\(2\\cdot 5 = 10\\) y \\((-5)\\cdot(-2) = 10\\).</p>"}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-09</odePageId>
+      <odeBlockId>20261014120067AAAACP</odeBlockId>
+      <blockName>Ejercicio 7</blockName>
+      <iconName>mi-calculate</iconName>
+      <odePagStructureOrder>8</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-09</odePageId>
+          <odeBlockId>20261014120067AAAACP</odeBlockId>
+          <odeIdeviceId>20261014120068AAAACQ</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><p>Resuelve \((x - 1)^2 = 2x + 7\).</p><div class="iDevice_buttons feedback-button js-required"><input type="button" class="feedbacktooglebutton" value="Ver solución|Ocultar solución" data-text-a="Ver solución|Ocultar solución" data-text-b="Ver solución|Ocultar solución"></div><div class="feedback js-feedback js-hidden" style="display: none;"><p>Se desarrolla el cuadrado y se pasa todo a un miembro:</p>
+<p>\[ x^2 - 2x + 1 = 2x + 7 \;\Rightarrow\; x^2 - 4x - 6 = 0 \]</p>
+<p>El discriminante es \(\Delta = 16 + 24 = 40\), que no es un cuadrado perfecto, así que las soluciones llevan una raíz:</p>
+<p>\[ x = \frac{4 \pm \sqrt{40}}{2} = \frac{4 \pm 2\sqrt{10}}{2} = 2 \pm \sqrt{10} \]</p>
+<p>Soluciones: \(x_1 = 2 + \sqrt{10} \approx 5{,}16\) y \(x_2 = 2 - \sqrt{10} \approx -1{,}16\).</p></div></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120068AAAACQ","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<div class=\"exe-text-activity\"><p>Resuelve \\((x - 1)^2 = 2x + 7\\).</p><div class=\"iDevice_buttons feedback-button js-required\"><input type=\"button\" class=\"feedbacktooglebutton\" value=\"Ver solución|Ocultar solución\" data-text-a=\"Ver solución|Ocultar solución\" data-text-b=\"Ver solución|Ocultar solución\"></div><div class=\"feedback js-feedback js-hidden\" style=\"display: none;\"><p>Se desarrolla el cuadrado y se pasa todo a un miembro:</p>\n<p>\\[ x^2 - 2x + 1 = 2x + 7 \\;\\Rightarrow\\; x^2 - 4x - 6 = 0 \\]</p>\n<p>El discriminante es \\(\\Delta = 16 + 24 = 40\\), que no es un cuadrado perfecto, así que las soluciones llevan una raíz:</p>\n<p>\\[ x = \\frac{4 \\pm \\sqrt{40}}{2} = \\frac{4 \\pm 2\\sqrt{10}}{2} = 2 \\pm \\sqrt{10} \\]</p>\n<p>Soluciones: \\(x_1 = 2 + \\sqrt{10} \\approx 5{,}16\\) y \\(x_2 = 2 - \\sqrt{10} \\approx -1{,}16\\).</p></div></div>","textFeedbackInput":"Ver solución|Ocultar solución","textFeedbackTextarea":"<p>Se desarrolla el cuadrado y se pasa todo a un miembro:</p>\n<p>\\[ x^2 - 2x + 1 = 2x + 7 \\;\\Rightarrow\\; x^2 - 4x - 6 = 0 \\]</p>\n<p>El discriminante es \\(\\Delta = 16 + 24 = 40\\), que no es un cuadrado perfecto, así que las soluciones llevan una raíz:</p>\n<p>\\[ x = \\frac{4 \\pm \\sqrt{40}}{2} = \\frac{4 \\pm 2\\sqrt{10}}{2} = 2 \\pm \\sqrt{10} \\]</p>\n<p>Soluciones: \\(x_1 = 2 + \\sqrt{10} \\approx 5{,}16\\) y \\(x_2 = 2 - \\sqrt{10} \\approx -1{,}16\\).</p>"}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-10</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Actividades</pageName>
+  <odeNavStructureOrder>5</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Actividades</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Actividades</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Actividades</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-10</odePageId>
+      <odeBlockId>20261014120069AAAACR</odeBlockId>
+      <blockName>Comprueba lo que sabes</blockName>
+      <iconName>mi-assignment</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-10</odePageId>
+          <odeBlockId>20261014120069AAAACR</odeBlockId>
+          <odeIdeviceId>20261014120070AAAACS</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Dos actividades para repasar: ordenar los pasos con los que se resuelve una ecuación completa y un test de diez preguntas. Se pueden repetir tantas veces como se quiera.</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120070AAAACS","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Dos actividades para repasar: ordenar los pasos con los que se resuelve una ecuación completa y un test de diez preguntas. Se pueden repetir tantas veces como se quiera.</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-11</odePageId>
+  <odeParentPageId>page-ejemplo-10</odeParentPageId>
+  <pageName>Ordena los pasos</pageName>
+  <odeNavStructureOrder>0</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Ordena los pasos</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Ordena los pasos</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Ordena los pasos</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-11</odePageId>
+      <odeBlockId>20261014120071AAAACT</odeBlockId>
+      <blockName>Resolver x² + 2 = 3x</blockName>
+      <iconName>mi-swap_vert</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-11</odePageId>
+          <odeBlockId>20261014120071AAAACT</odeBlockId>
+          <odeIdeviceId>20261014120072AAAACU</odeIdeviceId>
+          <odeIdeviceTypeName>scrambled-list</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-sortableList" id="sl20261014120072AAAACU" scorm=false>
+    <div class="game-evaluation-ids js-hidden" data-id="20261014120072AAAACU" data-evaluationb="false" data-evaluationid=""></div>
+    <div class="exe-sortableList-instructions"><p>Ordena los pasos para resolver \(x^2 + 2 = 3x\).</p></div>
+    <ul class="exe-sortableList-list"><li data-orig-index="0">Pasar todo al primer miembro: \(x^2 - 3x + 2 = 0\).</li><li data-orig-index="1">Leer los coeficientes: \(a = 1\), \(b = -3\), \(c = 2\).</li><li data-orig-index="2">Calcular el discriminante: \(\Delta = (-3)^2 - 4\cdot 1\cdot 2 = 1\).</li><li data-orig-index="3">Aplicar la fórmula: \(x = \frac{3 \pm 1}{2}\).</li><li data-orig-index="4">Escribir las soluciones: \(x_1 = 2\), \(x_2 = 1\).</li><li data-orig-index="5">Comprobar: \(2^2 + 2 = 3\cdot 2\) y \(1^2 + 2 = 3\cdot 1\).</li></ul>
+    <div style="display:none">
+        <p class="exe-sortableList-buttonText">Comprobar</p>
+        <p class="exe-sortableList-rightText">¡Correcto!</p>
+        <p class="exe-sortableList-wrongText">No es correcto... La respuesta correcta es:</p>
+    </div>
+    <div class="exe-scorm-message"></div>
+    
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"typeGame":"ScrambledList","instructions":"<p>Ordena los pasos para resolver \\(x^2 + 2 = 3x\\).</p>","textAfter":"","afterElement":"","options":["Pasar todo al primer miembro: \\(x^2 - 3x + 2 = 0\\).","Leer los coeficientes: \\(a = 1\\), \\(b = -3\\), \\(c = 2\\).","Calcular el discriminante: \\(\\Delta = (-3)^2 - 4\\cdot 1\\cdot 2 = 1\\).","Aplicar la fórmula: \\(x = \\frac{3 \\pm 1}{2}\\).","Escribir las soluciones: \\(x_1 = 2\\), \\(x_2 = 1\\).","Comprobar: \\(2^2 + 2 = 3\\cdot 2\\) y \\(1^2 + 2 = 3\\cdot 1\\)."],"time":0,"buttonText":"Comprobar","rightText":"¡Correcto!","wrongText":"No es correcto... La respuesta correcta es:","isScorm":0,"textButtonScorm":"Guardar la puntuación","repeatActivity":true,"weighted":100,"evaluation":false,"evaluationID":"","passScoreMode":"global","passScoreCustom":5,"main":"sl20261014120072AAAACU","msgs":{"msgScoreScorm":"La puntuación no se puede guardar porque esta página no forma parte  de un paquete SCORM.","msgYouScore":"Su puntuación","msgEndGameScore":"Comience la partida antes de guardar la puntuación.","msgScore":"Puntuación","msgWeight":"Peso","msgYouLastScore":"La última puntuación guardada es","msgOnlySaveScore":"¡Solo puede guardar la puntuación una vez!","msgOnlySave":"Solo puede guardar una vez","msgOnlySaveAuto":"Su puntuación se guardará después de cada pregunta. Solo puede jugar una vez.","msgSaveAuto":"Su puntuación se guardará automáticamente después de cada pregunta.","msgSeveralScore":"Puede guardar la puntuación tantas veces como quiera","msgPlaySeveralTimes":"Puede realizar esta actividad cuantas veces quiera","msgActityComply":"Ya ha realizado esta actividad.","msgUncompletedActivity":"Actividad no completada","msgSuccessfulActivity":"Actividad superada. Puntuación: %s","msgUnsuccessfulActivity":"Actividad no superada. Puntuación: %s","msgPassScore":"Puntuación mínima necesaria para aprobar esta actividad: %s","msgTypeGame":"Lista desordenada","msgStartGame":"Pulsa aquí para empezar","msgSubmit":"Enviar","msgPlayStart":"Pulsa aquí para jugar","msgTime":"Tiempo por pregunta","msgCheck":"Comprobar","msgSaveScore":"Guardar la puntuación","msgTestFailed":"No has superado la prueba. Inténtalo de nuevo","msgRetryAttempts":"Has cometido %s errores. Te quedan %s intentos. ¿Quieres intentarlo de nuevo?"},"scorerp":0,"idevice":"idevice_node","showSolutions":true,"attemptsNumber":1,"id":"20261014120072AAAACU"}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-12</odePageId>
+  <odeParentPageId>page-ejemplo-10</odeParentPageId>
+  <pageName>Test</pageName>
+  <odeNavStructureOrder>1</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Test</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Test</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Test</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-12</odePageId>
+      <odeBlockId>20261014120073AAAACV</odeBlockId>
+      <blockName>Diez preguntas</blockName>
+      <iconName>mi-quiz</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-12</odePageId>
+          <odeBlockId>20261014120073AAAACV</odeBlockId>
+          <odeIdeviceId>20261014120074AAAACW</odeIdeviceId>
+          <odeIdeviceTypeName>form</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-form-container">
+  <div class="game-evaluation-ids js-hidden" data-id="20261014120074AAAACW" data-evaluationb="false" data-evaluationid=""></div>
+            <div id="frmMainContainer-20261014120074AAAACW" class="form-IDevice" data-id="20261014120074AAAACW">
+                <div class="form-Data js-hidden">{}</div>
+                <div class="form-instructions"><p>Responde a las preguntas y pulsa «Comprobar» al final. Para superar el test hacen falta cinco aciertos.</p></div>
+                <div class="FRMP-GameScoreBoard" style="display:none;">
+                    <div>
+                        <strong><span class="sr-av">Tiempo por pregunta:</span></strong>
+                        <span id="frmPTime-20261014120074AAAACW">00:00</span>
+                    </div>
+                </div>
+                <div class="FRMP-StartGame" id="frmStartGameDiv-20261014120074AAAACW" style="display:none;">
+                      <button  id="frmStartGame-20261014120074AAAACW" type="button" class="btn btn-primary">Pulsa aquí para empezar</button>
+                </div>
+                <div class="form-body" id="frmBody-20261014120074AAAACW" style="display:block;">
+                    <div class="FRMP-Questions">
+                        <div id="form-questions-20261014120074AAAACW" > </div>
+                        <div id="frmCover-20261014120074AAAACW" class="FRMP-Cover"> </div>
+                    </div>
+                    <div id="resultsContainer-20261014120074AAAACW" class="form-results-container inline">
+                        <div id="form-score-20261014120074AAAACW" class="score-text">Puntuación.</div>
+                        <div id="form-result-test-20261014120074AAAACW" class="score-text phrase-score"></div>
+                    </div>
+                    <div class="form-buttons-container inline">
+                        <input id="form-button-check-20261014120074AAAACW" class="btn btn-primary" type="button" value="Comprobar"
+                            data-id="20261014120074AAAACW" />
+                        <input id="form-button-reset-20261014120074AAAACW" type="button" value="Reiniciar"
+                            data-id="20261014120074AAAACW" class="btn btn-primary"  style="display:none" />
+                        <input id="form-button-show-answers-20261014120074AAAACW" class="btn btn-primary" type="button" value="Mostrar respuestas"
+                            data-id="20261014120074AAAACW" style="display: " />
+
+                    </div>
+                </div>
+                <div class="Games-BottonContainer d-flex align-items-center justify-content-end mx-auto p-0 w-100"></div>
+                
+            </div>
+            <div class="questionsMedia" style="display:none"></div>
+            
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120074AAAACW","evaluation":false,"evaluationID":"","passScoreMode":"global","passScoreCustom":5,"repeatActivity":true,"isScorm":0,"textButtonScorm":"Guardar la puntuación","weighted":100,"msgs":{"msgScoreScorm":"La puntuación no se puede guardar porque esta página no forma parte  de un paquete SCORM.","msgYouScore":"Tu puntuación es","msgEndGameScore":"Comience la partida antes de guardar la puntuación.","msgScore":"Puntuación","msgWeight":"Peso","msgYouLastScore":"La última puntuación guardada es","msgOnlySaveScore":"¡Solo puede guardar la puntuación una vez!","msgOnlySave":"Solo puede guardar una vez","msgOnlySaveAuto":"Su puntuación se guardará después de cada pregunta. Solo puede jugar una vez.","msgSaveAuto":"Su puntuación se guardará automáticamente después de cada pregunta.","msgSeveralScore":"Puede guardar la puntuación tantas veces como quiera","msgPlaySeveralTimes":"Puede realizar esta actividad cuantas veces quiera","msgActityComply":"Ya ha realizado esta actividad.","msgUncompletedActivity":"Actividad no completada","msgSuccessfulActivity":"Actividad superada. Puntuación: %s","msgUnsuccessfulActivity":"Actividad no superada. Puntuación: %s","msgPassScore":"Puntuación mínima necesaria para aprobar esta actividad: %s","msgTypeGame":"Formulario","msgStartGame":"Pulsa aquí para empezar","msgTime":"Tiempo por pregunta","msgSaveScore":"Guardar la puntuación","msgResult":"Resultado","msgCheck":"Comprobar","msgReset":"Reiniciar","msgShowAnswers":"Mostrar respuestas","msgTestResultPass":"¡Felicidades! Has pasado la prueba","msgTestResultNotPass":"Lo siento. Has fallado la prueba","msgTrueFalseHelp":"Di si la afirmación es verdadera o falsa","msgDropdownHelp":"Elige la respuesta correcta entre las opciones propuestas","msgFillHelp":"Rellena los espacios en blanco con la palabra apropiada","msgSingleSelectionHelp":"Opción múltiple con solo una respuesta correcta","msgMultipleSelectionHelp":"Opción múltiple con varias respuestas correctas","msgPlayStart":"Pulsa aquí para empezar","msgTrue":"Verdadero","msgFalse":"Falso","msgNext":"Siguiente","msgPrevious":"Anterior","msgSuggestion":"Sugerencia","msgOk":"Correcto","msgKO":"Incorrecto","msgHide":"Ocultar"},"id":"20261014120074AAAACW","questionsRandom":false,"percentageQuestions":"100","time":"0","eXeFormInstructions":"<p>Responde a las preguntas y pulsa «Comprobar» al final. Para superar el test hacen falta cinco aciertos.</p>","questionsData":[{"activityType":"true-false","baseText":"<p>\\(x^2 - 3x = 0\\) es una ecuación incompleta.</p>","feedbackRight":"","feedbackWrong":"","suggestion":"","selectionType":"single","answers":[],"answer":"1","order":0,"customScore":1,"time":0,"id":"1797670127953-RIT5B"},{"activityType":"selection","baseText":"<p>¿Cuáles son los coeficientes de \\(3x^2 - 2 = 5x\\)?</p>","feedbackRight":"","feedbackWrong":"","suggestion":"","selectionType":"single","answers":[[true,"\\(a = 3\\), \\(b = -5\\), \\(c = -2\\)"],[false,"\\(a = 3\\), \\(b = 5\\), \\(c = -2\\)"],[false,"\\(a = 3\\), \\(b = -2\\), \\(c = 5\\)"],[false,"\\(a = 3\\), \\(b = 0\\), \\(c = -2\\)"]],"answer":"1","order":1,"customScore":1,"time":0,"id":"1797670127953-OGQ8E"},{"activityType":"selection","baseText":"<p>¿Cuáles son las soluciones de \\(x^2 - 36 = 0\\)?</p>","feedbackRight":"","feedbackWrong":"","suggestion":"","selectionType":"single","answers":[[true,"\\(x = 6\\) y \\(x = -6\\)"],[false,"Solo \\(x = 6\\)"],[false,"\\(x = 18\\) y \\(x = -18\\)"],[false,"No tiene solución real"]],"answer":"1","order":2,"customScore":1,"time":0,"id":"1797670127953-XIGLM"},{"activityType":"selection","baseText":"<p>¿Cuáles son las soluciones de \\(2x^2 + 8x = 0\\)?</p>","feedbackRight":"","feedbackWrong":"","suggestion":"","selectionType":"single","answers":[[true,"\\(x = 0\\) y \\(x = -4\\)"],[false,"\\(x = 0\\) y \\(x = 4\\)"],[false,"Solo \\(x = -4\\)"],[false,"\\(x = 2\\) y \\(x = -2\\)"]],"answer":"1","order":3,"customScore":1,"time":0,"id":"1797670127953-70P7H"},{"activityType":"true-false","baseText":"<p>La ecuación \\(x^2 + 16 = 0\\) tiene dos soluciones, \\(4\\) y \\(-4\\).</p>","feedbackRight":"","feedbackWrong":"","suggestion":"","selectionType":"single","answers":[],"answer":"0","order":4,"customScore":1,"time":0,"id":"1797670127953-7W425"},{"activityType":"selection","baseText":"<p>¿Cuánto vale el discriminante de \\(x^2 - 4x + 1 = 0\\)?</p>","feedbackRight":"","feedbackWrong":"","suggestion":"","selectionType":"single","answers":[[true,"\\(12\\)"],[false,"\\(20\\)"],[false,"\\(-12\\)"],[false,"\\(4\\)"]],"answer":"1","order":5,"customScore":1,"time":0,"id":"1797670127953-WQAM3"},{"activityType":"selection","baseText":"<p>¿Cuántas soluciones reales tiene \\(9x^2 - 6x + 1 = 0\\)?</p>","feedbackRight":"","feedbackWrong":"","suggestion":"","selectionType":"single","answers":[[false,"Dos distintas"],[true,"Una solución doble"],[false,"Ninguna"]],"answer":"1","order":6,"customScore":1,"time":0,"id":"1797670127953-027Z2"},{"activityType":"selection","baseText":"<p>¿Cuáles son las soluciones de \\(x^2 + x - 6 = 0\\)?</p>","feedbackRight":"","feedbackWrong":"","suggestion":"","selectionType":"single","answers":[[true,"\\(x = 2\\) y \\(x = -3\\)"],[false,"\\(x = -2\\) y \\(x = 3\\)"],[false,"\\(x = 1\\) y \\(x = -6\\)"],[false,"No tiene solución real"]],"answer":"1","order":7,"customScore":1,"time":0,"id":"1797670127953-AXB2Z"},{"activityType":"selection","baseText":"<p>¿Qué ecuaciones no tienen solución real? Marca todas las que lo cumplan.</p>","feedbackRight":"","feedbackWrong":"","suggestion":"","selectionType":"multiple","answers":[[true,"\\(x^2 + 4 = 0\\)"],[false,"\\(x^2 - 4 = 0\\)"],[true,"\\(x^2 + x + 2 = 0\\)"],[false,"\\(x^2 - 4x + 4 = 0\\)"]],"answer":"1","order":8,"customScore":1,"time":0,"id":"1797670127953-KHD2C"},{"activityType":"true-false","baseText":"<p>Si \\(\\Delta = 0\\), la única solución es \\(x = -\\frac{b}{2a}\\).</p>","feedbackRight":"","feedbackWrong":"","suggestion":"","selectionType":"single","answers":[],"answer":"1","order":9,"customScore":1,"time":0,"id":"1797670127953-R7G3K"}],"addBtnAnswers":true,"eXeIdeviceTextAfter":"","showSlider":false}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-ejemplo-13</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Créditos y descargas</pageName>
+  <odeNavStructureOrder>6</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Créditos y descargas</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>visibility</key>
+      <value>true</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>highlight</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>hidePageTitle</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>editableInPage</key>
+      <value>false</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Créditos y descargas</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Créditos y descargas</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleHtml</key>
+      <value></value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>description</key>
+      <value></value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-ejemplo-13</odePageId>
+      <odeBlockId>20261014120075AAAACX</odeBlockId>
+      <blockName>Créditos</blockName>
+      <iconName>mi-info</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-13</odePageId>
+          <odeBlockId>20261014120075AAAACX</odeBlockId>
+          <odeIdeviceId>20261014120076AAAACY</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Estilo <strong>Windows</strong> para eXeLearning y recurso de ejemplo «Ecuaciones de segundo grado», de Juan José de Haro (@jjdeharo).</p>
+<ul>
+<li>Estilo: licencia <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL v3 o posterior</a>, la misma que eXeLearning.</li>
+<li>Tipografía <a href="https://github.com/microsoft/Selawik" target="_blank" rel="noopener">Selawik</a>, de Microsoft, bajo la licencia SIL Open Font License 1.1.</li>
+<li>Los fondos de escritorio y los iconos de la interfaz son dibujos propios. Windows es una marca de Microsoft; este estilo imita su aspecto y no es un producto de Microsoft.</li>
+<li>Contenido de este ejemplo: licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+<li>Iconos de las cajas: los generales de eXeLearning, <a href="https://fonts.google.com/icons" target="_blank" rel="noopener">Material Symbols</a> de Google.</li>
+<li>Fórmulas: el MathJax que incluye eXeLearning.</li>
+<li>La idea y la organización de los estilos siguen los de eXeLearning del Área de Tecnología Educativa del Gobierno de Canarias, de Ernesto Serrano, como <a href="https://ateeducacion.github.io/exelearning-style-teletext/" target="_blank" rel="noopener">eXeTexto</a>.</li>
+</ul>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120076AAAACY","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Estilo <strong>Windows</strong> para eXeLearning y recurso de ejemplo «Ecuaciones de segundo grado», de Juan José de Haro (@jjdeharo).</p>\n<ul>\n<li>Estilo: licencia <a href=\"https://www.gnu.org/licenses/agpl-3.0.html\" target=\"_blank\" rel=\"noopener\">GNU AGPL v3 o posterior</a>, la misma que eXeLearning.</li>\n<li>Tipografía <a href=\"https://github.com/microsoft/Selawik\" target=\"_blank\" rel=\"noopener\">Selawik</a>, de Microsoft, bajo la licencia SIL Open Font License 1.1.</li>\n<li>Los fondos de escritorio y los iconos de la interfaz son dibujos propios. Windows es una marca de Microsoft; este estilo imita su aspecto y no es un producto de Microsoft.</li>\n<li>Contenido de este ejemplo: licencia <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.es\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</li>\n<li>Iconos de las cajas: los generales de eXeLearning, <a href=\"https://fonts.google.com/icons\" target=\"_blank\" rel=\"noopener\">Material Symbols</a> de Google.</li>\n<li>Fórmulas: el MathJax que incluye eXeLearning.</li>\n<li>La idea y la organización de los estilos siguen los de eXeLearning del Área de Tecnología Educativa del Gobierno de Canarias, de Ernesto Serrano, como <a href=\"https://ateeducacion.github.io/exelearning-style-teletext/\" target=\"_blank\" rel=\"noopener\">eXeTexto</a>.</li>\n</ul>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-13</odePageId>
+      <odeBlockId>20261014120077AAAACZ</odeBlockId>
+      <blockName>Uso de inteligencia artificial</blockName>
+      <iconName>mi-smart_toy</iconName>
+      <odePagStructureOrder>2</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value>win-info</value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-13</odePageId>
+          <odeBlockId>20261014120077AAAACZ</odeBlockId>
+          <odeIdeviceId>20261014120078AAAADA</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Estilo y ejemplo hechos con Claude Code (Anthropic) en diciembre de 2026, con la dirección y la revisión de su autor: <a href="https://jjdeharo.github.io/miae/?nivel=4" target="_blank" rel="noopener">nivel 4 del MIAE, cocreación</a>.</p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"20261014120078AAAADA","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Estilo y ejemplo hechos con Claude Code (Anthropic) en diciembre de 2026, con la dirección y la revisión de su autor: <a href=\"https://jjdeharo.github.io/miae/?nivel=4\" target=\"_blank\" rel=\"noopener\">nivel 4 del MIAE, cocreación</a>.</p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-ejemplo-13</odePageId>
+      <odeBlockId>20261014120079AAAADB</odeBlockId>
+      <blockName>Descargar el recurso</blockName>
+      <iconName>mi-download</iconName>
+      <odePagStructureOrder>3</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-ejemplo-13</odePageId>
+          <odeBlockId>20261014120079AAAADB</odeBlockId>
+          <odeIdeviceId>20261014120080AAAADC</odeIdeviceId>
+          <odeIdeviceTypeName>download-source-file</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-download-package-instructions"><table class="exe-table exe-package-info"><caption>Información general sobre este recurso educativo</caption>
+<tbody>
+<tr>
+<th>Título</th>
+<td class="mceNonEditable exe-prop-locked"><span class="exe-prop-title">Ecuaciones de segundo grado</span></td>
+</tr>
+<tr>
+<th>Descripción</th>
+<td class="mceNonEditable exe-prop-locked"><span class="exe-prop-description">Recurso de ejemplo sobre la resolución de ecuaciones de segundo grado, completas e incompletas, presentado con el estilo Windows de eXeLearning.</span></td>
+</tr>
+<tr>
+<th>Autoría</th>
+<td class="mceNonEditable exe-prop-locked"><span class="exe-prop-author">Juan José de Haro</span></td>
+</tr>
+<tr>
+<th>Licencia</th>
+<td class="mceNonEditable exe-prop-locked"><span class="exe-prop-license">creative commons: attribution - share alike 4.0</span></td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: center;">Este contenido fue creado con <a href="https://exelearning.net/">eXeLearning</a>, el editor libre y de fuente abierta diseñado para crear recursos educativos.</p></div><p class="exe-download-package-link"><a download="exe-package:elp-name" href="exe-package:elp" style="background-color:#107275;color:#ffffff;">Descargar el archivo .elpx</a></p>]]></htmlView>
+          <jsonProperties></jsonProperties>
+          <odeComponentsOrder>1</odeComponentsOrder>
+          <odeComponentsProperties>
+            <odeComponentsProperty>
+              <key>visibility</key>
+              <value>true</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>teacherOnly</key>
+              <value>false</value>
+            </odeComponentsProperty>
+            <odeComponentsProperty>
+              <key>cssClass</key>
+              <value></value>
+            </odeComponentsProperty>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+</odeNavStructures>
+</ode>

@@ -2,6 +2,7 @@
 """Lo propio del estilo Android en el ejemplo común (ejemplos/ecuaciones_segundo_grado.py)."""
 
 NOMBRE = "Android"
+FECHA = "octubre de 2026"
 
 PRESENTACION = r"""<p>Es también el ejemplo del estilo <strong>Android</strong> para eXeLearning, que presenta el recurso como una aplicación en un móvil Android, con el diseño de Material Design 3.</p>"""
 

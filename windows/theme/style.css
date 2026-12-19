@@ -1,0 +1,2100 @@
+/*!
+ * Windows — estilo de eXeLearning
+ * -------------------------------
+ * El recurso como un ordenador con Windows 11: el escritorio, una ventana del Explorador
+ * de archivos con el índice, la ruta y el buscador, y la barra de tareas.
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Juan José de Haro (@jjdeharo), 2026.
+ * Selawik, de Microsoft: SIL Open Font License 1.1 (fonts/LICENSE.txt).
+ * Los iconos de las cajas son los Material Symbols que trae eXeLearning.
+ */
+
+/* Selawik tiene las medidas de Segoe UI, la letra de Windows, y licencia libre. Va la
+   primera para que todo se vea igual en cualquier sistema, con sus tres pesos. */
+@font-face {
+    font-family: "Selawik";
+    src: url(fonts/selawkl.woff2) format("woff2");
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Selawik";
+    src: url(fonts/selawk.woff2) format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Selawik";
+    src: url(fonts/selawksb.woff2) format("woff2");
+    font-weight: 500 700;
+    font-display: swap;
+}
+
+/* Colores de Fluent, el diseño de Windows 11: claro y oscuro, según el tema del sistema. */
+:root {
+    --win-acento: #005fb8;
+    --win-acento-encima: #196ebf;
+    --win-sobre-acento: #ffffff;
+    --win-texto: #1b1b1b;
+    --win-texto-2: #5c5c5c;
+    --win-mica: #f3f3f3;
+    --win-capa: #f9f9f9;
+    --win-tarjeta: #ffffff;
+    --win-tarjeta-2: #f3f3f3;
+    --win-borde: #e5e5e5;
+    --win-borde-fuerte: #868686;
+    --win-control: #fefefe;
+    --win-control-borde: #d1d1d1;
+    --win-encima: rgba(0, 0, 0, .055);
+    --win-pulsado: rgba(0, 0, 0, .09);
+    --win-bien-fondo: #dff6dd;
+    --win-bien: #0f6b0f;
+    --win-aviso-fondo: #fff4ce;
+    --win-aviso: #7a4b00;
+    --win-mal-fondo: #fde7e9;
+    --win-mal: #b01c1c;
+    --win-info-fondo: #e6f1fb;
+    --win-info: #005a9e;
+    --win-marca: #ffe48a;
+    --win-acrilico: rgba(240, 244, 250, .92);
+    --win-panel-fondo: #f5f5f5;
+    --win-carpeta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 6.5A1.5 1.5 0 0 1 3.5 5h5l2.2 2.5H20.5A1.5 1.5 0 0 1 22 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5z' fill='%23dc9a1c'/%3E%3Cpath d='M2 10.5A1.5 1.5 0 0 1 3.5 9h17a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5z' fill='%23ffd257'/%3E%3C/svg%3E");
+    --win-documento: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3.5A1.5 1.5 0 0 1 6.5 2H14l5 5v13.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5z' fill='%23fff' stroke='%238a9099' stroke-width='.8'/%3E%3Cpath d='M14 2l5 5h-3.5A1.5 1.5 0 0 1 14 5.5z' fill='%23c9d3df'/%3E%3Cpath d='M8 11h8M8 14h8M8 17h5' stroke='%232b7cd3' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+    --win-equipo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%236fd0fb'/%3E%3Cstop offset='1' stop-color='%231470cf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M9.5 16h5l.6 4H8.9z' fill='%2397a1ab'/%3E%3Crect x='6.5' y='19.5' width='11' height='1.5' rx='.75' fill='%23c5ccd3'/%3E%3Crect x='1.5' y='3' width='21' height='14' rx='1.5' fill='%23455260'/%3E%3Crect x='2.5' y='4' width='19' height='12' rx='.8' fill='url(%23a)'/%3E%3C/svg%3E");
+    --win-explorador: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.5 5A1.5 1.5 0 0 1 3 3.5h5.5L11 6h10a1.5 1.5 0 0 1 1.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 19z' fill='%23e3a21a'/%3E%3Cpath d='M1.5 9.5A1.5 1.5 0 0 1 3 8h18a1.5 1.5 0 0 1 1.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 19z' fill='%23ffd65c'/%3E%3Cpath d='M6 20.5v-4A2.5 2.5 0 0 1 8.5 14h7a2.5 2.5 0 0 1 2.5 2.5v4h-3.5v-2.2a.8.8 0 0 0-.8-.8h-3.4a.8.8 0 0 0-.8.8v2.2z' fill='%231b7fd6'/%3E%3C/svg%3E");
+    --win-inicio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='a' gradientUnits='userSpaceOnUse' x1='3' y1='3' x2='21' y2='21'%3E%3Cstop stop-color='%2345c0f5'/%3E%3Cstop offset='1' stop-color='%230067c0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23a)'%3E%3Crect x='3' y='3' width='8.5' height='8.5' rx='1'/%3E%3Crect x='12.5' y='3' width='8.5' height='8.5' rx='1'/%3E%3Crect x='3' y='12.5' width='8.5' height='8.5' rx='1'/%3E%3Crect x='12.5' y='12.5' width='8.5' height='8.5' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+    --win-fondo: url(img/fondo-dia.svg);
+    --win-fondo-color: #5fa9e8;
+    --win-letra: "Selawik", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+    --win-letra-fija: "Cascadia Mono", Consolas, "DejaVu Sans Mono", ui-monospace, monospace;
+    --win-sombra: 0 .5rem 1rem rgba(0, 0, 0, .18);
+    --win-sombra-ventana: 0 1.25rem 3rem rgba(0, 0, 0, .35), 0 .125rem .5rem rgba(0, 0, 0, .2);
+    --win-salida: cubic-bezier(.1, .9, .2, 1);
+    color-scheme: light;
+}
+
+/* En el editor de eXeLearning, que siempre es claro, valen los colores claros. */
+@media screen and (prefers-color-scheme: dark) {
+    :root:not(:has(#workarea, #tinymce)) {
+        --win-acento: #60cdff;
+        --win-acento-encima: #5bbfec;
+        --win-sobre-acento: #00263a;
+        --win-texto: #ffffff;
+        --win-texto-2: #c8c8c8;
+        --win-mica: #202020;
+        --win-capa: #272727;
+        --win-tarjeta: #313131;
+        --win-tarjeta-2: #2a2a2a;
+        --win-borde: #3d3d3d;
+        --win-borde-fuerte: #9a9a9a;
+        --win-control: #3a3a3a;
+        --win-control-borde: #4d4d4d;
+        --win-encima: rgba(255, 255, 255, .07);
+        --win-pulsado: rgba(255, 255, 255, .11);
+        --win-bien-fondo: #2c3a1f;
+        --win-bien: #8fd98a;
+        --win-aviso-fondo: #433519;
+        --win-aviso: #fce100;
+        --win-mal-fondo: #442726;
+        --win-mal: #ff99a4;
+        --win-info-fondo: #1d3447;
+        --win-info: #8fd6ff;
+        --win-marca: #6a5400;
+        --win-acrilico: rgba(32, 36, 48, .86);
+        --win-panel-fondo: #2c2c2c;
+        --win-fondo: url(img/fondo-noche.svg);
+        --win-fondo-color: #15265a;
+        --win-sombra: 0 .5rem 1rem rgba(0, 0, 0, .4);
+        --win-sombra-ventana: 0 1.25rem 3rem rgba(0, 0, 0, .6), 0 .125rem .5rem rgba(0, 0, 0, .4);
+        color-scheme: dark;
+    }
+}
+
+/* ---------- Contenido: exportación y editor ---------- */
+
+.exe-content,
+body#tinymce {
+    --bs-body-color: var(--win-texto);
+    --bs-body-bg: var(--win-capa);
+    --bs-body-font-family: var(--win-letra);
+    --bs-link-color: var(--win-acento);
+    --bs-border-color: var(--win-borde);
+    --exe-fx-focus-color: var(--win-acento);
+    background: var(--win-capa);
+    color: var(--win-texto);
+    font-family: var(--win-letra);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+body.exe-export {
+    margin: 0;
+    background: var(--win-capa);
+    color: var(--win-texto);
+    font-family: var(--win-letra);
+}
+
+.exe-content p,
+.exe-content li {
+    margin: 0 0 .75em;
+}
+
+.exe-content strong,
+.exe-content b {
+    font-weight: 600;
+}
+
+.exe-content a,
+body#tinymce a {
+    color: var(--win-acento);
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: .2em;
+}
+
+.exe-content a:is(:hover, :focus) {
+    color: var(--win-acento);
+}
+
+/* El foco de Windows: un marco de dos tonos. */
+.exe-content :focus-visible {
+    outline: .125rem solid var(--win-texto);
+    outline-offset: .0625rem;
+    border-radius: .25rem;
+    box-shadow: none;
+}
+
+.exe-content h2,
+.exe-content h3,
+.exe-content h4,
+.exe-content h5,
+.exe-content h6 {
+    margin: 1.25em 0 .5em;
+    color: var(--win-texto);
+    font-family: var(--win-letra);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.exe-content h2 { font-size: 1.25rem; }
+.exe-content h3 { font-size: 1.0625rem; }
+.exe-content :is(h4, h5, h6) { font-size: .9375rem; color: var(--win-texto-2); }
+
+.exe-content ul,
+.exe-content ol {
+    padding-left: 1.5rem;
+}
+
+.exe-content mark {
+    padding: 0 .2em;
+    border-radius: .125rem;
+    background: var(--win-marca);
+    color: var(--win-texto);
+}
+
+.exe-content hr {
+    margin: 1.5em 0;
+    border: 0;
+    border-top: 1px solid var(--win-borde);
+    opacity: 1;
+}
+
+.exe-content blockquote {
+    margin: 1em 0;
+    padding: .5em 1em;
+    border-left: .1875rem solid var(--win-acento);
+    border-radius: .25rem;
+    background: var(--win-tarjeta-2);
+}
+
+.exe-content code,
+body#tinymce code {
+    padding: .1em .35em;
+    border: 1px solid var(--win-borde);
+    border-radius: .25rem;
+    background: var(--win-tarjeta-2);
+    color: var(--win-texto);
+    font-family: var(--win-letra-fija);
+    font-size: .875em;
+}
+
+.exe-content pre {
+    overflow-x: auto;
+    margin: 0 0 1em;
+    padding: .75rem 1rem;
+    border: 1px solid var(--win-borde);
+    border-radius: .25rem;
+    background: var(--win-tarjeta-2);
+    color: var(--win-texto);
+    font-family: var(--win-letra-fija);
+    font-size: .8125rem;
+    line-height: 1.35;
+}
+
+.exe-content pre code {
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.exe-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: .25rem;
+}
+
+.exe-content figure {
+    margin: .25em 0 1em;
+}
+
+.exe-content figcaption {
+    margin-top: .4em;
+    color: var(--win-texto-2);
+    font-size: .8125rem;
+}
+
+.exe-content .clearfix {
+    clear: both;
+}
+
+/* Fórmulas: las dibuja el MathJax de eXeLearning y toman el color del texto. */
+.exe-content mjx-container {
+    color: inherit;
+}
+
+/* Una fórmula en línea aparte más ancha que la pantalla se desplaza dentro de su sitio. */
+.exe-content mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Tablas: como la vista de detalles del Explorador. */
+.exe-content table,
+.exe-content .exe-table {
+    width: auto;
+    max-width: 100%;
+    margin: 1em 0;
+    border: 0;
+    border-collapse: collapse;
+    font-size: .9375rem;
+}
+
+.exe-content table thead,
+.exe-content table thead tr {
+    background: none;
+}
+
+.exe-content table tr,
+.exe-content table th,
+.exe-content table td,
+.exe-content .exe-table tr:nth-child(n) td,
+.exe-content .exe-table tbody tr:nth-child(n) th {
+    padding: .5em .75em;
+    border: 0;
+    border-bottom: 1px solid var(--win-borde);
+    background: none;
+    color: var(--win-texto);
+    text-align: start;
+    vertical-align: top;
+}
+
+.exe-content table thead :is(th, td),
+.exe-content table th,
+.exe-content .exe-table tbody tr:nth-child(n) th {
+    font-weight: 600;
+}
+
+/* La tabla que no cabe se desplaza en horizontal. */
+.win-contenido table,
+.win-contenido .exe-table {
+    display: block;
+    overflow-x: auto;
+}
+
+.exe-content table caption {
+    padding: 0 0 .4em;
+    color: var(--win-texto-2);
+    text-align: start;
+    caption-side: top;
+}
+
+/* Bloques de color de eXeLearning, como las barras de información de Windows. */
+.exe-content :is(.exe-block-info, .exe-block-warning, .exe-block-alert, .exe-block-danger, .exe-block-success) {
+    padding: .75em 1em;
+    border: 1px solid var(--win-borde);
+    border-radius: .25rem;
+    background: var(--win-info-fondo);
+    color: var(--win-texto);
+}
+
+.exe-content :is(.exe-block-warning, .exe-block-alert) { background: var(--win-aviso-fondo); }
+.exe-content .exe-block-danger { background: var(--win-mal-fondo); }
+.exe-content .exe-block-success { background: var(--win-bien-fondo); }
+
+/* ---------- Cajas de los iDevices: las tarjetas de Configuración ---------- */
+
+.exe-content .box {
+    --win-caja: var(--win-tarjeta);
+    --win-caja-acento: var(--win-acento);
+    position: relative;
+    margin: 0 0 .75rem;
+    padding: 0;
+    border: 1px solid var(--win-borde);
+    border-radius: .5rem;
+    background: var(--win-caja);
+    color: var(--win-texto);
+    box-shadow: none;
+}
+
+.exe-content .box-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    min-height: 3.25rem;
+    margin: 0;
+    padding: .5rem 3.5rem .5rem 1rem;
+    border: 0;
+    background: none;
+}
+
+.exe-content .box-head .box-title {
+    margin: 0;
+    padding: 0;
+    color: var(--win-texto);
+    font-family: var(--win-letra);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Los iconos de eXeLearning se pintan con el color del texto: aquí, el de acento. */
+.exe-content .box-icon {
+    display: flex;
+    flex: 0 0 auto;
+    margin: 0;
+    color: var(--win-caja-acento);
+}
+
+.exe-content .box-icon img,
+.exe-content .box-icon .exe-material-icon {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    border-radius: 0;
+}
+
+.exe-content .box-icon .exe-material-icon {
+    background-color: currentColor;
+    -webkit-mask: var(--exe-material-icon-url) center / contain no-repeat;
+    mask: var(--exe-material-icon-url) center / contain no-repeat;
+}
+
+.exe-content .box-content {
+    padding: .25rem 1rem 1rem;
+    border: 0;
+    background: none;
+}
+
+.exe-content .box-content > :last-child,
+.exe-content .exe-text-activity > :last-child {
+    margin-bottom: 0;
+}
+
+/* Plegar y desplegar: el botón con la flecha, a la derecha, como en Configuración. */
+.exe-content .box-toggle {
+    position: absolute;
+    top: 50%;
+    right: .625rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-top: -1.125rem;
+    padding: 0;
+    border: 0;
+    border-radius: .25rem;
+    background: none;
+    color: var(--win-texto-2);
+    cursor: pointer;
+}
+
+.exe-content .box-toggle:hover { background: var(--win-encima); }
+.exe-content .box-toggle:active { background: var(--win-pulsado); }
+
+.exe-content .box-toggle::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: .4375rem;
+    height: .4375rem;
+    margin: -.0625rem 0 0 -.25rem;
+    border: solid currentColor;
+    border-width: .09375rem .09375rem 0 0;
+    transform: rotate(-45deg);
+}
+
+.exe-content .box.minimized .box-toggle::before {
+    margin-top: -.375rem;
+    transform: rotate(135deg);
+}
+
+.exe-content .box-toggle span,
+#packageLicense .license-label,
+.exe-content .sr-av {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+}
+
+/* Actividades: con la cabecera sombreada, para distinguirlas del texto. */
+.exe-content .box:has(.idevice_node:not(.text, .download-source-file)) .box-head {
+    margin-bottom: .75rem;
+    border-bottom: 1px solid var(--win-borde);
+    border-radius: .4375rem .4375rem 0 0;
+    background: var(--win-tarjeta-2);
+}
+
+.exe-content .box.minimized:has(.idevice_node:not(.text, .download-source-file)) .box-head {
+    margin-bottom: 0;
+    border-bottom: 0;
+    border-radius: .4375rem;
+}
+
+/*
+ * Clases para las cajas (campo «Clase CSS»): win-ok, win-info, win-warn y win-error
+ * les dan el color de las barras de información de Windows; win-highlight las enmarca.
+ */
+.exe-content .box.win-ok { --win-caja: var(--win-bien-fondo); --win-caja-acento: var(--win-bien); }
+.exe-content .box.win-info { --win-caja: var(--win-info-fondo); --win-caja-acento: var(--win-info); }
+.exe-content .box.win-warn { --win-caja: var(--win-aviso-fondo); --win-caja-acento: var(--win-aviso); }
+.exe-content .box.win-error { --win-caja: var(--win-mal-fondo); --win-caja-acento: var(--win-mal); }
+.exe-content .box:is(.win-ok, .win-info, .win-warn, .win-error) { border-color: color-mix(in srgb, var(--win-caja-acento) 22%, var(--win-caja)); }
+.exe-content .box:is(.win-ok, .win-info, .win-warn, .win-error) a:not(.btn) { color: inherit; }
+
+.exe-content .box.win-highlight {
+    border-color: var(--win-acento);
+    box-shadow: inset 0 0 0 1px var(--win-acento);
+}
+
+/* ---------- Botones, campos y actividades ---------- */
+
+/* Los botones con los que el editor mueve y edita las cajas conservan su aspecto. */
+.exe-content .btn:not(:where(.btn-action-menu, .btn-edit-title)),
+.exe-content input[type="button"],
+.exe-content input[type="submit"],
+.exe-content input[type="reset"],
+.exe-content .iDevice_buttons button {
+    --bs-btn-color: var(--win-sobre-acento);
+    --bs-btn-bg: var(--win-acento);
+    --bs-btn-border-color: var(--win-acento);
+    --bs-btn-hover-color: var(--win-sobre-acento);
+    --bs-btn-hover-bg: var(--win-acento-encima);
+    --bs-btn-hover-border-color: var(--win-acento-encima);
+    --bs-btn-active-color: var(--win-sobre-acento);
+    --bs-btn-active-bg: var(--win-acento-encima);
+    --bs-btn-border-radius: .25rem;
+    --bs-btn-font-family: var(--win-letra);
+    --bs-btn-focus-box-shadow: none;
+    min-height: 2.125rem;
+    padding: .3125rem 1rem;
+    border: 1px solid var(--win-acento);
+    border-radius: .25rem;
+    background: var(--win-acento);
+    color: var(--win-sobre-acento);
+    font: 400 .9375rem/1.375rem var(--win-letra);
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.exe-content .btn:not(:where(.btn-action-menu, .btn-edit-title)):hover,
+.exe-content input:is([type="button"], [type="submit"], [type="reset"]):hover,
+.exe-content .iDevice_buttons button:hover {
+    border-color: var(--win-acento-encima);
+    background: var(--win-acento-encima);
+}
+
+.exe-content .btn:not(:where(.btn-action-menu, .btn-edit-title)):disabled,
+.exe-content input:is([type="button"], [type="submit"]):disabled {
+    border-color: transparent;
+    background: var(--win-pulsado);
+    color: var(--win-texto-2);
+    cursor: default;
+}
+
+/* «Ver solución» y «Anterior»: el botón normal de Windows, para lo secundario. */
+.exe-content .iDevice_buttons input.feedbacktooglebutton,
+.exe-web-site .nav-buttons .nav-button-left {
+    border: 1px solid var(--win-control-borde);
+    border-bottom-color: var(--win-borde-fuerte);
+    background: var(--win-control);
+    color: var(--win-texto);
+}
+
+.exe-content .iDevice_buttons input.feedbacktooglebutton:hover,
+.exe-web-site .nav-buttons .nav-button-left:hover {
+    background: color-mix(in srgb, var(--win-control) 94%, var(--win-texto));
+}
+
+.exe-content .iDevice_buttons {
+    margin: .75em 0;
+}
+
+.exe-content .feedback.js-feedback {
+    margin: 0 0 .5em;
+    padding: .75rem 1rem .1rem;
+    border: 1px solid var(--win-borde);
+    border-radius: .25rem;
+    background: var(--win-tarjeta-2);
+    color: var(--win-texto);
+}
+
+.exe-content .exe-download-package-link a {
+    display: inline-block;
+    padding: .4375rem 1rem;
+    border-radius: .25rem;
+    text-decoration: none;
+}
+
+.exe-content input:is([type="text"], [type="number"], [type="search"], [type="email"], [type="url"]),
+.exe-content textarea,
+.exe-content select {
+    min-height: 2.25rem;
+    padding: .3125rem .75rem;
+    border: 1px solid var(--win-control-borde);
+    border-bottom-color: var(--win-borde-fuerte);
+    border-radius: .25rem;
+    background: var(--win-control);
+    color: var(--win-texto);
+    font: 1rem/1.5 var(--win-letra);
+}
+
+/* Un campo activo en Windows lleva la línea de abajo del color de acento. */
+.exe-content input:is([type="text"], [type="number"], [type="search"], [type="email"], [type="url"]):focus,
+.exe-content textarea:focus {
+    border-bottom-color: var(--win-acento);
+    outline: none;
+    box-shadow: inset 0 -.0625rem 0 var(--win-acento);
+}
+
+.exe-content input:is([type="text"], [type="number"], [type="search"], [type="email"], [type="url"]):focus-visible,
+.exe-content textarea:focus-visible {
+    outline: .125rem solid var(--win-acento);
+    outline-offset: 0;
+}
+
+.exe-content ::placeholder {
+    color: var(--win-texto-2);
+    opacity: 1;
+}
+
+.exe-content input[type="radio"],
+.exe-content input[type="checkbox"] {
+    width: 1.1875rem;
+    height: 1.1875rem;
+    accent-color: var(--win-acento);
+    vertical-align: -.25em;
+}
+
+/* Cuestionario: aciertos y fallos con los colores de las barras de información. */
+.exe-content .form-IDevice .form-feedback-message {
+    margin-top: .75em;
+    padding: .5em 1em;
+    border: 1px solid var(--win-borde);
+    border-radius: .25rem;
+    box-shadow: none;
+}
+
+.exe-content .form-IDevice .form-feedback-correct { background: var(--win-bien-fondo); color: var(--win-texto); }
+.exe-content .form-IDevice .form-feedback-wrong { background: var(--win-mal-fondo); color: var(--win-texto); }
+
+.exe-content .form-IDevice .score-text {
+    background: none;
+    color: var(--win-texto);
+}
+
+.exe-content .form-IDevice .score-text.pass-test { color: var(--win-bien); }
+.exe-content .form-IDevice .score-text.fail-test { color: var(--win-mal); }
+
+.exe-content .form-IDevice :is(.FRMP-Suggestion, .FRMP-ShowSuggestion) {
+    border: 0;
+    border-radius: .25rem;
+    background: var(--win-info-fondo);
+    color: var(--win-texto);
+}
+
+.exe-content .form-IDevice .inline-icon {
+    color: var(--win-texto-2);
+}
+
+.exe-content .form-IDevice :is(.FRMP-Questions, .form-body, .form-instructions, li, .FormView_question) {
+    background: none;
+    color: inherit;
+}
+
+/* Ordenar: elementos de lista con sus flechas. */
+.exe-content .exe-sortableList-options {
+    padding-left: 0;
+    list-style: none;
+}
+
+.exe-content .exe-sortableList-options li {
+    margin: 0 0 .375em;
+    padding: .625em 5.5rem .625em 1rem;
+    border: 1px solid var(--win-borde);
+    border-radius: .25rem;
+    background: var(--win-capa);
+    color: var(--win-texto);
+}
+
+.exe-content .exe-sortableList li a {
+    width: 2.125rem;
+    height: 2.125rem;
+    margin-top: -1.0625rem;
+    right: 2.75rem;
+    border-radius: .25rem;
+    background: none;
+    color: var(--win-texto-2);
+    font: .875rem/2.125rem var(--win-letra);
+    text-align: center;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.exe-content .exe-sortableList li a.down {
+    right: .5rem;
+}
+
+.exe-content .exe-sortableList li a::before {
+    content: "▲";
+    display: block;
+}
+
+.exe-content .exe-sortableList li a.down::before {
+    content: "▼";
+}
+
+.exe-content .exe-sortableList li a:is(:hover, :focus) {
+    background: var(--win-pulsado);
+    color: var(--win-texto);
+}
+
+/* Licencia y «hecho con eXeLearning» */
+#packageLicense p {
+    margin: 0;
+}
+
+#packageLicense.propietary {
+    position: absolute;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    height: 0;
+}
+
+/* ---------- La página sin JavaScript: un documento con los colores del estilo ---------- */
+
+.exe-web-site .exe-content {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2rem;
+}
+
+.exe-content .page-title {
+    margin: 0 0 1rem;
+    color: var(--win-texto);
+    font-family: var(--win-letra);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.exe-content .package-title {
+    margin: 0 0 .5rem;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.exe-web-site .page-counter {
+    margin: 0 0 .25rem;
+    color: var(--win-texto-2);
+    font-size: .8125rem;
+}
+
+.exe-web-site .page-counter strong {
+    font-weight: 400;
+}
+
+/* El índice, como el árbol del panel de navegación: carpetas y documentos. */
+.exe-web-site #siteNav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.exe-web-site #siteNav li {
+    margin: 0;
+}
+
+.exe-web-site #siteNav .other-section {
+    display: block;
+}
+
+.exe-web-site #siteNav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4375rem .5rem .4375rem .75rem;
+    border-radius: .25rem;
+    color: var(--win-texto);
+    font-size: .875rem;
+    line-height: 1.25rem;
+    text-decoration: none;
+}
+
+.exe-web-site #siteNav a::before {
+    content: "";
+    flex: 0 0 auto;
+    align-self: flex-start;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: .0625rem;
+    background: var(--win-documento) center / contain no-repeat;
+}
+
+.exe-web-site #siteNav a.daddy::before { background-image: var(--win-carpeta); }
+.exe-web-site #siteNav a.main-node::before { background-image: var(--win-equipo); }
+.exe-web-site #siteNav ul ul a { padding-left: 2rem; }
+.exe-web-site #siteNav ul ul ul a { padding-left: 3.25rem; }
+.exe-web-site #siteNav ul ul ul ul a { padding-left: 4.5rem; }
+.exe-web-site #siteNav a:is(:hover, :focus) { color: var(--win-texto); }
+.exe-web-site #siteNav a:hover { background: var(--win-encima); }
+.exe-web-site #siteNav a.active { background: var(--win-pulsado); }
+
+.exe-web-site #siteNav a.active::after {
+    content: "";
+    position: absolute;
+    top: .5rem;
+    bottom: .5rem;
+    left: 0;
+    width: .1875rem;
+    border-radius: .1rem;
+    background: var(--win-acento);
+}
+
+.exe-web-site main.page {
+    margin: 1.5rem 0;
+}
+
+.exe-web-site .nav-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin: 1.25rem 0;
+}
+
+.exe-web-site .nav-buttons .nav-button {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 7.5rem;
+    height: auto;
+    min-height: 2.125rem;
+    padding: .3125rem 1rem;
+    border-radius: .25rem;
+    font: 400 .9375rem/1.375rem var(--win-letra);
+    text-decoration: none;
+}
+
+.exe-web-site .nav-buttons .nav-button-right {
+    border: 1px solid var(--win-acento);
+    background: var(--win-acento);
+    color: var(--win-sobre-acento);
+}
+
+.exe-web-site .nav-buttons .nav-button-right:hover {
+    border-color: var(--win-acento-encima);
+    background: var(--win-acento-encima);
+}
+
+.exe-web-site .nav-buttons span.nav-button {
+    display: none;
+}
+
+#made-with-eXe {
+    position: static;
+    margin: 0;
+}
+
+#made-with-eXe a {
+    display: inline;
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--win-acento);
+    font: inherit;
+    opacity: 1;
+}
+
+#made-with-eXe span {
+    padding: 0;
+}
+
+#skipNav {
+    top: -10rem;
+    z-index: 70;
+    padding: .5rem 1rem;
+    border-radius: 0 0 .25rem .25rem;
+    background: var(--win-acento);
+    color: var(--win-sobre-acento);
+    font-family: var(--win-letra);
+}
+
+#skipNav:focus {
+    top: 0;
+}
+
+#exe-client-search-results-list ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+#exe-client-search-results-list li {
+    margin-bottom: 1em;
+}
+
+/* ---------- El ordenador: lo monta style.js ---------- */
+
+.win-js .exe-web-site .exe-content {
+    --win-alto-barra: 3rem;
+    position: relative;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 var(--win-alto-barra);
+    background: var(--win-capa);
+}
+
+.win-icono {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: center / contain no-repeat;
+}
+
+.win-icono svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.win-icono-carpeta { background-image: var(--win-carpeta); }
+.win-icono-documento { background-image: var(--win-documento); }
+.win-icono-equipo { background-image: var(--win-equipo); }
+.win-icono-explorador { background-image: var(--win-explorador); }
+.win-icono-inicio { background-image: var(--win-inicio); }
+
+/* Barra de título y botones de la ventana: solo en el ordenador. */
+.win-titulo {
+    display: none;
+}
+
+/* Anterior, siguiente, subir, la ruta y el buscador. */
+.win-herramientas {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .125rem;
+    padding: .375rem .5rem;
+    border-bottom: 1px solid var(--win-borde);
+    background: var(--win-mica);
+}
+
+.win-flecha {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: .25rem;
+    background: none;
+    color: var(--win-texto) !important;
+    cursor: pointer;
+}
+
+.win-flecha:is(a, button):hover { background: var(--win-encima); }
+.win-flecha:is(a, button):active { background: var(--win-pulsado); }
+
+span.win-flecha {
+    opacity: .35;
+    cursor: default;
+}
+
+.win-ruta {
+    flex: 1 1 0;
+    overflow: hidden;
+    min-width: 0;
+    height: 2.125rem;
+    margin: 0 .25rem;
+    border: 1px solid var(--win-borde);
+    border-radius: .25rem;
+    background: var(--win-control);
+}
+
+.win-ruta ol {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin: 0;
+    padding: 0 .25rem;
+    list-style: none;
+}
+
+.win-ruta li {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    font-size: .875rem;
+}
+
+.win-ruta li:first-child { flex-shrink: 0; }
+
+.win-ruta li + li::before {
+    content: "";
+    flex: 0 0 auto;
+    width: .375rem;
+    height: .375rem;
+    margin: 0 .25rem 0 .125rem;
+    border: solid var(--win-texto-2);
+    border-width: .0625rem .0625rem 0 0;
+    transform: rotate(45deg);
+}
+
+.win-ruta li > :is(a, span) {
+    overflow: hidden;
+    padding: .25rem .375rem;
+    border-radius: .25rem;
+    color: var(--win-texto);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.exe-content .win-ruta li > a:is(:hover, :focus) { color: var(--win-texto); }
+.win-ruta li > a:hover { background: var(--win-encima); }
+
+/* En el móvil no caben las carpetas: se ve el nombre de la página, y se sube con la flecha. */
+@media screen and (max-width: 37.49rem) {
+    .win-ruta li:not(:first-child, :last-child) { display: none; }
+}
+
+.win-ruta li > :is(a, span):focus-visible {
+    outline-offset: -.125rem;
+}
+
+.win-ruta .win-icono {
+    display: flex;
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+/* El buscador de eXeLearning. */
+.win-busqueda {
+    display: none;
+    flex: 1 0 100%;
+    padding-top: .25rem;
+}
+
+.win-buscando .win-busqueda {
+    display: block;
+}
+
+.win-busqueda #exe-client-search-form p {
+    position: relative;
+    display: flex;
+    gap: .25rem;
+    margin: 0;
+}
+
+.win-busqueda #exe-client-search-text {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.125rem;
+    height: 2.125rem;
+    padding: 0 2.375rem 0 .75rem;
+    font-size: .875rem;
+}
+
+.win-busqueda #exe-client-search-submit {
+    position: relative;
+    flex: 0 0 2rem;
+    align-self: center;
+    width: 2rem;
+    margin: 0 .1875rem 0 -2.4375rem;
+    min-height: 0;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='M14.5 14.5L20 20'/%3E%3C/svg%3E") center / 1.125rem no-repeat;
+    color: transparent;
+    font-size: 0;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    .win-busqueda #exe-client-search-submit {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d0d0d0' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='M14.5 14.5L20 20'/%3E%3C/svg%3E");
+    }
+}
+
+.win-busqueda #exe-client-search-submit:hover {
+    border: 0;
+    background-color: var(--win-encima);
+}
+
+.win-busqueda #exe-client-search-reset {
+    position: static;
+    flex: 0 0 auto;
+    align-items: center;
+    width: auto;
+    height: 2.125rem;
+    padding: 0 .625rem;
+    border: 1px solid var(--win-control-borde);
+    border-radius: .25rem;
+    background: var(--win-control);
+    color: var(--win-texto);
+    font: .875rem/2rem var(--win-letra);
+    text-decoration: none;
+}
+
+.win-busqueda #exe-client-search-reset span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+}
+
+/* El índice: en una pantalla estrecha, un panel que entra por la izquierda. */
+.win-panel {
+    position: fixed;
+    top: 0;
+    bottom: var(--win-alto-barra);
+    left: 0;
+    z-index: 30;
+    overflow-y: auto;
+    width: min(21rem, 88%);
+    padding: .5rem;
+    border-radius: 0 .5rem .5rem 0;
+    background: var(--win-mica);
+    box-shadow: var(--win-sombra-ventana);
+    transform: translateX(-110%);
+    visibility: hidden;
+}
+
+.win-panel-abierto .win-panel {
+    transform: none;
+    visibility: visible;
+}
+
+.win-panel-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 .25rem .75rem;
+    font-weight: 600;
+}
+
+/* La página. Su tamaño de letra se cambia en los ajustes rápidos. */
+.win-contenido {
+    padding: 1.25rem 1rem 1rem;
+    background: var(--win-capa);
+}
+
+.win-contenido > * {
+    max-width: 50rem;
+    zoom: var(--win-escala, 1);
+}
+
+.win-js .exe-web-site main.page,
+.win-js .exe-web-site .main-header {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.win-js #exe-client-search-results:has(li, p) {
+    margin-bottom: 1.5rem;
+}
+
+.win-pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem 1.5rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--win-borde);
+    color: var(--win-texto-2);
+    font-size: .8125rem;
+}
+
+.win-js .exe-web-site #siteFooter {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.win-estado {
+    display: flex;
+    align-items: center;
+    padding: .25rem 1rem;
+    background: var(--win-mica);
+    color: var(--win-texto-2);
+    font-size: .8125rem;
+}
+
+.win-js .exe-web-site .win-estado .page-counter {
+    margin: 0;
+}
+
+/* ---------- La barra de tareas ---------- */
+
+.win-barra {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--win-alto-barra);
+    border-top: 1px solid color-mix(in srgb, var(--win-borde) 60%, transparent);
+    background: var(--win-acrilico);
+    color: var(--win-texto);
+    -webkit-backdrop-filter: blur(1.25rem) saturate(1.5);
+    backdrop-filter: blur(1.25rem) saturate(1.5);
+}
+
+.win-barra-centro {
+    display: flex;
+    gap: .25rem;
+}
+
+.win-tarea {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: .25rem;
+    background: none;
+    cursor: pointer;
+}
+
+.win-tarea .win-icono {
+    width: 1.625rem;
+    height: 1.625rem;
+}
+
+.win-barra :is(.win-tarea, .win-bandeja-boton):is(:hover, [aria-expanded="true"]) {
+    background: color-mix(in srgb, var(--win-control) 65%, transparent);
+}
+
+/* La marca de programa abierto: larga y de color si su ventana está delante. */
+.win-tarea-explorador {
+    display: none;
+}
+
+.win-tarea-explorador::after {
+    content: "";
+    position: absolute;
+    bottom: .125rem;
+    left: 50%;
+    width: 1rem;
+    height: .1875rem;
+    border-radius: .1rem;
+    background: var(--win-acento);
+    transform: translateX(-50%);
+}
+
+.win-minimizada .win-tarea-explorador::after {
+    width: .375rem;
+    background: var(--win-texto-2);
+}
+
+.win-cerrada .win-tarea-explorador::after {
+    width: 0;
+}
+
+.win-bandeja {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-right: .25rem;
+}
+
+.win-bandeja-boton {
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0 .5rem;
+    border: 0;
+    border-radius: .25rem;
+    background: none;
+    color: var(--win-texto);
+    font: .75rem/1rem var(--win-letra);
+    cursor: pointer;
+}
+
+.win-ver-ajustes {
+    gap: .4375rem;
+}
+
+.win-ver-ajustes .win-icono {
+    width: 1.1875rem;
+    height: 1.1875rem;
+}
+
+.win-bandeja-letra {
+    font-size: .875rem;
+}
+
+.win-rayo {
+    fill: var(--win-texto);
+    stroke: var(--win-mica);
+    stroke-width: 1.5;
+    paint-order: stroke;
+}
+
+.win-reloj {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.win-ver-escritorio {
+    display: none;
+}
+
+/* ---------- Lo que se abre desde la barra ---------- */
+
+.win-emergente {
+    position: fixed;
+    right: .5rem;
+    bottom: calc(var(--win-alto-barra) + .5rem);
+    z-index: 35;
+    overflow-y: auto;
+    width: min(22rem, calc(100vw - 1rem));
+    max-height: calc(100vh - var(--win-alto-barra) - 1rem);
+    max-height: calc(100dvh - var(--win-alto-barra) - 1rem);
+    padding: 1rem;
+    border: 1px solid var(--win-borde);
+    border-radius: .5rem;
+    background: var(--win-panel-fondo);
+    color: var(--win-texto);
+    box-shadow: var(--win-sombra-ventana);
+    font-size: .875rem;
+    opacity: 0;
+    transform: translateY(2rem);
+    visibility: hidden;
+}
+
+.win-emergente.win-abierto {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+}
+
+.win-emergente ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.win-emergente :is(p, li) {
+    margin: 0;
+}
+
+.win-emergente a,
+.exe-content .win-emergente a:is(:hover, :focus) {
+    color: var(--win-texto);
+    text-decoration: none;
+}
+
+.win-inicio {
+    right: auto;
+    left: 50%;
+    width: min(36rem, calc(100vw - 1rem));
+    padding: 1.25rem 0 0;
+    translate: -50% 0;
+}
+
+.win-inicio .win-inicio-rotulo {
+    margin: 0 1.75rem .625rem;
+    font-weight: 600;
+}
+
+.win-emergente .win-anclados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: .25rem;
+    margin: 0 1rem 1.25rem;
+}
+
+.win-anclados a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .375rem;
+    height: 100%;
+    padding: .625rem .375rem .5rem;
+    border-radius: .25rem;
+    font-size: .8125rem;
+    line-height: 1.0625rem;
+    text-align: center;
+}
+
+.win-inicio a:hover { background: var(--win-encima); }
+.win-inicio a:active { background: var(--win-pulsado); }
+
+.win-ficha {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: .375rem;
+    background: linear-gradient(145deg, var(--win-ficha-1), var(--win-ficha-2));
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.win-ficha svg { width: 1.375rem; height: 1.375rem; }
+.win-ficha-0 { --win-ficha-1: #1f86dd; --win-ficha-2: #0a56a3; }
+.win-ficha-1 { --win-ficha-1: #0f8577; --win-ficha-2: #0a5c53; }
+.win-ficha-2 { --win-ficha-1: #8a57c9; --win-ficha-2: #5f3397; }
+.win-ficha-3 { --win-ficha-1: #c44a1c; --win-ficha-2: #943210; }
+.win-ficha-4 { --win-ficha-1: #bd3b7c; --win-ficha-2: #8b2257; }
+.win-ficha-5 { --win-ficha-1: #39803a; --win-ficha-2: #215b25; }
+
+.win-ficha-texto {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.win-emergente .win-pendientes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: .25rem;
+    margin: 0 1rem 1.25rem;
+}
+
+.win-pendientes a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 3rem;
+    padding: .375rem .75rem;
+    border-radius: .25rem;
+}
+
+.win-pendientes .win-icono {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.win-pendiente-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.125rem;
+}
+
+.win-pendiente-madre {
+    color: var(--win-texto-2);
+    font-size: .75rem;
+}
+
+.win-inicio .win-todo-visto {
+    margin: 0 1.75rem 1.25rem;
+    color: var(--win-texto-2);
+}
+
+.win-inicio-pie {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .5rem 1.25rem .5rem 1.75rem;
+    border-top: 1px solid var(--win-borde);
+    background: var(--win-tarjeta-2);
+}
+
+.win-energia {
+    position: absolute;
+    right: 1rem;
+    bottom: calc(100% - .25rem);
+    display: grid;
+    width: min(19rem, calc(100% - 2rem));
+    padding: .25rem;
+    border: 1px solid var(--win-borde);
+    border-radius: .5rem;
+    background: var(--win-tarjeta);
+    box-shadow: var(--win-sombra);
+}
+
+.win-energia[hidden] {
+    display: none;
+}
+
+.win-energia button {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .5rem .75rem;
+    border: 0;
+    border-radius: .25rem;
+    background: none;
+    color: var(--win-texto);
+    font: .875rem/1.25rem var(--win-letra);
+    text-align: start;
+    cursor: pointer;
+}
+
+.win-energia button:hover { background: var(--win-encima); }
+
+.win-energia small {
+    display: block;
+    color: var(--win-texto-2);
+    font-size: .75rem;
+    line-height: 1rem;
+}
+
+/* Ajustes rápidos. */
+.win-ajuste {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 2.5rem;
+}
+
+.win-ajustes div.win-ajuste {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-bottom: .5rem;
+}
+
+.win-ajuste label {
+    flex: 1 0 100%;
+}
+
+.win-ajuste input[type="range"] {
+    flex: 1 1 8rem;
+    min-width: 0;
+    height: 1.5rem;
+    margin: 0;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.win-ajuste input[type="range"]::-webkit-slider-runnable-track {
+    height: .25rem;
+    border-radius: .125rem;
+    background: linear-gradient(90deg, var(--win-acento) var(--win-relleno), var(--win-borde-fuerte) var(--win-relleno));
+}
+
+.win-ajuste input[type="range"]::-moz-range-track {
+    height: .25rem;
+    border-radius: .125rem;
+    background: var(--win-borde-fuerte);
+}
+
+.win-ajuste input[type="range"]::-moz-range-progress {
+    height: .25rem;
+    border-radius: .125rem;
+    background: var(--win-acento);
+}
+
+.win-ajuste input[type="range"]::-webkit-slider-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: -.5rem;
+    border: .3125rem solid var(--win-control);
+    border-radius: 50%;
+    background: var(--win-acento);
+    box-shadow: 0 0 0 1px var(--win-control-borde);
+    -webkit-appearance: none;
+}
+
+.win-ajuste input[type="range"]::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: .3125rem solid var(--win-control);
+    border-radius: 50%;
+    background: var(--win-acento);
+    box-shadow: 0 0 0 1px var(--win-control-borde);
+}
+
+.win-normal {
+    min-width: 4rem;
+    min-height: 2rem;
+    padding: 0 .5rem;
+    border: 1px solid var(--win-control-borde);
+    border-radius: .25rem;
+    background: var(--win-control);
+    color: var(--win-texto);
+    font: .875rem/1.25rem var(--win-letra);
+    cursor: pointer;
+}
+
+.win-normal:disabled {
+    border-color: transparent;
+    background: none;
+    color: var(--win-texto-2);
+    cursor: default;
+}
+
+.win-avance {
+    margin: .5rem -1rem -1rem !important;
+    padding: .25rem 1rem;
+    border-top: 1px solid var(--win-borde);
+    background: var(--win-tarjeta-2);
+}
+
+/* Calendario. */
+.win-calendario {
+    width: min(20rem, calc(100vw - 1rem));
+}
+
+.win-calendario .win-hoy {
+    margin: -1rem -1rem 0;
+    padding: .75rem 1rem;
+    border-bottom: 1px solid var(--win-borde);
+    background: var(--win-tarjeta-2);
+}
+
+.win-mes {
+    display: flex;
+    align-items: center;
+    padding: .5rem 0 .25rem;
+    font-weight: 600;
+}
+
+.win-mes-nombre {
+    flex: 1 1 auto;
+    padding-left: .5rem;
+}
+
+.exe-content .win-dias {
+    width: 100%;
+    margin: 0;
+    font-size: .8125rem;
+    table-layout: fixed;
+}
+
+.exe-content .win-dias :is(tr, th, td) {
+    padding: 0;
+    border: 0;
+    text-align: center;
+}
+
+.win-dias :is(th, td span) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+}
+
+.exe-content .win-dias th {
+    display: table-cell;
+}
+
+.win-dias .win-otro-mes { color: var(--win-texto-2) !important; }
+
+.win-dias .win-dia-hoy span {
+    background: var(--win-acento);
+    color: var(--win-sobre-acento);
+    font-weight: 600;
+}
+
+/* Pantalla de bloqueo. */
+.win-bloqueo {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14vh 1rem 2rem;
+    border: 0;
+    background: linear-gradient(rgba(8, 24, 60, .45), rgba(8, 24, 60, .2) 60%, rgba(8, 24, 60, .55)), var(--win-fondo) center bottom / cover var(--win-fondo-color);
+    color: #fff;
+    font-family: var(--win-letra);
+    text-shadow: 0 .0625rem .5rem rgba(0, 0, 0, .45);
+    cursor: pointer;
+    transform: translateY(-100%);
+    visibility: hidden;
+}
+
+.win-bloqueada .win-bloqueo {
+    transform: none;
+    visibility: visible;
+}
+
+.win-bloqueo:focus-visible {
+    outline: .125rem solid #fff !important;
+    outline-offset: -.75rem !important;
+}
+
+.win-bloqueo-hora {
+    font-size: clamp(4.5rem, 12vw, 7.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.win-bloqueo-fecha {
+    font-size: clamp(1.125rem, 3vw, 1.625rem);
+}
+
+.win-bloqueo-avance {
+    margin-top: auto;
+    font-size: 1rem;
+}
+
+.win-escritorio {
+    display: none;
+}
+
+/* En un móvil, «Inicio» a la izquierda, para dejar sitio a la hora. */
+@media screen and (max-width: 49.99rem), screen and (max-height: 33.99rem) {
+    .win-barra {
+        justify-content: flex-start;
+        padding-left: .25rem;
+    }
+}
+
+/* ---------- El escritorio, con la ventana encima ---------- */
+
+@media screen and (min-width: 50rem) and (min-height: 34rem) {
+    .win-js .exe-web-site .exe-content {
+        overflow: hidden;
+        height: 100vh;
+        height: 100dvh;
+        padding: 0;
+        background: var(--win-fondo) center bottom / cover var(--win-fondo-color);
+    }
+
+    .win-ventana {
+        position: absolute;
+        top: 1.25rem;
+        left: max(7.25rem, calc(50vw - 39rem));
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-sizing: border-box;
+        width: min(78rem, calc(100vw - 9.25rem));
+        height: min(58rem, calc(100vh - var(--win-alto-barra) - 2.5rem));
+        height: min(58rem, calc(100dvh - var(--win-alto-barra) - 2.5rem));
+        border: 1px solid color-mix(in srgb, var(--win-borde-fuerte) 55%, transparent);
+        border-radius: .5rem;
+        background: var(--win-mica);
+        box-shadow: var(--win-sombra-ventana);
+        translate: var(--win-x, 0) var(--win-y, 0);
+        transform-origin: 50% 110%;
+    }
+
+    .win-maximizada .win-ventana {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: calc(100% - var(--win-alto-barra));
+        border: 0;
+        border-radius: 0;
+        translate: none;
+    }
+
+    .win-minimizada .win-ventana {
+        opacity: 0;
+        transform: translateY(40vh) scale(.35);
+        visibility: hidden;
+    }
+
+    .win-titulo {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: flex-end;
+        justify-content: space-between;
+        height: 2.5rem;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .win-pestana {
+        display: flex;
+        align-items: center;
+        gap: .625rem;
+        min-width: 0;
+        max-width: 24rem;
+        height: 2.125rem;
+        margin-left: .5rem;
+        padding: 0 1.25rem 0 .75rem;
+        border: 1px solid var(--win-borde);
+        border-bottom: 0;
+        border-radius: .5rem .5rem 0 0;
+        background: var(--win-capa);
+    }
+
+    .win-pestana .package-header {
+        min-width: 0;
+        margin: 0;
+    }
+
+    .win-pestana .package-title {
+        overflow: hidden;
+        margin: 0;
+        color: var(--win-texto);
+        font-size: .8125rem;
+        line-height: 1.25rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .win-pestana .win-icono {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    .win-controles {
+        display: flex;
+        align-self: stretch;
+    }
+
+    .win-control {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.875rem;
+        height: 2rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--win-texto);
+        cursor: pointer;
+    }
+
+    .win-control .win-icono { width: 1rem; height: 1rem; }
+    .win-control:hover { background: var(--win-encima); }
+    .win-control-cerrar:hover { background: #c42b1c; color: #fff; }
+
+    .win-control:focus-visible {
+        outline-offset: -.1875rem;
+    }
+
+    .win-herramientas {
+        position: static;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        border-top: 1px solid var(--win-borde);
+        background: var(--win-capa);
+    }
+
+    .win-ver-panel,
+    .win-ver-busqueda,
+    .win-panel-cabecera {
+        display: none;
+    }
+
+    .win-busqueda,
+    .win-buscando .win-busqueda {
+        display: block;
+        flex: 0 1 18rem;
+        min-width: 11rem;
+        padding: 0;
+    }
+
+    .win-cuerpo {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .win-panel {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        z-index: auto;
+        flex: 0 0 auto;
+        box-sizing: border-box;
+        width: clamp(13rem, 24%, 18rem);
+        border-right: 1px solid var(--win-borde);
+        border-radius: 0;
+        background: var(--win-capa);
+        box-shadow: none;
+        transform: none;
+        visibility: inherit;
+        scrollbar-width: thin;
+    }
+
+    .win-contenido {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        box-sizing: border-box;
+        min-width: 0;
+        padding: 1.25rem 1.75rem 1rem;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+    }
+
+    .win-js.win-maximizada .exe-web-site .win-contenido > * {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .win-estado {
+        flex: 0 0 auto;
+        border-top: 1px solid var(--win-borde);
+        background: var(--win-capa);
+    }
+
+    /* Los accesos directos del escritorio, en columnas, como en Windows. */
+    .win-escritorio {
+        position: absolute;
+        inset: .75rem 0 calc(var(--win-alto-barra) + .75rem) .5rem;
+        z-index: 1;
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(auto-fill, 6rem);
+        grid-auto-columns: 6rem;
+        gap: .25rem;
+        justify-content: start;
+    }
+
+    .win-acceso {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .25rem;
+        overflow: hidden;
+        padding: .375rem .25rem;
+        border: 1px solid transparent;
+        border-radius: .25rem;
+        color: #fff !important;
+        font-size: .75rem;
+        line-height: 1rem;
+        text-align: center;
+        text-decoration: none !important;
+        text-shadow: 0 0 .1875rem rgba(0, 0, 0, .85), 0 .0625rem .125rem rgba(0, 0, 0, .9);
+    }
+
+    .win-acceso:hover {
+        border-color: rgba(255, 255, 255, .35);
+        background: rgba(255, 255, 255, .2);
+    }
+
+    .win-acceso:focus-visible {
+        outline-color: #fff;
+        outline-offset: -.125rem;
+    }
+
+    .win-acceso .win-icono {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .win-acceso-texto {
+        display: -webkit-box;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    .win-tarea-explorador {
+        display: inline-flex;
+    }
+
+    /* La esquina de la barra muestra el escritorio. */
+    .win-ver-escritorio {
+        display: block;
+        width: .75rem;
+        height: 100%;
+        margin: 0 -.25rem 0 .125rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+    }
+
+    .win-ver-escritorio::before {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 1rem;
+        margin: 0 auto;
+        background: var(--win-borde-fuerte);
+        opacity: 0;
+    }
+
+    .win-ver-escritorio:is(:hover, :focus-visible)::before {
+        opacity: 1;
+    }
+
+    .win-moviendo {
+        cursor: move;
+    }
+}
+
+/* ---------- Movimiento ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .win-lista .win-emergente {
+        transition: opacity .12s, transform .12s, visibility 0s .12s;
+    }
+
+    .win-lista .win-emergente.win-abierto {
+        transition: opacity .2s, transform .3s var(--win-salida);
+    }
+
+    .win-lista .win-bloqueo {
+        transition: transform .35s var(--win-salida), visibility 0s .35s;
+    }
+
+    .win-lista.win-bloqueada .win-bloqueo {
+        transition: transform .35s var(--win-salida);
+    }
+
+    .win-tarea-explorador::after {
+        transition: width .2s, background .2s;
+    }
+
+    .win-tarea .win-icono {
+        transition: transform .15s;
+    }
+
+    .win-tarea:active .win-icono {
+        transform: scale(.85);
+    }
+
+    @media (min-width: 50rem) and (min-height: 34rem) {
+        .win-lista .win-ventana {
+            transition: opacity .2s, transform .3s var(--win-salida), visibility 0s,
+                top .25s var(--win-salida), left .25s var(--win-salida), width .25s var(--win-salida), height .25s var(--win-salida), translate .25s var(--win-salida);
+        }
+
+        .win-lista.win-minimizada .win-ventana {
+            transition: opacity .2s, transform .25s ease-in, visibility 0s .25s;
+        }
+
+        .win-lista.win-moviendo .win-ventana {
+            transition: none;
+        }
+    }
+
+    @media (max-width: 49.99rem), (max-height: 33.99rem) {
+        .win-lista .win-panel {
+            transition: transform .2s ease-in, visibility 0s .2s;
+        }
+
+        .win-lista.win-panel-abierto .win-panel {
+            transition: transform .3s var(--win-salida);
+        }
+    }
+}
+
+/* ---------- Editor ---------- */
+
+#workarea .box-head .box-title,
+#workarea .box-head .content-editable-title :is(h1, [contenteditable="true"]) {
+    color: inherit !important;
+    font-family: var(--win-letra) !important;
+}
+
+/* ---------- Impresión: una página normal, en papel blanco ---------- */
+
+@media print {
+    .win-titulo,
+    .win-herramientas,
+    .win-panel,
+    .win-estado,
+    .win-barra,
+    .win-emergente,
+    .win-escritorio,
+    .win-bloqueo,
+    #skipNav,
+    .exe-content .box-toggle,
+    .exe-content .iDevice_buttons,
+    .exe-web-site .nav-buttons {
+        display: none !important;
+    }
+
+    :root {
+        --win-texto: #000;
+        --win-texto-2: #444;
+        --win-capa: #fff;
+        --win-tarjeta: #fff;
+        --win-tarjeta-2: #fff;
+        --win-borde: #bbb;
+        --win-acento: #005fb8;
+        --win-bien-fondo: #fff;
+        --win-info-fondo: #fff;
+        --win-aviso-fondo: #fff;
+        --win-mal-fondo: #fff;
+        color-scheme: light;
+    }
+
+    body.exe-export,
+    .exe-content,
+    .win-js .exe-web-site .exe-content,
+    .win-contenido {
+        overflow: visible !important;
+        height: auto !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .win-contenido > * {
+        max-width: none;
+        zoom: 1;
+    }
+
+    .exe-content .box {
+        break-inside: avoid;
+    }
+}

@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Revisa la accesibilidad de cada página del ejemplo de un estilo con axe-core (WCAG 2.1 A y AA).
 //   NODE_PATH=$(npm root -g) node herramientas/accesibilidad.cjs URL_DEL_EJEMPLO
+// Con TEMA=dark, con el tema oscuro del sistema.
 const { chromium } = require('playwright');
 const axe = require.resolve('axe-core/axe.min.js');
 const base = process.argv[2] || 'http://localhost:1315/';
 
 (async () => {
     const navegador = await chromium.launch();
-    const pagina = await navegador.newPage({ viewport: { width: 1280, height: 800 } });
+    const pagina = await navegador.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: process.env.TEMA || 'light' });
     await pagina.goto(new URL('index.html', base).href);
     const urls = await pagina.locator('#siteNav a').evaluateAll(enlaces => enlaces.map(enlace => enlace.href));
     let fallos = 0;

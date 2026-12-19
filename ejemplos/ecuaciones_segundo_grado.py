@@ -339,7 +339,7 @@ def paginas(estilo):
 <li>La idea y la organización de los estilos siguen los de eXeLearning del Área de Tecnología Educativa del Gobierno de Canarias, de Ernesto Serrano, como <a href="https://ateeducacion.github.io/exelearning-style-teletext/" target="_blank" rel="noopener">eXeTexto</a>.</li>
 </ul>"""),
             texto("Uso de inteligencia artificial", "smart_toy", r"""
-<p>Estilo y ejemplo hechos con Claude Code (Anthropic) en octubre de 2026, con la dirección y la revisión de su autor: <a href="https://jjdeharo.github.io/miae/?nivel=4" target="_blank" rel="noopener">nivel 4 del MIAE, cocreación</a>.</p>""", clase=estilo.CLASES["info"]),
+<p>Estilo y ejemplo hechos con Claude Code (Anthropic) en """ + estilo.FECHA + r""", con la dirección y la revisión de su autor: <a href="https://jjdeharo.github.io/miae/?nivel=4" target="_blank" rel="noopener">nivel 4 del MIAE, cocreación</a>.</p>""", clase=estilo.CLASES["info"]),
             {"tipo": "download-source-file", "titulo": "Descargar el recurso", "icono": "download"},
         ],
     },
