@@ -189,6 +189,77 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
         assert.match(await pagina.locator('.cli-salida').innerText(), /repasar el discriminante/, 'Las notas siguen al recargar');
         await orden('rm notas.txt');
         assert.deepEqual(await notas(), {});
+
+        // nano: escribir, guardar, salir, recuperar lo que no se guardó y no pisar lo de otra pestaña.
+        const nano = pagina.locator('.cli-nano');
+        const hoja = pagina.locator('.cli-nano-texto');
+        const aviso = () => pagina.locator('.cli-nano-mensaje').innerText();
+        const vista = () => pagina.evaluate(() => document.activeElement.className);
+        await orden('nano');
+        assert.equal(await pagina.locator('.cli-nano-nombre').innerText(), 'notas.txt', 'Sin nombre, nano abre notas.txt');
+        assert.equal(await aviso(), '[ Archivo nuevo ]');
+        assert.equal(await campo.isVisible(), false, 'Con nano abierto no hay prompt');
+        const [cajaPagina, cajaNano] = [await pagina.locator('main.page').boundingBox(), await nano.boundingBox()];
+        assert.ok(cajaPagina.height > 250 && Math.abs(cajaPagina.y + cajaPagina.height - cajaNano.y) < 2, 'La página se ve encima de nano');
+        assert.equal(await vista(), 'cli-nano-texto', 'Se puede escribir al abrirlo');
+        await pagina.keyboard.type('primera\nsegunda');
+        assert.equal(await pagina.locator('.cli-nano-estado').innerText(), 'Modificado');
+        await pagina.keyboard.press('Control+o');
+        assert.equal(await aviso(), '[ Guardado en notas.txt ]');
+        assert.equal(await pagina.locator('.cli-nano-estado').innerText(), '');
+        assert.deepEqual(await notas(), { 'notas.txt': 'primera\nsegunda\n' });
+        // Con el foco en la página, lo tecleado va al editor.
+        await pagina.locator('.page-title').click();
+        await pagina.keyboard.type('!');
+        assert.equal(await hoja.inputValue(), 'primera\nsegunda!');
+        // Ctrl+X corta si hay algo seleccionado; si no, sale y pregunta.
+        await pagina.keyboard.press('Shift+ArrowLeft');
+        await pagina.keyboard.press('Control+x');
+        assert.equal(await nano.count(), 1, 'Con texto seleccionado, Ctrl+X no sale');
+        await hoja.fill('primera\ncorregida');
+        await pagina.keyboard.press('Control+x');
+        assert.equal(await aviso(), '¿Guardar los cambios?');
+        await pagina.keyboard.press('Escape');
+        assert.equal(await nano.count(), 1, 'Escape cancela la pregunta');
+        assert.equal(await vista(), 'cli-nano-texto');
+        await pagina.keyboard.press('Control+x');
+        await pagina.keyboard.press('s');
+        assert.equal(await nano.count(), 0, 'Se guarda y se cierra');
+        assert.equal(await vista(), 'cli-campo', 'El foco vuelve al prompt');
+        assert.deepEqual(await notas(), { 'notas.txt': 'primera\ncorregida\n' });
+        await orden('echo tercera >> notas.txt');
+        await orden('nano notas.txt');
+        assert.equal(await hoja.inputValue(), 'primera\ncorregida\ntercera');
+        await hoja.fill('descartado');
+        await pagina.locator('.cli-nano-tecla', { hasText: 'Salir' }).click();
+        await pagina.locator('.cli-nano-tecla', { hasText: 'No' }).click();
+        assert.deepEqual(await notas(), { 'notas.txt': 'primera\ncorregida\ntercera\n' }, '«No» deja el archivo como estaba');
+        // Al cambiar de página sin guardar, queda en notas.txt.save y se ofrece al volver a abrir.
+        await orden('nano notas.txt');
+        await hoja.fill('sin guardar');
+        await pagina.reload();
+        await lista();
+        assert.deepEqual(await notas(), { 'notas.txt': 'primera\ncorregida\ntercera\n', 'notas.txt.save': 'sin guardar\n' });
+        await orden('nano notas.txt');
+        assert.match(await aviso(), /quedaron cambios sin guardar/);
+        await pagina.keyboard.press('s');
+        assert.equal(await hoja.inputValue(), 'sin guardar');
+        // Otra pestaña ha cambiado el archivo: se pregunta antes de pisarlo.
+        await pagina.evaluate(() => localStorage.setItem('cli-archivos:ecuaciones-de-segundo-grado', JSON.stringify({ 'notas.txt': 'otra\n' })));
+        await pagina.keyboard.press('Control+s');
+        assert.match(await aviso(), /ha cambiado desde que lo abriste/);
+        await pagina.keyboard.press('n');
+        assert.deepEqual(await notas(), { 'notas.txt': 'otra\n' });
+        await pagina.keyboard.press('Control+x');
+        await pagina.keyboard.press('s');
+        await pagina.keyboard.press('s');
+        assert.equal(await nano.count(), 0);
+        assert.deepEqual(await notas(), { 'notas.txt': 'sin guardar\n' });
+        await orden('nano el-discriminante.md');
+        assert.match(await ultima('.cli-error'), /^nano: el-discriminante.md: es una página/);
+        await orden('nano a/b');
+        assert.match(await ultima('.cli-error'), /^nano: a\/b: el nombre solo puede llevar/);
+        await orden('rm notas.txt');
         await orden('rm el-discriminante.md');
         assert.match(await ultima('.cli-error'), /^rm: el-discriminante.md: es una página/);
         await orden('man');
@@ -338,6 +409,16 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
                 assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Cabe en ${ancho} px: ${url}`);
             }
             await abrir(urls[3]);
+            await orden('nano');
+            assert.equal(await pagina.evaluate(() => {
+                const barra = document.querySelector('.cli-barra').getBoundingClientRect();
+                const nano = document.querySelector('.cli-nano').getBoundingClientRect();
+                return nano.top >= 0 && nano.bottom <= barra.top + 1;
+            }), true, `nano se abre a la vista a ${ancho} px`);
+            await pagina.locator('.cli-nano-texto').fill('una línea bastante larga para que se parta en el móvil');
+            await pagina.locator('.cli-nano-tecla', { hasText: 'Salir' }).click();
+            assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `nano cabe en ${ancho} px`);
+            await pagina.locator('.cli-nano-tecla', { hasText: 'No' }).click();
             for (const texto of ['help', 'echo --help', 'plot [-3:4] x^2, 2x+3', 'table [-3:3] x^2-2x-3, 2x+3, sqrt(x)', 'date']) await orden(texto);
             assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `La terminal cabe en ${ancho} px`);
             assert.equal(await pagina.locator('.cli-arbol').isVisible(), false, `Índice cerrado a ${ancho} px`);
@@ -349,7 +430,7 @@ const TEST = [['1'], [0], [0], [0], ['0'], [0], [1], [0], [0, 2], ['1']];
             assert.equal(await pagina.evaluate(() => document.activeElement.classList.contains('cli-indice')), true, 'El foco vuelve al botón');
         }
         assert.deepEqual(errores, [], errores.join('\n'));
-        console.log(`CORRECTO (${process.argv[3] || 'chromium'}): ${urls.length} páginas, árbol, prompt, barra de estado, terminal (plot, table, calc, factor, notas, cd -, historial), soluciones, ordenar, test y móvil a 390 y 320 px.`);
+        console.log(`CORRECTO (${process.argv[3] || 'chromium'}): ${urls.length} páginas, árbol, prompt, barra de estado, terminal (plot, table, calc, factor, notas, nano, cd -, historial), soluciones, ordenar, test y móvil a 390 y 320 px.`);
     } finally {
         await navegador.close();
     }

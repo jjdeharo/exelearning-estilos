@@ -40,6 +40,7 @@
                 '  calc EXPRESIÓN  calcula: calc 2*5^2-50',
                 '  factor NÚMERO   descompone en factores primos: factor 60',
                 '  echo TEXTO      escribe un texto; para apuntarlo: echo TEXTO >> notas.txt',
+                '  nano ARCHIVO    abre un archivo para escribir en él: nano notas.txt',
                 '  cat ARCHIVO     muestra un archivo: cat notas.txt',
                 '  rm ARCHIVO      borra un archivo: rm notas.txt',
                 '  date            dice la fecha y la hora',
@@ -114,8 +115,18 @@
                     '',
                     'También se apunta lo que responden otras órdenes: calc 2*5^2-50 >> notas.txt',
                     'cat notas.txt muestra lo apuntado y permite descargarlo; rm notas.txt lo borra.',
+                    'nano notas.txt lo abre para corregirlo o escribir varias líneas.',
                     'Los archivos se guardan solo en este navegador: no se envían a ningún sitio,',
                     'pero los puede leer quien use después este mismo navegador.'],
+                nano: ['Uso: nano [ARCHIVO]',
+                    'Abre un archivo tuyo para escribir en él; si no existe, lo crea al guardar.',
+                    'Sin nombre, abre notas.txt.',
+                    '',
+                    '  Ctrl+O   guarda (también Ctrl+S)',
+                    '  Ctrl+X   sale; si hay texto seleccionado, lo corta',
+                    '',
+                    'Con cambios sin guardar, pregunta antes de salir. Si se cierra la página,',
+                    'quedan en notas.txt.save y nano ofrece recuperarlos.'],
                 cat: ['Uso: cat ARCHIVO',
                     'Muestra un archivo tuyo, como notas.txt, y permite descargarlo.',
                     'Con el nombre de una página del recurso, la abre.',
@@ -160,7 +171,7 @@
             borrado: '# borrado %s',
             yaExiste: 'bash: %s: ya existe. Usa >> para añadir al final, o rm para borrarlo antes.',
             esPagina: '%s: %s: es una página del recurso; usa otro nombre, como notas.txt',
-            nombreMal: 'bash: %s: el nombre solo puede llevar letras, números, puntos y guiones, como notas.txt',
+            nombreMal: '%s: %s: el nombre solo puede llevar letras, números, puntos y guiones, como notas.txt',
             sinNombre: 'bash: falta el nombre del archivo, por ejemplo >> notas.txt',
             sinGuardar: 'bash: %s: este navegador no deja guardar archivos',
             noGuarda: '%s: lo que responde esta orden no se puede guardar en un archivo',
@@ -175,6 +186,21 @@
             indefinido: 'no existe',
             noEntero: 'factor: «%s» no es un entero positivo',
             muyGrande: 'factor: «%s» es demasiado grande',
+            misNotas: 'notas.txt',
+            nanoTexto: 'Texto de %s',
+            nanoModificado: 'Modificado',
+            nanoGuardar: 'Guardar',
+            nanoSalir: 'Salir',
+            nanoCancelar: 'Cancelar',
+            si: 'Sí',
+            no: 'No',
+            teclaSi: 'S',
+            teclaNo: 'N',
+            nanoPregunta: '¿Guardar los cambios?',
+            nanoCambiado: '%s ha cambiado desde que lo abriste. ¿Guardar este texto en su lugar?',
+            nanoBorrador: 'La última vez quedaron cambios sin guardar. ¿Recuperarlos? Si no, se borran.',
+            nanoGuardado: '[ Guardado en %s ]',
+            nanoNuevo: '[ Archivo nuevo ]',
             dias: 'dom lun mar mié jue vie sáb',
             meses: 'ene feb mar abr may jun jul ago sep oct nov dic',
         },
@@ -190,6 +216,7 @@
                 '  calc EXPRESSIÓ  calcula: calc 2*5^2-50',
                 '  factor NOMBRE   descompon en factors primers: factor 60',
                 '  echo TEXT       escriu un text; per apuntar-lo: echo TEXT >> notes.txt',
+                '  nano FITXER     obre un fitxer per escriure-hi: nano notes.txt',
                 '  cat FITXER      mostra un fitxer: cat notes.txt',
                 '  rm FITXER       esborra un fitxer: rm notes.txt',
                 '  date            diu la data i l\'hora',
@@ -264,8 +291,18 @@
                     '',
                     'També s\'apunta el que responen altres ordres: calc 2*5^2-50 >> notes.txt',
                     'cat notes.txt mostra el que has apuntat i permet descarregar-ho; rm notes.txt ho esborra.',
+                    'nano notes.txt l\'obre per corregir-lo o escriure-hi diverses línies.',
                     'Els fitxers es desen només en aquest navegador: no s\'envien enlloc,',
                     'però els pot llegir qui faci servir després aquest mateix navegador.'],
+                nano: ['Ús: nano [FITXER]',
+                    'Obre un fitxer teu per escriure-hi; si no existeix, el crea en desar.',
+                    'Sense nom, obre notes.txt.',
+                    '',
+                    '  Ctrl+O   desa (també Ctrl+S)',
+                    '  Ctrl+X   surt; si hi ha text seleccionat, el retalla',
+                    '',
+                    'Amb canvis sense desar, pregunta abans de sortir. Si es tanca la pàgina,',
+                    'queden a notes.txt.save i nano ofereix recuperar-los.'],
                 cat: ['Ús: cat FITXER',
                     'Mostra un fitxer teu, com notes.txt, i permet descarregar-lo.',
                     'Amb el nom d\'una pàgina del recurs, l\'obre.',
@@ -310,7 +347,7 @@
             borrado: '# esborrat %s',
             yaExiste: 'bash: %s: ja existeix. Fes servir >> per afegir al final, o rm per esborrar-lo abans.',
             esPagina: '%s: %s: és una pàgina del recurs; fes servir un altre nom, com notes.txt',
-            nombreMal: 'bash: %s: el nom només pot tenir lletres, números, punts i guions, com notes.txt',
+            nombreMal: '%s: %s: el nom només pot tenir lletres, números, punts i guions, com notes.txt',
             sinNombre: 'bash: falta el nom del fitxer, per exemple >> notes.txt',
             sinGuardar: 'bash: %s: aquest navegador no deixa desar fitxers',
             noGuarda: '%s: el que respon aquesta ordre no es pot desar en un fitxer',
@@ -325,6 +362,21 @@
             indefinido: 'no existeix',
             noEntero: 'factor: «%s» no és un enter positiu',
             muyGrande: 'factor: «%s» és massa gran',
+            misNotas: 'notes.txt',
+            nanoTexto: 'Text de %s',
+            nanoModificado: 'Modificat',
+            nanoGuardar: 'Desa',
+            nanoSalir: 'Surt',
+            nanoCancelar: 'Cancel·la',
+            si: 'Sí',
+            no: 'No',
+            teclaSi: 'S',
+            teclaNo: 'N',
+            nanoPregunta: 'Vols desar els canvis?',
+            nanoCambiado: '%s ha canviat des que el vas obrir. Vols desar aquest text al seu lloc?',
+            nanoBorrador: 'L\'última vegada van quedar canvis sense desar. Vols recuperar-los? Si no, s\'esborren.',
+            nanoGuardado: '[ Desat a %s ]',
+            nanoNuevo: '[ Fitxer nou ]',
             dias: 'dg dl dt dc dj dv ds',
             meses: 'gen febr març abr maig juny jul ag set oct nov des',
         },
@@ -340,6 +392,7 @@
                 '  calc EXPRESIÓN  calcula: calc 2*5^2-50',
                 '  factor NÚMERO   descompón en factores primos: factor 60',
                 '  echo TEXTO      escribe un texto; para apuntalo: echo TEXTO >> notas.txt',
+                '  nano FICHEIRO   abre un ficheiro para escribir nel: nano notas.txt',
                 '  cat FICHEIRO    amosa un ficheiro: cat notas.txt',
                 '  rm FICHEIRO     borra un ficheiro: rm notas.txt',
                 '  date            di a data e a hora',
@@ -414,8 +467,18 @@
                     '',
                     'Tamén se apunta o que responden outras ordes: calc 2*5^2-50 >> notas.txt',
                     'cat notas.txt amosa o apuntado e permite descargalo; rm notas.txt bórrao.',
+                    'nano notas.txt ábreo para corrixilo ou escribir varias liñas.',
                     'Os ficheiros gárdanse só neste navegador: non se envían a ningún sitio,',
                     'pero pódeos ler quen use despois este mesmo navegador.'],
+                nano: ['Uso: nano [FICHEIRO]',
+                    'Abre un ficheiro teu para escribir nel; se non existe, créao ao gardar.',
+                    'Sen nome, abre notas.txt.',
+                    '',
+                    '  Ctrl+O   garda (tamén Ctrl+S)',
+                    '  Ctrl+X   sae; se hai texto seleccionado, córtao',
+                    '',
+                    'Con cambios sen gardar, pregunta antes de saír. Se se pecha a páxina,',
+                    'quedan en notas.txt.save e nano ofrece recuperalos.'],
                 cat: ['Uso: cat FICHEIRO',
                     'Amosa un ficheiro teu, como notas.txt, e permite descargalo.',
                     'Co nome dunha páxina do recurso, ábrea.',
@@ -460,7 +523,7 @@
             borrado: '# borrado %s',
             yaExiste: 'bash: %s: xa existe. Usa >> para engadir ao final, ou rm para borralo antes.',
             esPagina: '%s: %s: é unha páxina do recurso; usa outro nome, como notas.txt',
-            nombreMal: 'bash: %s: o nome só pode levar letras, números, puntos e guións, como notas.txt',
+            nombreMal: '%s: %s: o nome só pode levar letras, números, puntos e guións, como notas.txt',
             sinNombre: 'bash: falta o nome do ficheiro, por exemplo >> notas.txt',
             sinGuardar: 'bash: %s: este navegador non deixa gardar ficheiros',
             noGuarda: '%s: o que responde esta orde non se pode gardar nun ficheiro',
@@ -475,6 +538,21 @@
             indefinido: 'non existe',
             noEntero: 'factor: «%s» non é un enteiro positivo',
             muyGrande: 'factor: «%s» é demasiado grande',
+            misNotas: 'notas.txt',
+            nanoTexto: 'Texto de %s',
+            nanoModificado: 'Modificado',
+            nanoGuardar: 'Gardar',
+            nanoSalir: 'Saír',
+            nanoCancelar: 'Cancelar',
+            si: 'Si',
+            no: 'Non',
+            teclaSi: 'S',
+            teclaNo: 'N',
+            nanoPregunta: 'Gardar os cambios?',
+            nanoCambiado: '%s cambiou desde que o abriches. Gardar este texto no seu lugar?',
+            nanoBorrador: 'A última vez quedaron cambios sen gardar. Recuperalos? Se non, bórranse.',
+            nanoGuardado: '[ Gardado en %s ]',
+            nanoNuevo: '[ Ficheiro novo ]',
             dias: 'dom lun mar mér xov ven sáb',
             meses: 'xan feb mar abr mai xuñ xul ago set out nov dec',
         },
@@ -490,6 +568,7 @@
                 '  calc ADIERAZPENA  kalkulatzen du: calc 2*5^2-50',
                 '  factor ZENBAKIA  faktore lehenetan deskonposatzen du: factor 60',
                 '  echo TESTUA     testu bat idazten du; apuntatzeko: echo TESTUA >> oharrak.txt',
+                '  nano FITXATEGIA fitxategi bat irekitzen du bertan idazteko: nano oharrak.txt',
                 '  cat FITXATEGIA  fitxategi bat erakusten du: cat oharrak.txt',
                 '  rm FITXATEGIA   fitxategi bat ezabatzen du: rm oharrak.txt',
                 '  date            data eta ordua esaten ditu',
@@ -564,8 +643,18 @@
                     '',
                     'Beste agindu batzuen erantzuna ere apunta daiteke: calc 2*5^2-50 >> oharrak.txt',
                     'cat oharrak.txt-k apuntatutakoa erakusten du eta deskargatzen uzten du; rm oharrak.txt-k ezabatzen du.',
+                    'nano oharrak.txt-k ireki egiten du, zuzentzeko edo hainbat lerro idazteko.',
                     'Fitxategiak nabigatzaile honetan bakarrik gordetzen dira: ez dira inora bidaltzen,',
                     'baina gero nabigatzaile hau bera erabiltzen duenak irakur ditzake.'],
+                nano: ['Erabilera: nano [FITXATEGIA]',
+                    'Zure fitxategi bat irekitzen du bertan idazteko; ez badago, gordetzean sortzen du.',
+                    'Izenik gabe, oharrak.txt irekitzen du.',
+                    '',
+                    '  Ctrl+O   gorde egiten du (Ctrl+S ere bai)',
+                    '  Ctrl+X   irten egiten da; testua hautatuta badago, ebaki egiten du',
+                    '',
+                    'Gorde gabeko aldaketak badaude, irten aurretik galdetzen du. Orria ixten bada,',
+                    'oharrak.txt.save fitxategian geratzen dira, eta nano-k berreskuratzea eskaintzen du.'],
                 cat: ['Erabilera: cat FITXATEGIA',
                     'Zure fitxategi bat erakusten du, oharrak.txt adibidez, eta deskargatzen uzten du.',
                     'Baliabideko orri baten izenarekin, orria irekitzen du.',
@@ -610,7 +699,7 @@
             borrado: '# ezabatuta: %s',
             yaExiste: 'bash: %s: badago lehendik ere. Erabili >> amaieran gehitzeko, edo rm aurretik ezabatzeko.',
             esPagina: '%s: %s: baliabideko orri bat da; erabili beste izen bat, oharrak.txt adibidez',
-            nombreMal: 'bash: %s: izenak letrak, zenbakiak, puntuak eta marratxoak bakarrik izan ditzake, oharrak.txt adibidez',
+            nombreMal: '%s: %s: izenak letrak, zenbakiak, puntuak eta marratxoak bakarrik izan ditzake, oharrak.txt adibidez',
             sinNombre: 'bash: fitxategiaren izena falta da, adibidez >> oharrak.txt',
             sinGuardar: 'bash: %s: nabigatzaile honek ez du fitxategiak gordetzen uzten',
             noGuarda: '%s: agindu honen erantzuna ezin da fitxategi batean gorde',
@@ -625,6 +714,21 @@
             indefinido: 'ez da existitzen',
             noEntero: 'factor: «%s» ez da zenbaki oso positiboa',
             muyGrande: 'factor: «%s» handiegia da',
+            misNotas: 'oharrak.txt',
+            nanoTexto: '%s fitxategiaren testua',
+            nanoModificado: 'Aldatuta',
+            nanoGuardar: 'Gorde',
+            nanoSalir: 'Irten',
+            nanoCancelar: 'Utzi',
+            si: 'Bai',
+            no: 'Ez',
+            teclaSi: 'B',
+            teclaNo: 'E',
+            nanoPregunta: 'Aldaketak gorde?',
+            nanoCambiado: '%s aldatu egin da ireki zenuenetik. Testu hau gorde haren ordez?',
+            nanoBorrador: 'Azken aldian gorde gabeko aldaketak geratu ziren. Berreskuratu? Bestela, ezabatu egingo dira.',
+            nanoGuardado: '[ Gordeta: %s ]',
+            nanoNuevo: '[ Fitxategi berria ]',
             dias: 'ig al ar az og or lr',
             meses: 'urt ots mar api mai eka uzt abu ira urr aza abe',
         },
@@ -640,6 +744,7 @@
                 '  calc EXPRESSION calculate: calc 2*5^2-50',
                 '  factor NUMBER   break a number into prime factors: factor 60',
                 '  echo TEXT       print a text; to write it down: echo TEXT >> notes.txt',
+                '  nano FILE       open a file to write in it: nano notes.txt',
                 '  cat FILE        show a file: cat notes.txt',
                 '  rm FILE         delete a file: rm notes.txt',
                 '  date            print the date and time',
@@ -714,8 +819,18 @@
                     '',
                     'You can also save what other commands answer: calc 2*5^2-50 >> notes.txt',
                     'cat notes.txt shows your notes and lets you download them; rm notes.txt deletes them.',
+                    'nano notes.txt opens it so you can correct it or write several lines.',
                     'Files are kept only in this browser: they are not sent anywhere,',
                     'but anyone who uses this same browser later can read them.'],
+                nano: ['Usage: nano [FILE]',
+                    'Open one of your files to write in it; if it does not exist, saving creates it.',
+                    'Without a name, it opens notes.txt.',
+                    '',
+                    '  Ctrl+O   save (Ctrl+S too)',
+                    '  Ctrl+X   exit; if there is selected text, cut it',
+                    '',
+                    'With unsaved changes, it asks before closing. If the page is closed,',
+                    'they stay in notes.txt.save and nano offers to recover them.'],
                 cat: ['Usage: cat FILE',
                     'Show one of your files, such as notes.txt, and let you download it.',
                     'With the name of a page, open that page.',
@@ -760,7 +875,7 @@
             borrado: '# deleted %s',
             yaExiste: 'bash: %s: already exists. Use >> to add to the end, or rm to delete it first.',
             esPagina: '%s: %s: is a page of the resource; use another name, such as notes.txt',
-            nombreMal: 'bash: %s: the name can only have letters, numbers, dots and hyphens, such as notes.txt',
+            nombreMal: '%s: %s: the name can only have letters, numbers, dots and hyphens, such as notes.txt',
             sinNombre: 'bash: the file name is missing, for example >> notes.txt',
             sinGuardar: 'bash: %s: this browser does not allow saving files',
             noGuarda: '%s: what this command answers cannot be saved in a file',
@@ -775,11 +890,26 @@
             indefinido: 'undefined',
             noEntero: 'factor: "%s" is not a positive whole number',
             muyGrande: 'factor: "%s" is too large',
+            misNotas: 'notes.txt',
+            nanoTexto: 'Text of %s',
+            nanoModificado: 'Modified',
+            nanoGuardar: 'Save',
+            nanoSalir: 'Exit',
+            nanoCancelar: 'Cancel',
+            si: 'Yes',
+            no: 'No',
+            teclaSi: 'Y',
+            teclaNo: 'N',
+            nanoPregunta: 'Save the changes?',
+            nanoCambiado: '%s has changed since you opened it. Save this text in its place?',
+            nanoBorrador: 'There were unsaved changes last time. Recover them? If not, they are deleted.',
+            nanoGuardado: '[ Saved in %s ]',
+            nanoNuevo: '[ New file ]',
             dias: 'Sun Mon Tue Wed Thu Fri Sat',
             meses: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
         },
     };
-    var ORDENES = ['calc', 'cat', 'cd', 'clear', 'date', 'echo', 'factor', 'grep', 'help', 'ls', 'man', 'plot', 'rm', 'table'];
+    var ORDENES = ['calc', 'cat', 'cd', 'clear', 'date', 'echo', 'factor', 'grep', 'help', 'ls', 'man', 'nano', 'plot', 'rm', 'table'];
     // Las que pueden guardar su respuesta en un archivo con «>>» o «>».
     var CON_RESPUESTA = ['calc', 'cat', 'date', 'echo', 'factor', 'help', 'ls', 'man', 'plot', 'table'];
 
@@ -1718,6 +1848,14 @@
         return Object.prototype.hasOwnProperty.call(archivos, nombre);
     }
 
+    // Si el nombre no sirve para un archivo, lo dice.
+    function nombreValido(quien, nombre, archivos) {
+        var fallo = !/^[\p{L}\p{N}][\p{L}\p{N}_.-]{0,59}$/u.test(nombre) ? 'nombreMal'
+            : !tiene(archivos, nombre) && resolver(nombre) ? 'esPagina' : '';
+        if (fallo) escribir(mensaje(fallo, quien, nombre), 'cli-error');
+        return !fallo;
+    }
+
     // Separa «orden >> archivo» u «orden > archivo». No lo son «x > 3», una flecha («->», «=>»)
     // ni lo que va entre comillas: es más fácil que sean parte de una nota.
     function leerRedireccion(linea) {
@@ -1736,8 +1874,7 @@
         var archivos = leerArchivos();
         if (ORDENES.indexOf(orden) < 0) return interpretar(redireccion.orden);
         if (CON_RESPUESTA.indexOf(orden) < 0) return escribir(mensaje('noGuarda', orden), 'cli-error');
-        if (!/^[\p{L}\p{N}][\p{L}\p{N}_.-]{0,59}$/u.test(nombre)) return escribir(mensaje('nombreMal', nombre), 'cli-error');
-        if (!tiene(archivos, nombre) && resolver(nombre)) return escribir(mensaje('esPagina', 'bash', nombre), 'cli-error');
+        if (!nombreValido('bash', nombre, archivos)) return;
         if (!redireccion.añade && tiene(archivos, nombre)) return escribir(mensaje('yaExiste', nombre), 'cli-error');
 
         var desvio = crear('div');
@@ -1833,6 +1970,226 @@
         escribir(fecha.join(' '));
     }
 
+    /* ---------- nano: un editor para las notas ---------- */
+
+    // Un archivo termina en salto de línea, como en Linux; en el editor no se ve.
+    function sinSaltoFinal(contenido) {
+        return contenido.replace(/\n$/, '');
+    }
+
+    function ordenNano(argumentos) {
+        if (argumentos.length > 1) return uso('nano');
+        var nombre = argumentos[0] || mensaje('misNotas');
+        var archivos = leerArchivos();
+        if (nombreValido('nano', nombre, archivos)) abrirNano(nombre, archivos);
+    }
+
+    // El editor va debajo de la página, como una división de tmux: en la ventana ancha se lee
+    // mientras se escribe. Mientras está abierto, la terminal está ocupada y no hay prompt.
+    function abrirNano(nombre, archivos) {
+        var nano = {
+            nombre: nombre,
+            // Lo que hay guardado, para saber si el texto ha cambiado y si lo ha cambiado otra pestaña.
+            guardado: tiene(archivos, nombre) ? archivos[nombre] : null,
+            borrador: false,
+            respuestas: null,
+        };
+        nano.nodo = crear('section', 'cli-nano');
+        nano.nodo.setAttribute('aria-label', 'nano ' + nombre);
+        var titulo = crear('div', 'cli-nano-titulo');
+        nano.estado = crear('span', 'cli-nano-estado');
+        titulo.append(crear('span', 'cli-nano-programa', 'nano'), crear('span', 'cli-nano-nombre', nombre), nano.estado);
+        nano.texto = crear('textarea', 'cli-nano-texto');
+        nano.texto.setAttribute('aria-label', mensaje('nanoTexto', nombre));
+        nano.texto.value = sinSaltoFinal(nano.guardado || '');
+        nano.mensaje = crear('p', 'cli-nano-mensaje');
+        nano.mensaje.id = 'cli-nano-mensaje';
+        nano.mensaje.setAttribute('role', 'status');
+        nano.teclas = crear('div', 'cli-nano-teclas');
+        nano.nodo.append(titulo, nano.texto, nano.mensaje, nano.teclas);
+        nano.texto.addEventListener('input', function () {
+            nano.mensaje.textContent = '';
+            marcarModificado();
+        });
+        nano.nodo.addEventListener('keydown', teclaDeNano);
+
+        piezas.nano = nano;
+        piezas.formulario.hidden = true;
+        document.querySelector('.exe-web-site main.page').after(nano.nodo);
+        ponerTeclas();
+        escribirAlFinal();
+        if (tiene(archivos, nombre + '.save')) {
+            preguntar(mensaje('nanoBorrador'), function () {
+                nano.borrador = true;
+                nano.texto.value = sinSaltoFinal(archivos[nombre + '.save']);
+                marcarModificado();
+                escribirAlFinal();
+            }, function () {
+                quitarBorrador();
+            });
+        } else if (nano.guardado === null) {
+            nano.mensaje.textContent = mensaje('nanoNuevo');
+        }
+    }
+
+    function escribirAlFinal() {
+        var campo = piezas.nano.texto;
+        campo.focus();
+        campo.setSelectionRange(campo.value.length, campo.value.length);
+        campo.scrollTop = campo.scrollHeight;
+        enseñarNano();
+    }
+
+    // En la ventana ancha el editor está siempre a la vista; en las demás, al final de la página.
+    function enseñarNano() {
+        if (!ventanaFija.matches) piezas.nano.nodo.scrollIntoView({ block: 'end', behavior: 'instant' });
+    }
+
+    function modificado() {
+        return piezas.nano.texto.value !== sinSaltoFinal(piezas.nano.guardado || '');
+    }
+
+    function marcarModificado() {
+        piezas.nano.estado.textContent = modificado() ? mensaje('nanoModificado') : '';
+    }
+
+    // Los atajos de la última línea de nano, que también se pueden pulsar.
+    function tecla(atajo, rotulo, accion) {
+        var boton = crear('button', 'cli-nano-tecla');
+        boton.type = 'button';
+        var signo = crear('span', 'cli-nano-atajo', atajo);
+        signo.setAttribute('aria-hidden', 'true');
+        boton.append(signo, ' ' + rotulo);
+        boton.setAttribute('aria-keyshortcuts', atajo.replace('^', 'Control+'));
+        boton.addEventListener('click', accion);
+        piezas.nano.teclas.append(boton);
+        return boton;
+    }
+
+    function ponerTeclas() {
+        piezas.nano.teclas.textContent = '';
+        tecla('^O', mensaje('nanoGuardar'), function () {
+            guardarNano(function () { piezas.nano.texto.focus(); });
+        });
+        tecla('^X', mensaje('nanoSalir'), salirDeNano);
+    }
+
+    // Una pregunta en la línea de mensajes, como las de nano: se contesta con la letra o con su botón.
+    function preguntar(pregunta, siSi, siNo, siCancela) {
+        var nano = piezas.nano;
+        var responder = function (accion) {
+            return function () {
+                nano.respuestas = null;
+                nano.texto.readOnly = false;
+                nano.mensaje.textContent = '';
+                ponerTeclas();
+                nano.texto.focus();
+                accion();
+            };
+        };
+        nano.mensaje.textContent = pregunta;
+        nano.texto.readOnly = true;
+        nano.teclas.textContent = '';
+        nano.respuestas = { si: responder(siSi), no: responder(siNo) };
+        var botones = [
+            tecla(mensaje('teclaSi'), mensaje('si'), nano.respuestas.si),
+            tecla(mensaje('teclaNo'), mensaje('no'), nano.respuestas.no),
+        ];
+        if (siCancela) {
+            nano.respuestas.cancela = responder(siCancela);
+            botones.push(tecla('^C', mensaje('nanoCancelar'), nano.respuestas.cancela));
+        }
+        botones.forEach(function (boton) { boton.setAttribute('aria-describedby', nano.mensaje.id); });
+        botones[0].focus();
+        enseñarNano();
+    }
+
+    function teclaDeNano(evento) {
+        var nano = piezas.nano;
+        if (!nano || evento.isComposing || evento.altKey) return;
+        var pulsada = evento.key.toLowerCase();
+        var control = evento.ctrlKey && !evento.metaKey && !evento.shiftKey;
+        var accion = null;
+        if (nano.respuestas) {
+            if (evento.key === 'Escape' || (control && pulsada === 'c')) accion = nano.respuestas.cancela;
+            else if (evento.ctrlKey || evento.metaKey) return;
+            else if (pulsada === mensaje('teclaSi').toLowerCase()) accion = nano.respuestas.si;
+            else if (pulsada === mensaje('teclaNo').toLowerCase()) accion = nano.respuestas.no;
+        } else if ((control && pulsada === 'o') || ((control || evento.metaKey) && pulsada === 's')) {
+            accion = guardarNano;
+        } else if (control && pulsada === 'x' && nano.texto.selectionStart === nano.texto.selectionEnd) {
+            // Con texto seleccionado, Ctrl+X corta, como en cualquier otro campo.
+            accion = salirDeNano;
+        }
+        if (!accion) return;
+        evento.preventDefault();
+        accion();
+    }
+
+    function quitarBorrador() {
+        var archivos = leerArchivos();
+        if (!tiene(archivos, piezas.nano.nombre + '.save')) return;
+        delete archivos[piezas.nano.nombre + '.save'];
+        guardarArchivos(archivos);
+        piezas.nano.borrador = false;
+    }
+
+    // «despues» se llama solo si se ha guardado.
+    function guardarNano(despues) {
+        var nano = piezas.nano;
+        var archivos = leerArchivos();
+        var hay = tiene(archivos, nano.nombre) ? archivos[nano.nombre] : null;
+        var escribirArchivo = function () {
+            var contenido = nano.texto.value && nano.texto.value + '\n';
+            archivos = leerArchivos();
+            archivos[nano.nombre] = contenido;
+            delete archivos[nano.nombre + '.save'];
+            if (!guardarArchivos(archivos)) {
+                nano.mensaje.textContent = mensaje('sinGuardar', nano.nombre).replace('bash', 'nano');
+                return;
+            }
+            nano.guardado = contenido;
+            nano.borrador = false;
+            marcarModificado();
+            nano.mensaje.textContent = mensaje('nanoGuardado', nano.nombre);
+            if (despues) despues();
+        };
+        if (hay !== null && hay !== nano.guardado) {
+            preguntar(mensaje('nanoCambiado', nano.nombre), escribirArchivo, function () {});
+        } else {
+            escribirArchivo();
+        }
+    }
+
+    function salirDeNano() {
+        if (!modificado()) return cerrarNano();
+        preguntar(mensaje('nanoPregunta'), function () {
+            guardarNano(cerrarNano);
+        }, function () {
+            quitarBorrador();
+            cerrarNano();
+        }, function () {});
+    }
+
+    function cerrarNano() {
+        piezas.nano.nodo.remove();
+        piezas.nano = null;
+        piezas.formulario.hidden = false;
+        // En la ventana ancha se estaba leyendo: la página se queda donde estaba.
+        piezas.campo.focus({ preventScroll: ventanaFija.matches });
+    }
+
+    // Al dejar la página con cambios, el texto queda en «notas.txt.save», como hace nano cuando se
+    // cierra de golpe. También al ocultarla: un móvil puede cerrarla después sin avisar.
+    function guardarBorrador() {
+        var nano = piezas.nano;
+        if (!nano || (!modificado() && !nano.borrador)) return;
+        if (!modificado()) return quitarBorrador();
+        var archivos = leerArchivos();
+        archivos[nano.nombre + '.save'] = nano.texto.value + '\n';
+        nano.borrador = guardarArchivos(archivos);
+    }
+
     /* ---------- Ayuda de cada orden ---------- */
 
     function ayudaDe(orden, quien) {
@@ -1915,6 +2272,7 @@
         else if (orden === 'factor') ordenFactor(argumentos);
         else if (orden === 'echo') ordenEcho(resto);
         else if (orden === 'cat') ordenCat(argumentos);
+        else if (orden === 'nano') ordenNano(argumentos);
         else if (orden === 'rm') ordenRm(argumentos);
         else if (orden === 'date') ordenDate(argumentos);
         else if (orden === 'man') {
@@ -1937,7 +2295,7 @@
         var propios = Object.keys(leerArchivos()).sort();
         if (partes.length === 1) {
             opciones = ORDENES.map(function (orden) { return orden + ' '; });
-        } else if (partes[0] === 'rm' || /^>>?$/.test(partes[partes.length - 2])) {
+        } else if (partes[0] === 'rm' || partes[0] === 'nano' || /^>>?$/.test(partes[partes.length - 2])) {
             opciones = propios;
         } else if ((partes[0] === 'help' || partes[0] === 'man') && partes.length === 2) {
             opciones = ORDENES;
@@ -2011,6 +2369,7 @@
             campo.focus();
         });
 
+        piezas.formulario = formulario;
         terminal.append(piezas.salida, formulario);
         var contenido = principal.querySelector('.page-content');
         if (contenido) contenido.after(terminal);
@@ -2120,11 +2479,15 @@
         });
         document.addEventListener('keydown', desplazarVentana);
         document.addEventListener('keydown', escribirEnTerminal);
+        window.addEventListener('pagehide', guardarBorrador);
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') guardarBorrador();
+        });
     }
 
     // Como en una terminal, basta con empezar a escribir: si el foco no está en un campo
     // (el buscador, las respuestas de las actividades), lo que se teclea va al prompt.
-    // El espacio no, porque desplaza la página.
+    // El espacio no, porque desplaza la página. Con nano abierto, va al editor.
     function escribirEnTerminal(evento) {
         var campo = piezas.campo;
         if (!campo || evento.defaultPrevented || evento.isComposing) return;
@@ -2133,6 +2496,15 @@
         var foco = document.activeElement;
         if (foco && (foco.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(foco.tagName))) return;
         if (document.body.classList.contains('cli-arbol-abierto')) mostrarArbol(false);
+        if (piezas.nano) {
+            if (piezas.nano.respuestas) return;
+            evento.preventDefault();
+            campo = piezas.nano.texto;
+            campo.focus();
+            campo.setRangeText(evento.key, campo.selectionStart, campo.selectionEnd, 'end');
+            campo.dispatchEvent(new Event('input', { bubbles: true }));
+            return;
+        }
         evento.preventDefault();
         campo.focus();
         campo.value += evento.key;

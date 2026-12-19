@@ -31,6 +31,7 @@ El ejemplo que lo acompaña, **«Ecuaciones de segundo grado»**, tiene 13 pági
   | `calc EXPRESIÓN` | calcula: `calc 2*5^2-50` |
   | `factor NÚMERO` | descompone en factores primos: `factor 60` da `60: 2 2 3 5` |
   | `echo TEXTO` | escribe un texto; `echo TEXTO >> notas.txt` lo apunta |
+  | `nano ARCHIVO` | abre un archivo propio en un editor, debajo de la página; sin nombre, `notas.txt` |
   | `cat ARCHIVO` | muestra un archivo propio, como `notas.txt`, y permite descargarlo; con el nombre de una página, la abre |
   | `rm ARCHIVO` | borra un archivo propio |
   | `date` | dice la fecha y la hora |
@@ -38,6 +39,8 @@ El ejemplo que lo acompaña, **«Ecuaciones de segundo grado»**, tiene 13 pági
   | `help` | explica las órdenes; `help ORDEN`, `man ORDEN` u `ORDEN --help`, cómo se usa cada una |
 
   **Notas.** Con `>>` se apunta en un archivo lo que responde una orden: `echo repasar el discriminante >> notas.txt`, `date >> notas.txt`, `calc 2*5^2-50 >> notas.txt`. Los archivos valen para todas las páginas del recurso y se guardan solo en el navegador de quien lee: no se envían a ningún sitio, pero en un ordenador compartido los puede leer quien use después el mismo navegador, y se pierden si se borran sus datos. `cat notas.txt` permite descargarlos.
+
+  **nano.** El editor se abre en la parte baja de la ventana, con la página encima, para tomar apuntes mientras se lee; en el móvil, al final de la página. `Ctrl+O` (o `Ctrl+S`) guarda y `Ctrl+X` sale, y los dos son también botones. Con cambios sin guardar, pregunta antes de salir; si se cambia de página, el texto queda en `notas.txt.save` y `nano` ofrece recuperarlo.
 
   `plot`, `table` y `calc` se escriben como en la calculadora: `x^2` (o `x**2`), `2x`, `sqrt`, `abs`, `sin`, `cos`, `tan`, `ln`, `log` (decimal), `exp` y `pi`. Basta con empezar a escribir: si el cursor no está en un campo, lo tecleado va al prompt. Las flechas ↑ y ↓ recuperan las órdenes anteriores, también tras cambiar de página. El tabulador completa el nombre de una orden o de una página; con la línea vacía, pasa al siguiente control, como en el resto de la página. Las respuestas se anuncian a los lectores de pantalla.
 - **La barra de `tmux`.** Verde con texto negro: la sesión, «Anterior», «Índice», «Siguiente», el número de página y la hora.

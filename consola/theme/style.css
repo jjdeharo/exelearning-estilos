@@ -1056,6 +1056,10 @@ body#tinymce pre {
     cursor: text;
 }
 
+.exe-content .cli-espera[hidden] {
+    display: none;
+}
+
 .exe-content .cli-espera:focus-within {
     background: var(--cli-fondo-panel);
     box-shadow: 0 0 0 .25rem var(--cli-fondo-panel);
@@ -1243,6 +1247,108 @@ body#tinymce pre {
     clip: auto;
 }
 
+/* nano: el título en vídeo inverso, el texto y, en las dos últimas líneas, los mensajes y
+   los atajos. Va debajo de la página, separado por una línea verde como la de tmux. */
+.cli-nano {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* La barra de tmux, pegada abajo, no lo tapa. */
+    scroll-margin-bottom: 2.5rem;
+    border-top: .125rem solid var(--cli-verde-oscuro);
+    background: var(--cli-fondo-oscuro);
+    color: var(--cli-texto);
+    font: 1rem/1.5 var(--cli-letra);
+}
+
+.cli-nano-titulo {
+    display: grid;
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, auto) minmax(min-content, 1fr);
+    gap: 1ch;
+    padding: 0 1ch;
+    background: var(--cli-texto);
+    color: var(--cli-fondo);
+}
+
+.cli-nano-nombre {
+    overflow: hidden;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.cli-nano-estado {
+    text-align: right;
+}
+
+.exe-content .cli-nano-texto {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 12rem;
+    min-height: 0;
+    margin: 0;
+    padding: .25rem 1ch;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--cli-brillante);
+    font: inherit;
+    caret-color: var(--cli-verde);
+    resize: none;
+    scrollbar-color: var(--cli-linea) var(--cli-fondo-oscuro);
+}
+
+.exe-content .cli-nano-texto:focus-visible {
+    outline: .0625rem solid var(--cli-verde);
+    outline-offset: -.0625rem;
+}
+
+.exe-content .cli-nano-mensaje {
+    min-height: 1.5em;
+    margin: 0;
+    padding: 0 1ch;
+    color: var(--cli-amarillo);
+    text-align: center;
+}
+
+.cli-nano-teclas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2ch;
+    padding: 0 1ch .25rem;
+}
+
+.exe-content .cli-nano-tecla {
+    min-height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--cli-texto);
+    font: inherit;
+    cursor: pointer;
+}
+
+.cli-nano-atajo {
+    padding: 0 .5ch;
+    background: var(--cli-texto);
+    color: var(--cli-fondo);
+}
+
+.exe-content .cli-nano-tecla:hover {
+    color: var(--cli-verde);
+}
+
+.cli-nano-tecla:hover .cli-nano-atajo {
+    background: var(--cli-verde);
+}
+
+.exe-content .cli-nano-tecla:focus-visible {
+    outline: .125rem solid var(--cli-verde);
+}
+
 /* Barra de estado de tmux: verde con texto negro. */
 .cli-barra {
     position: sticky;
@@ -1407,10 +1513,11 @@ button.cli-tecla:hover {
     .cli-js .exe-web-site .exe-content {
         display: grid;
         grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
-        grid-template-rows: auto 1fr auto auto;
+        grid-template-rows: auto 1fr auto auto auto;
         grid-template-areas:
             "titulo titulo"
             "arbol  pagina"
+            "arbol  editor"
             "barra  barra"
             "pie    pie";
         max-width: 84rem;
@@ -1433,6 +1540,10 @@ button.cli-tecla:hover {
     .cli-js .exe-web-site main.page {
         grid-area: pagina;
         padding: 1.5rem 3ch 2rem;
+    }
+
+    .cli-nano {
+        grid-area: editor;
     }
 
     .cli-barra {
@@ -1458,7 +1569,7 @@ button.cli-tecla:hover {
     }
 
     .cli-js .exe-web-site .exe-content {
-        grid-template-rows: auto minmax(0, 1fr) auto auto;
+        grid-template-rows: auto minmax(0, 1fr) auto auto auto;
         height: 100%;
         min-height: 0;
         isolation: isolate;
@@ -1467,7 +1578,7 @@ button.cli-tecla:hover {
     /* El marco y la sombra de toda la ventana, detrás del título, el árbol, la página y la barra. */
     .cli-js .exe-web-site .exe-content::before {
         content: "";
-        grid-row: 1 / 4;
+        grid-row: 1 / 5;
         grid-column: 1 / -1;
         z-index: -1;
         border-radius: .5rem;
@@ -1485,6 +1596,11 @@ button.cli-tecla:hover {
         overflow-y: auto;
         overscroll-behavior: contain;
         scrollbar-color: var(--cli-linea) var(--cli-fondo-oscuro);
+    }
+
+    /* Debajo de la página, que se sigue leyendo encima. */
+    .exe-content .cli-nano-texto {
+        height: clamp(6rem, 30vh, 18rem);
     }
 
     .cli-barra {
@@ -1552,6 +1668,7 @@ button.cli-tecla:hover {
 
     #skipNav,
     .cli-terminal,
+    .cli-nano,
     .exe-content .iDevice_buttons,
     .cli-barra,
     .cli-arbol,
