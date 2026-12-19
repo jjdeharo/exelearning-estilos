@@ -34,6 +34,7 @@ jobs:
             mkdir -p "$estilo/descargas"
             cp "$estilo"/dist/* "$estilo/descargas/"
             rm -rf "$estilo/dist"
+            python3 herramientas/enlazar_tarjeta.py "$estilo"
           done
           rm -rf .git .github herramientas ejemplos
 
